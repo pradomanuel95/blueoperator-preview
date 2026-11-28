@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281625";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281630";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -778,6 +778,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-richmond-west-33177.webp",
       alt: "Clear rectangular chlorine pool with gray stone coping, a mosaic tile step, and a shaded daybed in Richmond West.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "kendall-lakes-33183-g-weekly",
+      neighborhood: "Kendall Lakes",
+      zip: "33183",
+      specs: ["Chlorine", "About 10,000 gallons", "DE filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-kendall-lakes-33183-g.webp",
+      alt: "Clear freeform chlorine pool with a mosaic-tile step, travertine deck, and a wood fence in Kendall Lakes.",
       width: 1600,
       height: 1600
     }
