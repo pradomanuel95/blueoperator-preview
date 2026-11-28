@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281640";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281645";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -812,6 +812,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-the-crossings-33186-c.webp",
       alt: "Clear freeform chlorine pool with a raised spa, stone coping, and a wood fence in The Crossings.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "coral-gables-33134-b-weekly",
+      neighborhood: "Coral Gables",
+      zip: "33134",
+      specs: ["Chlorine", "About 12,000 gallons", "Sand filter"],
+      pump: "Variable-speed pump",
+      photo: "weekly-pool-coral-gables-33134-b.webp",
+      alt: "Rectangular chlorine pool with decorative wall murals, a stainless handrail, and a tiled step in Coral Gables.",
       width: 1600,
       height: 1600
     }
