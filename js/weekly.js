@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281600";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281605";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -745,6 +745,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-the-hammocks-33196.webp",
       alt: "Freeform chlorine pool with a beach entry, paver deck, and a wooden fence in The Hammocks.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "the-hammocks-33196-b-weekly",
+      neighborhood: "The Hammocks",
+      zip: "33196",
+      specs: ["Chlorine", "About 12,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-the-hammocks-33196-b.webp",
+      alt: "Clear freeform chlorine pool with brick coping, a wood fence, and palms in The Hammocks.",
       width: 1600,
       height: 1600
     }
