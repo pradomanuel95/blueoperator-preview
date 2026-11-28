@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281605";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281610";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -756,6 +756,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-the-hammocks-33196-b.webp",
       alt: "Clear freeform chlorine pool with brick coping, a wood fence, and palms in The Hammocks.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "palmetto-bay-33157-b-weekly",
+      neighborhood: "Palmetto Bay",
+      zip: "33157",
+      specs: ["Chlorine", "About 10,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-palmetto-bay-33157-b.webp",
+      alt: "Clear rectangular chlorine pool with brick coping, a covered patio, and a hedge in Palmetto Bay.",
       width: 1600,
       height: 1600
     }
