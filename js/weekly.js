@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281615";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281620";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -778,6 +778,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-three-lakes-33186.webp",
       alt: "Small square chlorine pool with a blue mosaic fountain wall, a shell spout, and a stainless handrail in Three Lakes.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "richmond-west-33177-weekly",
+      neighborhood: "Richmond West",
+      zip: "33177",
+      specs: ["Chlorine", "About 15,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-richmond-west-33177.webp",
+      alt: "Clear rectangular chlorine pool with gray stone coping, a mosaic tile step, and a shaded daybed in Richmond West.",
       width: 1600,
       height: 1600
     }
