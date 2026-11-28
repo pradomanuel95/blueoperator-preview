@@ -959,6 +959,22 @@
       "alt": "Clear freeform saltwater pool with a raised spa, brick coping, and a white fence in West Kendall.",
       "width": 1600,
       "height": 1600
+    },
+    {
+      "id": "the-crossings-33186-b-weekly",
+      "neighborhood": "The Crossings",
+      "zip": "33186",
+      "specs": [
+        "Saltwater",
+        "About 12,000 gallons",
+        "Cartridge filter"
+      ],
+      "pump": "Single-speed pump",
+      "heater": "Heated (heat pump)",
+      "photo": "weekly-pool-the-crossings-33186-b.webp",
+      "alt": "Clear freeform saltwater pool with a travertine deck and a vacuum hose in The Crossings.",
+      "width": 1600,
+      "height": 1600
     }
   ]
 }
