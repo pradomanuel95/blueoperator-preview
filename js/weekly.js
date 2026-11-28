@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281635";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281640";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -801,6 +801,17 @@
       heater: "Heated (heat pump)",
       photo: "weekly-pool-west-kendall-33193-e.webp",
       alt: "Clear rectangular chlorine pool with brick coping, mosaic fish on a sun shelf, and a palm-lined fence in West Kendall.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "the-crossings-33186-c-weekly",
+      neighborhood: "The Crossings",
+      zip: "33186",
+      specs: ["Chlorine", "About 10,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-the-crossings-33186-c.webp",
+      alt: "Clear freeform chlorine pool with a raised spa, stone coping, and a wood fence in The Crossings.",
       width: 1600,
       height: 1600
     }
