@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281448";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281510";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -722,6 +722,18 @@
       heater: "Heated (heat pump)",
       photo: "weekly-pool-the-crossings-33186-b.webp",
       alt: "Clear freeform saltwater pool with a travertine deck and a vacuum hose in The Crossings.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "west-kendall-33193-d-weekly",
+      neighborhood: "West Kendall",
+      zip: "33193",
+      specs: ["Saltwater", "About 15,000 gallons", "Cartridge filter"],
+      pump: "Variable-speed pump",
+      automation: "Jandy automation system",
+      photo: "weekly-pool-west-kendall-33193-d.webp",
+      alt: "Clear rectangular saltwater pool with a blue mosaic sun shelf, travertine deck, and tall hedges in West Kendall.",
       width: 1600,
       height: 1600
     }
