@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281610";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281615";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -767,6 +767,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-palmetto-bay-33157-b.webp",
       alt: "Clear rectangular chlorine pool with brick coping, a covered patio, and a hedge in Palmetto Bay.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "three-lakes-33186-weekly",
+      neighborhood: "Three Lakes",
+      zip: "33186",
+      specs: ["Chlorine", "About 900 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-three-lakes-33186.webp",
+      alt: "Small square chlorine pool with a blue mosaic fountain wall, a shell spout, and a stainless handrail in Three Lakes.",
       width: 1600,
       height: 1600
     }
