@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281510";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281600";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -734,6 +734,17 @@
       automation: "Jandy automation system",
       photo: "weekly-pool-west-kendall-33193-d.webp",
       alt: "Clear rectangular saltwater pool with a blue mosaic sun shelf, travertine deck, and tall hedges in West Kendall.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "the-hammocks-33196-weekly",
+      neighborhood: "The Hammocks",
+      zip: "33196",
+      specs: ["Chlorine", "About 13,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-the-hammocks-33196.webp",
+      alt: "Freeform chlorine pool with a beach entry, paver deck, and a wooden fence in The Hammocks.",
       width: 1600,
       height: 1600
     }
