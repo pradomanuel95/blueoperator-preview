@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281645";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281650";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -823,6 +823,17 @@
       pump: "Variable-speed pump",
       photo: "weekly-pool-coral-gables-33134-b.webp",
       alt: "Rectangular chlorine pool with decorative wall murals, a stainless handrail, and a tiled step in Coral Gables.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "the-hammocks-33196-c-weekly",
+      neighborhood: "The Hammocks",
+      zip: "33196",
+      specs: ["Saltwater", "About 11,000 gallons", "Cartridge filter"],
+      pump: "Variable-speed pump",
+      photo: "weekly-pool-the-hammocks-33196-c.webp",
+      alt: "Clear rectangular saltwater pool with a blue mosaic raised wall, tiled steps, and a covered patio in The Hammocks.",
       width: 1600,
       height: 1600
     }
