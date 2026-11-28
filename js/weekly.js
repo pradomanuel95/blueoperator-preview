@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281630";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811281635";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -789,6 +789,18 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-kendall-lakes-33183-g.webp",
       alt: "Clear freeform chlorine pool with a mosaic-tile step, travertine deck, and a wood fence in Kendall Lakes.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "west-kendall-33193-e-weekly",
+      neighborhood: "West Kendall",
+      zip: "33193",
+      specs: ["Chlorine", "About 13,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      heater: "Heated (heat pump)",
+      photo: "weekly-pool-west-kendall-33193-e.webp",
+      alt: "Clear rectangular chlorine pool with brick coping, mosaic fish on a sun shelf, and a palm-lined fence in West Kendall.",
       width: 1600,
       height: 1600
     }
