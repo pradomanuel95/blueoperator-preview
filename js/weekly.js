@@ -870,6 +870,17 @@
       alt: "Clear freeform chlorine pool with a basketball hoop, a small palm, and a concrete wall in Kendall.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "tamiami-33175-b-weekly",
+      neighborhood: "Tamiami",
+      zip: "33175",
+      specs: ["Chlorine", "About 13,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-tamiami-33175-b.webp",
+      alt: "Clear rectangular chlorine pool with a brick roman end, a red shed, and a covered patio in Tamiami.",
+      width: 1600,
+      height: 1600
     }
   ];
 
