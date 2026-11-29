@@ -1251,6 +1251,24 @@
       "alt": "Clear long rectangular saltwater lap pool with a spa at the far end and turf along one side in Pinecrest.",
       "width": 1600,
       "height": 1600
+    },
+    {
+      "id": "kendall-lakes-33183-i-weekly",
+      "neighborhood": "Kendall Lakes",
+      "zip": "33183",
+      "specs": [
+        "Saltwater",
+        "About 15,000 gallons",
+        "Quad cartridge filter",
+        "Spa"
+      ],
+      "pump": "Variable-speed pump",
+      "automation": "Jandy automation system",
+      "heater": "Heated (gas heater)",
+      "photo": "weekly-pool-kendall-lakes-33183-i.webp",
+      "alt": "Clear freeform saltwater pool with a raised spa, a rock waterfall, and a travertine deck in Kendall Lakes.",
+      "width": 1600,
+      "height": 1600
     }
   ]
 }
