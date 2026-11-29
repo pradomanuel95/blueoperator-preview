@@ -61,9 +61,40 @@
   }
 
   var MOBILE_MQ = window.matchMedia("(max-width: 899px)");
+  var FIRST_WEEKLY_ID = "coral-gables-33146-weekly";
+  var MATCHED_CHECK =
+    '<svg class="card-review-matched-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">' +
+      '<circle cx="8" cy="8" r="8" fill="#1f7a4d"/>' +
+      '<path d="M4.4 8.2l2.3 2.3 5-5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    "</svg>";
 
   function isMobileReview() {
     return MOBILE_MQ.matches;
+  }
+
+  function isFirstWeeklyCard(el) {
+    var card = el && el.closest ? el.closest("[data-pool-id]") : null;
+    return !!(card && card.getAttribute("data-pool-id") === FIRST_WEEKLY_ID);
+  }
+
+  function addMatchedBadge(card, id) {
+    if (id !== FIRST_WEEKLY_ID) return;
+    if (!card || card.querySelector(".card-review-matched")) return;
+    var badge = document.createElement("p");
+    badge.className = "card-review-matched";
+    badge.innerHTML = MATCHED_CHECK + "<span>Matched review</span>";
+    var facts = card.querySelector(".recent-work-facts");
+    if (facts && facts.parentNode) {
+      var row = document.createElement("div");
+      row.className = "card-review-specs";
+      facts.parentNode.insertBefore(row, facts);
+      row.appendChild(facts);
+      row.appendChild(badge);
+    } else {
+      var review = card.querySelector(".card-review");
+      if (review && review.parentNode) review.parentNode.insertBefore(badge, review);
+      else card.appendChild(badge);
+    }
   }
 
   function applyExpanded(btn, open) {
@@ -95,7 +126,9 @@
       } else {
         btn.removeAttribute("hidden");
         btn.removeAttribute("tabindex");
-        applyExpanded(btn, btn.getAttribute("data-user-open") === "true");
+        var user = btn.getAttribute("data-user-open");
+        var open = user === "true" || (user == null && isFirstWeeklyCard(btn));
+        applyExpanded(btn, open);
       }
     });
   }
@@ -106,6 +139,7 @@
     var wrap = document.createElement("div");
     wrap.innerHTML = reviewMarkup(id, review);
     caption.appendChild(wrap.firstChild);
+    addMatchedBadge(card, id);
     var section = card.closest("section");
     if (section) addSectionNote(section);
     syncReviewLayout();
