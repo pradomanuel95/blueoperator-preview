@@ -940,6 +940,17 @@
       alt: "Clear freeform saltwater pool with a raised spa, a rock waterfall, and a travertine deck in Kendall Lakes.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "kendall-33176-m-weekly",
+      neighborhood: "Kendall",
+      zip: "33176",
+      specs: ["Chlorine", "About 14,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-kendall-33176-m.webp",
+      alt: "Clear rectangular chlorine pool with a screen enclosure, gray tile deck, and a beige wall behind it in Kendall.",
+      width: 1600,
+      height: 1600
     }
   ];
 
