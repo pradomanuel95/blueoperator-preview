@@ -38,7 +38,10 @@
   function reviewMarkup(id, review) {
     var panelId = "card-review-panel-" + safeId(id);
     var author = review.author || "";
-    var text = review.text || "";
+    var text = String(review.text || "").trim();
+    var quote = text
+      ? '<blockquote class="card-review-quote"><p>\u201C' + escapeHtml(text) + "\u201D</p></blockquote>"
+      : "";
     var viewLink = review.url
       ? '<p class="card-review-link"><a href="' + escapeAttr(review.url) + '" target="_blank" rel="noopener noreferrer">View on Google</a></p>'
       : "";
@@ -49,7 +52,7 @@
           '<button type="button" class="card-review-toggle" aria-expanded="false" aria-controls="' + escapeAttr(panelId) + '">See review</button>' +
         "</div>" +
         '<div class="card-review-panel" id="' + escapeAttr(panelId) + '" hidden>' +
-          '<blockquote class="card-review-quote"><p>\u201C' + escapeHtml(text) + "\u201D</p></blockquote>" +
+          quote +
           '<p class="card-review-by">' +
             "<span>\u2014 " + escapeHtml(author) + ", Google review</span>" +
             '<img class="card-review-google" src="' + escapeAttr(GOOGLE_MARK) + '" alt="" width="74" height="16" decoding="async">' +

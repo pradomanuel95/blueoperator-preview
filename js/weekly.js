@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811290635";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811291720";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -949,6 +949,18 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-kendall-33176-m.webp",
       alt: "Clear rectangular chlorine pool with a screen enclosure, gray tile deck, and a beige wall behind it in Kendall.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "the-hammocks-33186-b-weekly",
+      neighborhood: "The Hammocks",
+      zip: "33186",
+      specs: ["Saltwater", "About 16,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      heater: "Heated (heat pump)",
+      photo: "weekly-pool-the-hammocks-33186-b.webp",
+      alt: "Clear freeform saltwater pool with curved tile steps, a beige stone deck, and white lounge chairs in The Hammocks.",
       width: 1600,
       height: 1600
     }
