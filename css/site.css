@@ -1879,6 +1879,9 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   text-wrap: pretty;
 }
 .recent-work-grid { display: grid; gap: 14px; }
+
+.recent-work-hub .recent-work-grid { align-items: start; }
+.recent-work-hub .recent-work-job { height: auto; align-self: start; }
 .recent-work-job {
   margin: 0;
   background: #fff;
@@ -2065,14 +2068,14 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .recent-work-home .recent-work-job:nth-child(3) { display: none; }
 }
 @media (min-width: 700px) {
-  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 }
 @media (min-width: 900px) {
   .recent-work { padding: 96px 0; }
   .recent-work-home .recent-work-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
 }
 @media (min-width: 1100px) {
-  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; align-items: start; }
 }
 @media (max-width: 640px) {
   .ba-slider { border-radius: 16px; }
@@ -2090,7 +2093,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: stretch;
+  align-items: start;
   gap: 14px;
 }
 .serviced-pools-card {
@@ -2098,7 +2101,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   max-width: 100%;
   width: 100%;
   height: auto;
-  align-self: stretch;
+  align-self: start;
 }
 .serviced-pools-card[hidden] { display: none !important; }
 .serviced-pools-photo {
@@ -2382,3 +2385,109 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   text-decoration: none;
 }
 .recent-work-more .btn:hover { color: #fff; }
+
+/* Verified client Google reviews on Our Work cards */
+.card-reviews-note {
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto 24px;
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+.recent-work-sub + .card-reviews-note { margin-top: -12px; }
+.serviced-pools h2 + .card-reviews-note { margin-top: -6px; }
+.card-reviews-note a {
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.card-reviews-note a:hover { color: var(--navy); }
+.card-review {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.card-review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.card-review-stars {
+  color: #f5b400;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.card-review-toggle {
+  appearance: none;
+  margin: 0 0 0 auto;
+  padding: 6px 12px;
+  min-height: 36px;
+  border: 1.5px solid #c5d5e2;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+}
+.card-review-toggle:hover {
+  border-color: var(--navy);
+  background: var(--mist);
+}
+.card-review-toggle:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.card-review-panel[hidden] { display: none !important; }
+.card-review-panel { margin-top: 12px; }
+.card-review-quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.card-review-quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+.card-review-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.card-review-google {
+  display: inline-block;
+  width: auto;
+  height: 14px;
+}
+.card-review-link {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.card-review-link a {
+  color: var(--navy);
+  text-underline-offset: 3px;
+}
+.card-review-link a:hover { color: var(--navy); }
+@media (max-width: 899px) {
+  .card-review-link { scroll-margin-bottom: 108px; }
+}
