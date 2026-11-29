@@ -892,6 +892,17 @@
       alt: "Clear freeform chlorine pool with a spa, brick coping, and a lake view in Three Lakes.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "kendall-lakes-33183-h-weekly",
+      neighborhood: "Kendall Lakes",
+      zip: "33183",
+      specs: ["Saltwater", "About 8,500 gallons", "Cartridge filter"],
+      pump: "Variable-speed pump",
+      photo: "weekly-pool-kendall-lakes-33183-h.webp",
+      alt: "Clear rectangular saltwater pool with a beach entry, a covered patio, and stone pillars in Kendall Lakes.",
+      width: 1600,
+      height: 1600
     }
   ];
 
