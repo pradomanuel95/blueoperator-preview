@@ -2122,6 +2122,38 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   aspect-ratio: 4 / 5;
   width: 100%;
 }
+.ba-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 5;
+  background: #e6edf2;
+}
+.ba-photo picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.ba-photo img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.repairs-work-grid .ba-photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .ba-photo { border-radius: 16px; }
+}
+
 .ba-tag {
   position: absolute;
   z-index: 3;
@@ -2251,6 +2283,16 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 .serviced-pools-place + .recent-work-facts { margin-top: 8px; }
 .serviced-pools-place:empty { display: none; }
+.recent-work-location {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.serviced-pools-place + .recent-work-location { margin-top: 4px; }
+.recent-work-location + .recent-work-note { margin-top: 8px; }
+
 .serviced-pools-pager {
   display: flex;
   flex-wrap: nowrap;
@@ -2807,13 +2849,13 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   gap: 18px;
   margin-top: 8px;
 }
-@media (min-width: 800px) {
-  .repairs-work-grid {
-    grid-template-columns: 1fr 1fr;
+.repairs-work-grid .recent-work-job { min-width: 0; }
+@media (min-width: 900px) {
+  .repairs-work-grid,
+  .recent-work-hub .recent-work-grid.repairs-work-grid,
+  .area-work .recent-work-grid.repairs-work-grid {
+    grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
   }
-}
-@media (min-width: 1100px) {
-  .recent-work-hub .repairs-work-grid { grid-template-columns: 1fr 1fr; }
 }
 
