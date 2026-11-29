@@ -2501,5 +2501,8 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 .card-review-link a:hover { color: var(--navy); }
 @media (max-width: 899px) {
+  .card-review-toggle { display: none !important; }
+  .card-review-panel,
+  .card-review-panel[hidden] { display: block !important; }
   .card-review-link { scroll-margin-bottom: 108px; }
 }

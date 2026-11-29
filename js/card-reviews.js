@@ -60,7 +60,13 @@
     );
   }
 
-  function setExpanded(btn, open) {
+  var MOBILE_MQ = window.matchMedia("(max-width: 899px)");
+
+  function isMobileReview() {
+    return MOBILE_MQ.matches;
+  }
+
+  function applyExpanded(btn, open) {
     var panelId = btn.getAttribute("aria-controls");
     var panel = panelId ? document.getElementById(panelId) : null;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -73,6 +79,27 @@
     if (card) card.classList.toggle("is-review-open", open);
   }
 
+  function setExpanded(btn, open) {
+    if (isMobileReview()) return;
+    btn.setAttribute("data-user-open", open ? "true" : "false");
+    applyExpanded(btn, open);
+  }
+
+  function syncReviewLayout() {
+    var mobile = isMobileReview();
+    document.querySelectorAll(".card-review-toggle").forEach(function (btn) {
+      if (mobile) {
+        applyExpanded(btn, true);
+        btn.setAttribute("hidden", "");
+        btn.setAttribute("tabindex", "-1");
+      } else {
+        btn.removeAttribute("hidden");
+        btn.removeAttribute("tabindex");
+        applyExpanded(btn, btn.getAttribute("data-user-open") === "true");
+      }
+    });
+  }
+
   function mountCard(card, id, review) {
     if (!card || card.querySelector(".card-review")) return;
     var caption = card.querySelector(".recent-work-caption") || card;
@@ -81,6 +108,7 @@
     caption.appendChild(wrap.firstChild);
     var section = card.closest("section");
     if (section) addSectionNote(section);
+    syncReviewLayout();
   }
 
   function addSectionNote(section) {
@@ -120,11 +148,14 @@
     mounted = true;
     document.addEventListener("click", function (event) {
       var btn = event.target.closest(".card-review-toggle");
-      if (!btn) return;
+      if (!btn || isMobileReview()) return;
       event.preventDefault();
       var open = btn.getAttribute("aria-expanded") !== "true";
       setExpanded(btn, open);
     });
+    if (MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener("change", syncReviewLayout);
+    else if (MOBILE_MQ.addListener) MOBILE_MQ.addListener(syncReviewLayout);
+    syncReviewLayout();
     var main = document.querySelector("main") || document.body;
     var timer = null;
     var observer = new MutationObserver(function () {
