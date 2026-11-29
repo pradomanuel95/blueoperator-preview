@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/jobs/jobs.json?v=1811272115";
+  var DATA_URL = "assets/jobs/jobs.json?v=1811290755";
   var IMG_DIR = "assets/jobs/";
   var FALLBACK = [
     {
@@ -32,6 +32,21 @@
       after: "green-to-clean-after-kendall-33176.webp",
       altBefore: "Green kidney-shaped pool with a spa, pink deck, and shed in Kendall, before recovery.",
       altAfter: "The same Kendall kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water.",
+      width: 1600,
+      height: 1699
+    },
+    {
+      id: "south-miami-heights-33177-green-to-clean",
+      neighborhood: "South Miami Heights",
+      zip: "33177",
+      service: "Green-to-clean recovery",
+      note: "The water had gone green. It's clear blue now.",
+      specs: ["Chlorine", "About 15,000 gallons", "Sand filter"],
+      pump: "Single-speed pump",
+      before: "green-pool-before-south-miami-heights-33177.webp",
+      after: "green-to-clean-after-south-miami-heights-33177.webp",
+      altBefore: "Green rectangular pool with a travertine deck, pergola, and a white fence in South Miami Heights, before recovery.",
+      altAfter: "The same South Miami Heights pool after recovery, with clear blue water, a travertine deck, and a white fence.",
       width: 1600,
       height: 1699
     },
