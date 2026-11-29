@@ -1,3 +1,11 @@
+# Keep every pages.dev hostname out of search engines. Public pages on the
+# custom domain (www.blueoperatorpool.com) are indexable. Special pages below
+# stay noindex on every host.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 # Public pages are indexable. Special / campaign / quote / client-terms / cleaners pages stay out of search.
 /postcard
   X-Robots-Tag: noindex, nofollow
