@@ -915,6 +915,18 @@
       alt: "Clear rectangular saltwater pool with a gray tile deck, an outdoor bar, and glass sliders in The Hammocks.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "pinecrest-33156-b-weekly",
+      neighborhood: "Pinecrest",
+      zip: "33156",
+      specs: ["Saltwater", "About 40,000 gallons", "Quad cartridge filter", "Spa"],
+      pump: "Variable-speed pump",
+      heater: "Heated (heat pump)",
+      photo: "weekly-pool-pinecrest-33156-b.webp",
+      alt: "Clear long rectangular saltwater lap pool with a spa at the far end and turf along one side in Pinecrest.",
+      width: 1600,
+      height: 1600
     }
   ];
 
