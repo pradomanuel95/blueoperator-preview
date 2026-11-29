@@ -2324,3 +2324,21 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .ow-hero-sub { font-size: 1.12rem; }
   .recent-work-hub { padding: 28px 0 72px; }
 }
+
+
+/* Acid wash results: same sliders as /our-work/, laid out for up to 4 pairs. */
+#acid-wash-results { scroll-margin-top: 96px; }
+.recent-work-hub.acid-wash-results .recent-work-grid {
+  max-width: 680px;
+  margin-inline: auto;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .recent-work-hub.acid-wash-results .recent-work-grid {
+    grid-template-columns: 1fr;
+  }
+  .recent-work-hub.acid-wash-results .recent-work-grid:has(:nth-child(2)) {
+    max-width: none;
+    grid-template-columns: 1fr 1fr;
+  }
+}
