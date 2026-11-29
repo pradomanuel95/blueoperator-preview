@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811290630";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811290635";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -845,6 +845,17 @@
       pump: "Single-speed pump",
       photo: "weekly-pool-west-kendall-33185-c.webp",
       alt: "Clear rectangular chlorine pool with white stone coping, a sun shelf, and a seated statue on the turf in West Kendall.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "west-kendall-33193-f-weekly",
+      neighborhood: "West Kendall",
+      zip: "33193",
+      specs: ["Chlorine", "About 11,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-west-kendall-33193-f.webp",
+      alt: "Clear rectangular chlorine pool with a curved travertine entry, a raised deck, and a white column in West Kendall.",
       width: 1600,
       height: 1600
     }
