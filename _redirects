@@ -14,5 +14,13 @@
 /about-us/      /              301
 /home           /              301
 /home/          /              301
-/profile/americaspools-service96870/profile   /blog  301
-/profile/americaspools-service96870/profile/  /blog  301
+/profile/americaspools-service96870/profile   /blog/  301
+/profile/americaspools-service96870/profile/  /blog/  301
+
+# Old Wix Privacy Policy slug (renamed to /privacy-policy; Wix used to 301 this).
+/blank          /privacy-policy/  301
+/blank/         /privacy-policy/  301
+
+# Hidden pre-rebuild Kendall page on Wix.
+/kendall-pool-service-old   /kendall-pool-service/  301
+/kendall-pool-service-old/  /kendall-pool-service/  301
