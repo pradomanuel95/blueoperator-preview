@@ -2072,6 +2072,14 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   pointer-events: none;
   -webkit-user-drag: none;
 }
+.ba-slider > .ba-after,
+.ba-slider > .ba-before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
 .ba-after { z-index: 0; }
 .ba-before {
   z-index: 1;
@@ -2172,6 +2180,10 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 .ba-tag-before { left: 12px; }
 .ba-tag-after { right: 12px; }
+.repairs-work-grid .ba-tag-after {
+  background: #1f7a4d;
+  color: #fff;
+}
 @media (max-width: 640px) {
   .ba-tag { top: 10px; padding: 4px 8px; font-size: 0.65rem; }
   .ba-tag-before { left: 10px; }
