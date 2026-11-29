@@ -78,7 +78,6 @@
   }
 
   function addMatchedBadge(card, id) {
-    if (id !== FIRST_WEEKLY_ID) return;
     if (!card || card.querySelector(".card-review-matched")) return;
     var badge = document.createElement("p");
     badge.className = "card-review-matched";
