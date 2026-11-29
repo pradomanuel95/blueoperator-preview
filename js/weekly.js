@@ -858,6 +858,17 @@
       alt: "Clear rectangular chlorine pool with a curved travertine entry, a raised deck, and a white column in West Kendall.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "kendall-33183-weekly",
+      neighborhood: "Kendall",
+      zip: "33183",
+      specs: ["Chlorine", "About 13,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-kendall-33183.webp",
+      alt: "Clear freeform chlorine pool with a basketball hoop, a small palm, and a concrete wall in Kendall.",
+      width: 1600,
+      height: 1600
     }
   ];
 
