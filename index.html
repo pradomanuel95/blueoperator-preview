@@ -23,6 +23,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css?v=1811291755">
+  <style>
+    /* Homepage request photo: cropped truck shot, full-width on desktop so statues and the pool edge stay in frame. */
+    .request-photo-bleed { display: none; }
+    @media (min-width: 900px) {
+      .request-photo--truck {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .request-photo--truck .request-photo-bleed {
+        display: block;
+        position: absolute;
+        inset: -30px;
+        width: calc(100% + 60px);
+        height: calc(100% + 60px);
+        max-width: none;
+        min-height: 0;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: center 45%;
+        filter: blur(24px) saturate(1.08);
+        transform: scale(1.05);
+        pointer-events: none;
+        user-select: none;
+      }
+      .request-photo--truck > img:not(.request-photo-bleed) {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: center center;
+      }
+    }
+  </style>
   <script>document.documentElement.classList.add("js");</script>
   
   <script type="application/ld+json">
@@ -485,8 +523,9 @@
           <li><a href="https://www.instagram.com/blueoperatorpool/" aria-label="Instagram"><img src="assets/instagram.png" alt="Instagram" width="22" height="22"></a></li>
         </ul>
       </div>
-      <figure class="request-photo">
-        <img src="assets/request-truck-pool.webp?v=1811290910" alt="Clean pool serviced by Blue Operator with the company truck parked behind it" width="1312" height="1610" loading="lazy">
+      <figure class="request-photo request-photo--truck">
+        <img class="request-photo-bleed" src="assets/request-truck-pool.webp?v=1811291820" alt="" width="1312" height="1320" aria-hidden="true">
+        <img src="assets/request-truck-pool.webp?v=1811291820" alt="Clean pool serviced by Blue Operator with the company truck parked behind it" width="1312" height="1320" loading="lazy">
       </figure>
     </div>
   </section>
