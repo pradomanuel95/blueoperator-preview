@@ -1874,6 +1874,22 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .bo-video { padding: 8px 0 16px; }
   .bo-video-alt { padding: 96px 0; }
 }
+.bo-video-facade picture,
+.bo-video-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bo-video-poster {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+.bo-video-facade.is-playing picture,
+.bo-video-facade.is-playing .bo-video-poster { display: none; }
+@media (max-width: 640px) {
+  .bo-video-poster { aspect-ratio: 912 / 720; }
+}
 
 .recent-work { background: var(--mist); padding: 64px 0; }
 #recent-work { scroll-margin-top: 96px; }
