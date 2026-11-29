@@ -695,6 +695,22 @@ h3 { line-height: 1.25; }
 }
 
 .testimonials { background: var(--mist); }
+.t-reviews-link {
+  margin: -2px 0 16px;
+  font-weight: 700;
+}
+.t-reviews-link a {
+  color: var(--navy);
+  text-underline-offset: 3px;
+}
+.t-reviews-link a:hover,
+.t-reviews-link a:focus-visible {
+  color: var(--blue-deep);
+}
+.t-reviews-link a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
 .section-heading {
   display: flex;
   justify-content: space-between;
