@@ -903,6 +903,18 @@
       alt: "Clear rectangular saltwater pool with a beach entry, a covered patio, and stone pillars in Kendall Lakes.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "the-hammocks-33186-weekly",
+      neighborhood: "The Hammocks",
+      zip: "33186",
+      specs: ["Saltwater", "About 8,500 gallons", "Cartridge filter"],
+      pump: "Variable-speed pump",
+      heater: "Heated (heat pump)",
+      photo: "weekly-pool-the-hammocks-33186.webp",
+      alt: "Clear rectangular saltwater pool with a gray tile deck, an outdoor bar, and glass sliders in The Hammocks.",
+      width: 1600,
+      height: 1600
     }
   ];
 
