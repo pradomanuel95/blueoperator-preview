@@ -1,7 +1,9 @@
 # Cloudflare Pages rules.
-# Text links are /quote/<token>: serve the quote page with a 200; quote.js reads the token from the path.
+# Ops quote links are /quote/<token> (22-char HMAC). Serve the quote page with a
+# 200 rewrite and pass the token as ?t= as well; quote.js also reads the path.
+# The browser URL stays /quote/<token>.
 /quote/:token/  /quote/:token  301
-/quote/:token   /quote/        200
+/quote/:token   /quote/?t=:token  200
 
 # Host-level apex -> www and HTTP -> HTTPS are Cloudflare Redirect Rules, not this file.
 
