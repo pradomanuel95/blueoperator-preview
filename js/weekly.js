@@ -881,6 +881,17 @@
       alt: "Clear rectangular chlorine pool with a brick roman end, a red shed, and a covered patio in Tamiami.",
       width: 1600,
       height: 1600
+    },
+    {
+      id: "three-lakes-33186-b-weekly",
+      neighborhood: "Three Lakes",
+      zip: "33186",
+      specs: ["Chlorine", "About 7,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-three-lakes-33186-b.webp",
+      alt: "Clear freeform chlorine pool with a spa, brick coping, and a lake view in Three Lakes.",
+      width: 1600,
+      height: 1600
     }
   ];
 
