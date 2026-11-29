@@ -2749,3 +2749,10 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
     align-items: start;
   }
 }
+
+/* Our work page: subtle alternating section backgrounds */
+.page-our-work #green-to-clean { background: var(--mist); }
+.page-our-work #serviced-pools { background: #fff; }
+.page-our-work #acid-washes { background: var(--mist); }
+.page-our-work #leak-detection-work { background: #fff; }
+.page-our-work #our-work-faq { background: var(--mist); }
