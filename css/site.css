@@ -2257,6 +2257,26 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 .ow-hero .rating-link:focus-visible {
   outline-color: #fff;
 }
+
+.ow-hero .ow-reviews-link {
+  margin: 10px 0 0;
+}
+.ow-hero .ow-reviews-link a {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ow-hero .ow-reviews-link a:hover,
+.ow-hero .ow-reviews-link a:focus-visible {
+  color: #fff;
+  opacity: 0.85;
+}
+.ow-hero .ow-reviews-link a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 .ow-hero-cta {
   display: flex;
   flex-wrap: wrap;

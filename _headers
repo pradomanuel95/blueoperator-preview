@@ -1,3 +1,71 @@
-# Cloudflare Pages: keep the whole test site out of search engines (pages also carry meta noindex; robots.txt is Disallow: /).
-/*
+# Public pages are indexable. Special / campaign / quote / client-terms / cleaners pages stay out of search.
+/postcard
+  X-Robots-Tag: noindex, nofollow
+/postcard/*
+  X-Robots-Tag: noindex, nofollow
+/postal
+  X-Robots-Tag: noindex, nofollow
+/postal/*
+  X-Robots-Tag: noindex, nofollow
+/neighbor
+  X-Robots-Tag: noindex, nofollow
+/neighbor/*
+  X-Robots-Tag: noindex, nofollow
+/vecino
+  X-Robots-Tag: noindex, nofollow
+/vecino/*
+  X-Robots-Tag: noindex, nofollow
+/nextdoor
+  X-Robots-Tag: noindex, nofollow
+/nextdoor/*
+  X-Robots-Tag: noindex, nofollow
+/startup
+  X-Robots-Tag: noindex, nofollow
+/startup/*
+  X-Robots-Tag: noindex, nofollow
+/arranque
+  X-Robots-Tag: noindex, nofollow
+/arranque/*
+  X-Robots-Tag: noindex, nofollow
+/quote
+  X-Robots-Tag: noindex, nofollow
+/quote/*
+  X-Robots-Tag: noindex, nofollow
+/contact-us-30-off
+  X-Robots-Tag: noindex, nofollow
+/contact-us-30-off/*
+  X-Robots-Tag: noindex, nofollow
+/2-contact-us-30-off
+  X-Robots-Tag: noindex, nofollow
+/2-contact-us-30-off/*
+  X-Robots-Tag: noindex, nofollow
+/contact-us-aiper
+  X-Robots-Tag: noindex, nofollow
+/contact-us-aiper/*
+  X-Robots-Tag: noindex, nofollow
+/aiper-signup-a
+  X-Robots-Tag: noindex, nofollow
+/aiper-signup-a/*
+  X-Robots-Tag: noindex, nofollow
+/aiper-signup-c
+  X-Robots-Tag: noindex, nofollow
+/aiper-signup-c/*
+  X-Robots-Tag: noindex, nofollow
+/kendall70
+  X-Robots-Tag: noindex, nofollow
+/kendall70/*
+  X-Robots-Tag: noindex, nofollow
+/cutlerbay70
+  X-Robots-Tag: noindex, nofollow
+/cutlerbay70/*
+  X-Robots-Tag: noindex, nofollow
+/client-terms
+  X-Robots-Tag: noindex, nofollow
+/client-terms/*
+  X-Robots-Tag: noindex, nofollow
+/cleaners
+  X-Robots-Tag: noindex, nofollow
+/cleaners/*
+  X-Robots-Tag: noindex, nofollow
+/404.html
   X-Robots-Tag: noindex, nofollow

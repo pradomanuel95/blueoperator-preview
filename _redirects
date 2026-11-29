@@ -1,4 +1,16 @@
-# Cloudflare Pages rules (GitHub Pages just serves this as a plain file; there 404.html handles /quote/<token>).
-# Text links are /quote/<token>: serve the quote page with a 200, quote.js reads the token from the path.
+# Cloudflare Pages rules.
+# Text links are /quote/<token>: serve the quote page with a 200; quote.js reads the token from the path.
 /quote/:token/  /quote/:token  301
 /quote/:token   /quote/        200
+
+# Host-level apex -> www and HTTP -> HTTPS are Cloudflare Redirect Rules, not this file.
+
+# Wix leftovers with no 1:1 page on the new site.
+/about          /              301
+/about/         /              301
+/about-us       /              301
+/about-us/      /              301
+/home           /              301
+/home/          /              301
+/profile/americaspools-service96870/profile   /blog  301
+/profile/americaspools-service96870/profile/  /blog  301
