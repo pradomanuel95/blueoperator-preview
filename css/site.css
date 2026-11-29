@@ -2856,6 +2856,15 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 .page-our-work #repairs-work { background: var(--mist); }
 .page-our-work #our-work-faq { background: #fff; }
 
+/* /repairs/: Our work sits directly under the intro, so backgrounds alternate mist / white */
+.page-repairs #our-work {
+  background: var(--mist);
+  border-top: none;
+}
+.page-repairs .rp-replace {
+  border-top: none;
+}
+
 .repairs-work-grid {
   display: grid;
   gap: 14px;
