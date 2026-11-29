@@ -2123,18 +2123,18 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 .ba-slider:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 .ba-slider.ba-contain {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1600 / 1699;
   background: #e6edf2;
 }
 .repairs-work-grid .ba-slider {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1600 / 1699;
   width: 100%;
 }
 .ba-photo {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1600 / 1699;
   background: #e6edf2;
 }
 .ba-photo picture {
@@ -2155,7 +2155,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   object-position: center;
 }
 .repairs-work-grid .ba-photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1600 / 1699;
   width: 100%;
 }
 @media (max-width: 640px) {
@@ -2858,10 +2858,13 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 
 .repairs-work-grid {
   display: grid;
-  gap: 18px;
+  gap: 14px;
   margin-top: 8px;
 }
 .repairs-work-grid .recent-work-job { min-width: 0; }
+@media (min-width: 700px) {
+  .repairs-work-grid { gap: 18px; }
+}
 @media (min-width: 900px) {
   .repairs-work-grid,
   .recent-work-hub .recent-work-grid.repairs-work-grid,
