@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = "assets/weekly/weekly.json?v=1811281650";
+  var DATA_URL = "assets/weekly/weekly.json?v=1811290630";
   var IMG_DIR = "assets/weekly/";
   var PAGE_SIZE_DESKTOP = 9;
   var PAGE_SIZE_MOBILE = 6;
@@ -834,6 +834,17 @@
       pump: "Variable-speed pump",
       photo: "weekly-pool-the-hammocks-33196-c.webp",
       alt: "Clear rectangular saltwater pool with a blue mosaic raised wall, tiled steps, and a covered patio in The Hammocks.",
+      width: 1600,
+      height: 1600
+    },
+    {
+      id: "west-kendall-33185-c-weekly",
+      neighborhood: "West Kendall",
+      zip: "33185",
+      specs: ["Chlorine", "About 10,000 gallons", "Cartridge filter"],
+      pump: "Single-speed pump",
+      photo: "weekly-pool-west-kendall-33185-c.webp",
+      alt: "Clear rectangular chlorine pool with white stone coping, a sun shelf, and a seated statue on the turf in West Kendall.",
       width: 1600,
       height: 1600
     }
