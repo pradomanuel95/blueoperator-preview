@@ -15,7 +15,12 @@
     video.setAttribute("preload", "auto");
     video.setAttribute("width", "1280");
     video.setAttribute("height", "720");
-    video.setAttribute("aria-label", "Video: Manny from Blue Operator walks through a weekly pool service visit");
+    var label = frame.getAttribute("data-label") || "Video: Manny from Blue Operator walks through a weekly pool service visit";
+    video.setAttribute("aria-label", label);
+    if (frame.hasAttribute("data-muted")) {
+      video.muted = true;
+      video.setAttribute("muted", "");
+    }
     video.src = src;
     video.addEventListener("play", function () {
       frame.classList.add("is-playing");
