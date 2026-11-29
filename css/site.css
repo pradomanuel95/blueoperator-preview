@@ -2440,6 +2440,8 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 #acid-washes,
 #acid-washes-title,
 #serviced-pools-title,
+#leak-detection-work,
+#ow-leak-title,
 #our-work-faq { scroll-margin-top: 96px; }
 
 @media (max-width: 899px) {
