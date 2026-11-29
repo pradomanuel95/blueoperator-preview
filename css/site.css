@@ -2618,20 +2618,12 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .area-work .recent-work-more {
     scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
   }
-  /* Keep View on Google clear of the sticky Text/Call bar, including long reviews */
-  .card-review-link,
-  .recent-work-quote-link {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  }
 }
 
 /* Featured weekly pool cards on /services/ */
 .weekly-featured {
   background: #fff;
   padding: 8px 0 64px;
-}
-@media (max-width: 899px) {
-  .weekly-featured { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 }
 .weekly-featured-sub {
   text-align: center;
@@ -2664,9 +2656,6 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   background: #fff;
   border-top: 1px solid var(--line);
   padding: 64px 0;
-}
-@media (max-width: 899px) {
-  .area-work { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 }
 #area-work { scroll-margin-top: 96px; }
 .area-work h2 {
