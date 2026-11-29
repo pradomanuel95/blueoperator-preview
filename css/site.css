@@ -2064,10 +2064,15 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 @media (max-width: 899px) {
   .recent-work-home .recent-work-job:nth-child(3) { display: none; }
 }
+@media (min-width: 700px) {
+  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
 @media (min-width: 900px) {
   .recent-work { padding: 96px 0; }
   .recent-work-home .recent-work-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
-  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
+@media (min-width: 1100px) {
+  .recent-work-hub .recent-work-grid { grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
 }
 @media (max-width: 640px) {
   .ba-slider { border-radius: 16px; }
@@ -2120,6 +2125,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   text-wrap: pretty;
 }
 .serviced-pools-place + .recent-work-facts { margin-top: 8px; }
+.serviced-pools-place:empty { display: none; }
 .serviced-pools-pager {
   display: flex;
   flex-wrap: nowrap;
@@ -2345,6 +2351,10 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 
 #our-work,
 #green-to-clean,
+#green-to-clean-title,
+#acid-washes,
+#acid-washes-title,
+#serviced-pools-title,
 #our-work-faq { scroll-margin-top: 96px; }
 
 @media (max-width: 899px) {
@@ -2362,19 +2372,13 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 
 
-/* Acid wash results: same sliders as /our-work/, laid out for up to 4 pairs. */
+/* Acid wash and green-to-clean sliders share the hub grid: 1 / 2 / 3 columns. */
 #acid-wash-results { scroll-margin-top: 96px; }
-.recent-work-hub.acid-wash-results .recent-work-grid {
-  max-width: 680px;
-  margin-inline: auto;
-  grid-template-columns: 1fr;
+.recent-work-more .btn {
+  display: inline-flex;
+  width: auto;
+  margin-top: 8px;
+  color: #fff;
+  text-decoration: none;
 }
-@media (min-width: 900px) {
-  .recent-work-hub.acid-wash-results .recent-work-grid {
-    grid-template-columns: 1fr;
-  }
-  .recent-work-hub.acid-wash-results .recent-work-grid:has(:nth-child(2)) {
-    max-width: none;
-    grid-template-columns: 1fr 1fr;
-  }
-}
+.recent-work-more .btn:hover { color: #fff; }

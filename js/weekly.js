@@ -1226,6 +1226,19 @@
     var p = pageFromHash();
     if (p == null) {
       applyPage(1, { scroll: false, focus: false, hash: false });
+      var id = (location.hash || "").replace(/^#/, "");
+      var target = id && (document.getElementById(id + "-title") || document.getElementById(id));
+      if (target) {
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        var header = document.querySelector(".site-header");
+        var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        var room = target.getBoundingClientRect().top - headerBottom;
+        if (room > 48) window.scrollBy(0, room - 24);
+        root.style.scrollBehavior = prev;
+      }
       return;
     }
     applyPage(p, { scroll: true, focus: false, hash: false });

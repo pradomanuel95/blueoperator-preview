@@ -339,11 +339,34 @@
     return featured.length ? featured : jobs.slice(0, 3);
   }
 
+  function scrollToPageHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    function go() {
+      var target = document.getElementById(id + "-title") || document.getElementById(id);
+      if (!target) return;
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      var header = document.querySelector(".site-header");
+      var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      var room = target.getBoundingClientRect().top - headerBottom;
+      if (room > 48) window.scrollBy(0, room - 24);
+      root.style.scrollBehavior = prev;
+    }
+    go();
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+    setTimeout(go, 200);
+    setTimeout(go, 550);
+  }
+
   function mount(jobs) {
     var grid = document.getElementById("recent-work-grid");
     if (!grid || !jobs || !jobs.length) return;
     grid.innerHTML = jobs.map(renderJob).join("");
     grid.querySelectorAll(".ba-slider").forEach(initSlider);
+    scrollToPageHash();
   }
 
   function start() {
