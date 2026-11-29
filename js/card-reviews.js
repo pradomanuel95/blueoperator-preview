@@ -80,6 +80,10 @@
     return !!(card && card.getAttribute("data-pool-id") === FIRST_WEEKLY_ID);
   }
 
+  function isAlwaysOpen(el) {
+    return !!(el && el.closest && el.closest("[data-reviews-open]"));
+  }
+
   function addMatchedBadge(card, id) {
     if (!card || card.querySelector(".card-review-matched")) return;
     var badge = document.createElement("p");
@@ -113,7 +117,7 @@
   }
 
   function setExpanded(btn, open) {
-    if (isMobileReview()) return;
+    if (isMobileReview() || isAlwaysOpen(btn)) return;
     btn.setAttribute("data-user-open", open ? "true" : "false");
     applyExpanded(btn, open);
   }
@@ -121,7 +125,7 @@
   function syncReviewLayout() {
     var mobile = isMobileReview();
     document.querySelectorAll(".card-review-toggle").forEach(function (btn) {
-      if (mobile) {
+      if (mobile || isAlwaysOpen(btn)) {
         applyExpanded(btn, true);
         btn.setAttribute("hidden", "");
         btn.setAttribute("tabindex", "-1");
@@ -148,7 +152,8 @@
   }
 
   function addSectionNote(section) {
-    if (section.querySelector(".card-reviews-note")) return;
+    if (!section || section.querySelector(".card-reviews-note")) return;
+    if (section.hasAttribute("data-reviews-open") || section.hasAttribute("data-skip-review-note")) return;
     var root = section.querySelector(".wrap") || section;
     var p = document.createElement("p");
     p.className = "card-reviews-note";
@@ -184,7 +189,7 @@
     mounted = true;
     document.addEventListener("click", function (event) {
       var btn = event.target.closest(".card-review-toggle");
-      if (!btn || isMobileReview()) return;
+      if (!btn || isMobileReview() || isAlwaysOpen(btn)) return;
       event.preventDefault();
       var open = btn.getAttribute("aria-expanded") !== "true";
       setExpanded(btn, open);
