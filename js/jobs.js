@@ -335,6 +335,14 @@
   function selectJobs(jobs, mode) {
     if (!jobs || !jobs.length) return [];
     if (mode === "all") return jobs;
+    if (mode && mode !== "home") {
+      var ids = mode.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      if (ids.length) {
+        var byId = {};
+        jobs.forEach(function (j) { if (j && j.id) byId[j.id] = j; });
+        return ids.map(function (id) { return byId[id]; }).filter(Boolean);
+      }
+    }
     var featured = jobs.filter(function (j) { return j.home; });
     return featured.length ? featured : jobs.slice(0, 3);
   }
