@@ -2804,11 +2804,8 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   margin-top: 8px;
 }
 .area-work .recent-work-more a { white-space: nowrap; }
-.area-work .repairs-work-review {
-  margin-top: 28px;
-}
-@media (min-width: 700px) {
-  .area-work .repairs-work-review { margin-top: 36px; }
+.area-work .recent-work-quote + .recent-work-more {
+  margin-top: 20px;
 }
 .area-work .recent-work-grid { align-items: start; }
 .area-work .recent-work-job { height: auto; align-self: start; }
