@@ -2558,6 +2558,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 #serviced-pools-title,
 #leak-detection-work,
 #ow-leak-title,
+#repairs,
 #repairs-work,
 #repairs-work-title,
 #our-work-faq { scroll-margin-top: 96px; }
@@ -2878,6 +2879,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 .page-our-work #serviced-pools { background: #fff; }
 .page-our-work #acid-washes { background: var(--mist); }
 .page-our-work #leak-detection-work { background: #fff; }
+.page-our-work #repairs,
 .page-our-work #repairs-work { background: var(--mist); }
 .page-our-work #our-work-faq { background: #fff; }
 
@@ -2905,6 +2907,12 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .area-work .recent-work-grid.repairs-work-grid {
     grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .page-repairs .repairs-work-grid > .recent-work-job:nth-child(n+4) {
+    display: none;
   }
 }
 
