@@ -2954,7 +2954,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   color: var(--muted);
 }
 .page-sample-report .sr-report-wrap {
-  padding: 8px 0 48px;
+  padding: 28px 0 48px;
 }
 .page-sample-report .sr-report {
   width: min(840px, calc(100% - 40px));
@@ -3127,5 +3127,5 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   }
 }
 @media (min-width: 900px) {
-  .page-sample-report .sr-report-wrap { padding: 16px 0 72px; }
+  .page-sample-report .sr-report-wrap { padding: 36px 0 72px; }
 }
