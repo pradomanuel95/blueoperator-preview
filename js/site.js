@@ -158,6 +158,45 @@
   });
 })();
 
+/* Our Services dropdown: modern browsers do not paint closed <details>
+   content, so :hover { display:flex } alone never shows the menu. */
+(function () {
+  var mq = window.matchMedia("(min-width: 1000px)");
+  function isDesktop() { return mq.matches; }
+  function bind(details) {
+    if (details.getAttribute("data-nav-bound") === "1") return;
+    details.setAttribute("data-nav-bound", "1");
+    var summary = details.querySelector("summary");
+    function show() {
+      if (isDesktop()) details.open = true;
+    }
+    function hide(e) {
+      if (!isDesktop()) return;
+      if (e && e.relatedTarget && details.contains(e.relatedTarget)) return;
+      details.open = false;
+    }
+    details.addEventListener("mouseenter", show);
+    details.addEventListener("mouseleave", hide);
+    details.addEventListener("focusin", show);
+    details.addEventListener("focusout", hide);
+    if (summary) {
+      summary.addEventListener("click", function (e) {
+        // Desktop is hover/focus; don't let a click toggle open off.
+        // Mobile should keep the service links visible in the drawer.
+        e.preventDefault();
+        details.open = true;
+      });
+    }
+    function sync() {
+      if (!isDesktop()) details.open = true;
+    }
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    else if (mq.addListener) mq.addListener(sync);
+    sync();
+  }
+  document.querySelectorAll(".nav-details").forEach(bind);
+})();
+
 /* Lead forms: load the endpoint config, the price logic and the form wiring on pages that have a form. */
 (function () {
   if (!document.querySelector("form.estimate")) return;
