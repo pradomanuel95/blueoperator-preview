@@ -75,5 +75,9 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 /cleaners/*
   X-Robots-Tag: noindex, nofollow
+/sample-service-report
+  X-Robots-Tag: noindex, nofollow
+/sample-service-report/*
+  X-Robots-Tag: noindex, nofollow
 /404.html
   X-Robots-Tag: noindex, nofollow
