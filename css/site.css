@@ -2563,6 +2563,12 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 #repairs-work-title,
 #our-work-faq { scroll-margin-top: 96px; }
 
+/* Keep the viewport from jumping when repair cards are hidden/shown. */
+#repairs,
+#repairs-work,
+#repairs .repairs-work-grid,
+#repairs-work-pager { overflow-anchor: none; }
+
 @media (max-width: 899px) {
   .ow-hero-cta .btn { flex: 1 1 100%; white-space: nowrap; }
   .recent-work-hub { padding-top: 28px; }

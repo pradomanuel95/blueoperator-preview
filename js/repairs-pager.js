@@ -6,6 +6,7 @@
   if (!grid || !pager) return;
 
   var PAGE_SIZE = 6;
+  var GAP = 16;
   var cards = Array.prototype.slice.call(grid.querySelectorAll(":scope > .recent-work-job"));
   var pageCount = Math.ceil(cards.length / PAGE_SIZE);
   if (pageCount < 2) return;
@@ -35,6 +36,32 @@
     }
   }
 
+  function headerOffset() {
+    var header = document.querySelector(".site-header");
+    if (!header) return GAP;
+    var box = header.getBoundingClientRect();
+    return Math.max(0, Math.round(box.bottom)) + GAP;
+  }
+
+  function scrollSectionToTop() {
+    var target = document.getElementById("repairs-work-title") || section;
+    var y = window.pageYOffset + target.getBoundingClientRect().top - headerOffset();
+    if (y < 0) y = 0;
+    // Site CSS sets html { scroll-behavior: smooth }; force an instant jump
+    // so the heading lands under the header and no mid-scroll position sticks.
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+
+  function afterSwap(fn) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(fn);
+    });
+  }
+
   pager.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-page]");
     if (!btn || btn.disabled) return;
@@ -42,6 +69,7 @@
     if (n === "prev") show(current - 1);
     else if (n === "next") show(current + 1);
     else show(Number(n));
+    afterSwap(scrollSectionToTop);
   });
 
   pager.hidden = false;
