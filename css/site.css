@@ -3109,6 +3109,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 .page-sample-report .sr-photos {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: start;
   gap: 16px;
   margin: 0;
 }
