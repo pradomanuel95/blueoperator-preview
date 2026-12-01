@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=1812010844">
+  <link rel="stylesheet" href="css/site.css?v=1812010850">
   <style>
     /* Homepage request photo: cropped truck shot, full-width on desktop so statues and the pool edge stay in frame. */
     .request-photo-bleed { display: none; }
@@ -59,6 +59,24 @@
         aspect-ratio: auto;
         object-fit: contain;
         object-position: center center;
+      }
+    }
+
+    /* Homepage hero proof line: readable subheadline, not a slogan. */
+    .hero-proof {
+      margin: 0;
+      max-width: 36em;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #243646;
+    }
+    @media (min-width: 900px) {
+      .hero-proof {
+        font-size: 1.12rem;
+        line-height: 1.5;
+        max-width: 34em;
       }
     }
   </style>
@@ -131,10 +149,7 @@
             Serving Miami and Homestead
           </span>
         </p>
-        <p class="tagline">
-          <em>Effortless Pool Ownership</em><br>
-          <span class="tagline-sub">Clear Water <span aria-hidden="true">·</span> Protected Pools</span>
-        </p>
+        <p class="hero-proof">Same team every week.<br>Photos and a service report by email after every visit.</p>
       </div>
       <figure class="hero-photo">
         <img src="assets/hero.jpg" alt="Family swimming in a clear residential pool" width="768" height="1001" fetchpriority="high">
@@ -661,7 +676,7 @@
   </div>
   <p class="copyright">© 2026 by Blue Operator Inc.</p>
 </footer>
-<script src="js/site.js?v=1812010844" defer></script>
+<script src="js/site.js?v=1812010850" defer></script>
 <script src="js/jobs.js?v=1811291755" defer></script>
 
 </div>
