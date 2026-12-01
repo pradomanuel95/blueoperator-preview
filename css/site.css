@@ -1884,7 +1884,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 .bo-video-play::before { content: ""; position: absolute; left: 30px; top: 23px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent var(--navy); }
 .bo-video-play:hover { background: var(--yellow-deep); }
 .bo-video-frame.is-playing .bo-video-play { display: none; }
-.bo-video-link { text-align: center; margin: 20px 0 0; font-weight: 700; }
+.bo-video-link { text-align: center; margin: 28px 0 0; font-weight: 700; }
 .bo-video-link a { color: var(--navy); text-underline-offset: 3px; }
 @media (max-width: 640px) {
   .bo-video-frame { border-radius: 16px; }
@@ -3159,7 +3159,10 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 
 
-/* Compact sample-report teaser (homepage + weekly service) */
+/* Choose your plan anchor: land below the sticky header */
+#choose-your-plan { scroll-margin-top: 96px; }
+
+/* Compact sample-report teaser (homepage, weekly service, area pages) */
 .sr-teaser {
   display: grid;
   grid-template-columns: minmax(148px, 200px) minmax(0, 1fr);
