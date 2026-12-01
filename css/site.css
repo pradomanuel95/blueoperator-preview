@@ -3159,9 +3159,6 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 }
 
 
-/* Choose your plan anchor: land below the sticky header */
-#choose-your-plan { scroll-margin-top: 96px; }
-
 /* Compact sample-report teaser (homepage, weekly service, area pages) */
 .sr-teaser {
   display: grid;

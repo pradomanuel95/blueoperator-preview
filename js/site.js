@@ -110,29 +110,37 @@
     var el = document.getElementById(id);
     if (!el) return false;
     el.classList.add("is-in");
+    var reveal = el.closest && el.closest("[data-reveal]");
+    if (reveal) reveal.classList.add("is-in");
     var y = 0, n = el;
     while (n) { y += n.offsetTop; n = n.offsetParent; }
     var top = y - headerOffset();
     window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? "smooth" : "auto" });
     return true;
   }
+  var hashIds = ["our-story", "choose-your-plan"];
   document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest('a[href*="#our-story"]') : null;
+    var a = e.target.closest ? e.target.closest("a[href*='#']") : null;
     if (!a) return;
     var url = new URL(a.getAttribute("href"), location.href);
+    var id = (url.hash || "").replace("#", "");
+    if (hashIds.indexOf(id) === -1) return;
     if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "")) return;
-    if (!document.getElementById("our-story")) return;
+    if (!document.getElementById(id)) return;
     e.preventDefault();
     var t = document.getElementById("nav-toggle");
     if (t) t.checked = false;
-    goTo("our-story", true);
-    if (history.replaceState) history.replaceState(null, "", "#our-story");
+    goTo(id, true);
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
   });
-  if (location.hash === "#our-story") {
-    var land = function () { goTo("our-story", false); };
-    window.addEventListener("load", function () { land(); setTimeout(land, 350); });
+  (function () {
+    var id = (location.hash || "").replace("#", "");
+    if (hashIds.indexOf(id) === -1) return;
+    var land = function () { goTo(id, false); };
+    land();
+    window.addEventListener("load", function () { land(); setTimeout(land, 350); setTimeout(land, 800); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
-  }
+  })();
 })();
 (function () {
   document.querySelectorAll("[data-gallery]").forEach(function (g) {
