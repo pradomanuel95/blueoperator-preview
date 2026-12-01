@@ -339,6 +339,9 @@ h3 { line-height: 1.25; }
   color: var(--navy);
 }
 .rating img:first-child { width: 96px; height: auto; }
+.hero-intro .rating {
+  margin: 0 0 8px;
+}
 .google-lockup { width: 74px; height: auto; }
 .hero-phone { margin: 2px 0 0; }
 .hero-phone a {
