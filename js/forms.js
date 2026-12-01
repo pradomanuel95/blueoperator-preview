@@ -89,6 +89,14 @@
       .then(function (r) { return r.json().catch(function () { return null; }); }).catch(function () { return null; });
   }
 
+  // ---------- Google Ads conversion (fires once per successful, real submission) ----------
+  var GADS_SEND_TO = 'AW-17766740708/lQRHCJ2RpMMdEOTl65dC', gadsFired = {};
+  function trackLead(id) {
+    if (!id || gadsFired[id]) return;   // never double-fire the same submission
+    gadsFired[id] = true;
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GADS_SEND_TO, value: 1.0, currency: 'USD', transaction_id: id }); } catch (e) {}
+  }
+
   // ---------- shared UI ----------
   function addHoneypot(form) {
     if (form.querySelector('input[name="company_website"]')) return;
@@ -170,7 +178,7 @@
       if (offer) payload.offer = offer;
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (r) {
-        if (r && r.ok) { showBox(form, H(esc(L.received)) + P(L.phoneLine)); return; }
+        if (r && r.ok) { if (!r.mock) trackLead(payload.submission_id); showBox(form, H(esc(L.received)) + P(L.phoneLine)); return; }
         sending = false; busy(form, false, L); msgEl(form).innerHTML = L.retry;
       });
     });
@@ -240,6 +248,7 @@
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (res) {
         if (!res || !res.ok) { sending = false; busy(form, false, L); msgEl(form).innerHTML = L.retry; return; }
+        if (!res.mock) trackLead(ref);
         after(form, L, r, ref, res.mock, aiperPv ? 'aiper' : 'postcard', camp ? camp.promo : 'AIPER', lang);
       });
     });
