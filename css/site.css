@@ -329,6 +329,24 @@ h3 { line-height: 1.25; }
   font-weight: 600;
   color: var(--blue-deep);
 }
+
+/* Hero proof line: readable subheadline, not a slogan. */
+.hero-proof {
+  margin: 0;
+  max-width: 36em;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #243646;
+}
+@media (min-width: 900px) {
+  .hero-proof {
+    font-size: 1.12rem;
+    line-height: 1.5;
+    max-width: 34em;
+  }
+}
 .rating {
   display: flex;
   flex-wrap: wrap;
