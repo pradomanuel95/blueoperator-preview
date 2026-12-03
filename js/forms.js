@@ -91,8 +91,15 @@
 
   // ---------- Google Ads conversion (fires once per successful, real submission) ----------
   var GADS_SEND_TO = 'AW-17766740708/lQRHCJ2RpMMdEOTl65dC', gadsFired = {};
-  function trackLead(id) {
+  function trackLead(id, zip) {
     if (!id || gadsFired[id]) return;   // never double-fire the same submission
+    // Reuse BOQuote.evaluate / SERVICE_ZIPS — the same in-area check the forms already use.
+    // Skip when a ZIP is known and out of area (33147/April is not on that list). A missing
+    // ZIP (estimate forms often collect only a street address) is not treated as out-of-area.
+    if (BQ) {
+      var ev = BQ.evaluate({ zip: zip || '' });
+      if (ev.zip && !ev.inArea) return;
+    }
     gadsFired[id] = true;
     try { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GADS_SEND_TO, value: 1.0, currency: 'USD', transaction_id: id }); } catch (e) {}
   }
@@ -178,7 +185,7 @@
       if (offer) payload.offer = offer;
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (r) {
-        if (r && r.ok) { if (!r.mock) trackLead(payload.submission_id); showBox(form, H(esc(L.received)) + P(L.phoneLine)); return; }
+        if (r && r.ok) { if (!r.mock) trackLead(payload.submission_id, payload.address); showBox(form, H(esc(L.received)) + P(L.phoneLine)); return; }
         sending = false; busy(form, false, L); msgEl(form).innerHTML = L.retry;
       });
     });
@@ -248,7 +255,7 @@
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (res) {
         if (!res || !res.ok) { sending = false; busy(form, false, L); msgEl(form).innerHTML = L.retry; return; }
-        if (!res.mock) trackLead(ref);
+        if (!res.mock) trackLead(ref, r.zip || v.zip);
         after(form, L, r, ref, res.mock, aiperPv ? 'aiper' : 'postcard', camp ? camp.promo : 'AIPER', lang);
       });
     });
