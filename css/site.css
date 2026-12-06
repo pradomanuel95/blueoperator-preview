@@ -1395,6 +1395,17 @@ h3 { line-height: 1.25; }
   height: auto;
   display: block;
 }
+.t-yelp-stars {
+  letter-spacing: 0;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+.t-yelp-stars svg {
+  display: block;
+  width: auto;
+  height: 1.05rem;
+}
 .t-nextdoor {
   width: 70px;
   max-width: 70px;
