@@ -205,12 +205,102 @@
   document.querySelectorAll(".nav-details").forEach(bind);
 })();
 
+/* Homepage testimonials: clamp long quotes and keep card heights even. */
+(function () {
+  var root = document.querySelector("[data-review-clamp]");
+  if (!root) return;
+  var grid = root.querySelector("[data-carousel-track]");
+  if (!grid) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function cards() {
+    return Array.prototype.slice.call(grid.querySelectorAll(".t-card"));
+  }
+
+  function quoteOf(card) {
+    return card.querySelector(".t-quote");
+  }
+
+  function ensureToggle(card) {
+    var quote = quoteOf(card);
+    if (!quote) return null;
+    var btn = card.querySelector(".t-read-more");
+    if (btn) return btn;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "t-read-more";
+    btn.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "Read more";
+    quote.insertAdjacentElement("afterend", btn);
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Read less" : "Read more";
+      equalize();
+    });
+    return btn;
+  }
+
+  function overflows(quote) {
+    return quote.scrollHeight - quote.clientHeight > 1;
+  }
+
+  function syncToggles() {
+    cards().forEach(function (card) {
+      var quote = quoteOf(card);
+      if (!quote) return;
+      var btn = ensureToggle(card);
+      var expanded = card.classList.contains("is-expanded");
+      if (expanded) {
+        btn.hidden = false;
+        return;
+      }
+      btn.hidden = !overflows(quote);
+    });
+  }
+
+  function equalize() {
+    var list = cards();
+    grid.style.alignItems = "flex-start";
+    list.forEach(function (card) {
+      card.style.minHeight = "";
+    });
+    var expanded = list.map(function (card) { return card.classList.contains("is-expanded"); });
+    list.forEach(function (card) { card.classList.remove("is-expanded"); });
+    syncToggles();
+    var max = 0;
+    list.forEach(function (card) {
+      max = Math.max(max, card.getBoundingClientRect().height);
+    });
+    expanded.forEach(function (on, i) { if (on) list[i].classList.add("is-expanded"); });
+    if (max > 0) {
+      list.forEach(function (card) { card.style.minHeight = Math.round(max) + "px"; });
+    }
+    syncToggles();
+  }
+
+  var timer;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(equalize, 50);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(equalize).catch(equalize);
+  }
+  window.addEventListener("load", equalize);
+  window.addEventListener("resize", schedule);
+  equalize();
+})();
+
 /* Lead forms: load the endpoint config, the price logic and the form wiring on pages that have a form. */
 (function () {
   if (!document.querySelector("form.estimate")) return;
   var me = document.querySelector('script[src*="js/site.js"]');
   var base = me ? me.src.replace(/js\/site\.js.*$/, "") : "";
-  var V = "1812042008";
+  var V = "1812060150";
   function add(src, cb) { var s = document.createElement("script"); s.src = base + src + "?v=" + V; s.onload = cb || null; document.head.appendChild(s); }
   add("js/bo-config.js", function () { add("js/bo-quote.js", function () { add("js/forms.js"); }); });
 })();
