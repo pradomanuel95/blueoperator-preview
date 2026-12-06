@@ -1388,6 +1388,103 @@ h3 { line-height: 1.25; }
 }
 .review-google-link:hover, .t-google-link:hover { opacity: 0.82; }
 .t-google-link { display: inline-flex; align-items: center; }
+
+/* Homepage testimonials: source logos, Nextdoor recommend line, clamped quotes */
+.t-yelp {
+  width: auto;
+  height: 22px;
+  display: block;
+}
+.t-nextdoor {
+  width: auto;
+  height: 18px;
+  max-width: 124px;
+  display: block;
+  object-fit: contain;
+  object-position: right center;
+}
+@media (max-width: 699px) {
+  .t-nextdoor {
+    height: 16px;
+    max-width: 92px;
+  }
+}
+.t-recommend {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #1b8a3a;
+  letter-spacing: 0;
+}
+.t-recommend svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+[data-review-clamp] .t-card {
+  min-height: 100%;
+}
+[data-review-clamp] .t-quote {
+  margin: 0;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+[data-review-clamp] .t-card.is-expanded .t-quote {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+.t-read-more {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--blue-deep);
+  cursor: pointer;
+  align-self: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t-read-more:hover,
+.t-read-more:focus-visible {
+  color: var(--navy);
+}
+.t-read-more:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.t-read-more[hidden] { display: none; }
+[data-review-clamp] .t-name,
+[data-review-clamp] .t-loc,
+[data-review-clamp] .t-date {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+[data-review-clamp] .t-loc {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+[data-review-clamp] .t-card:has(.t-loc) header {
+  align-items: start;
+}
+[data-review-clamp] .t-card:has(.t-loc) .t-source-link {
+  margin-top: 4px;
+}
+
 .faq-more { margin: 26px 0 0; text-align: center; }
 .faq-more .btn { width: auto; min-width: 190px; padding: 12px 28px; }
 
