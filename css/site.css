@@ -1391,23 +1391,17 @@ h3 { line-height: 1.25; }
 
 /* Homepage testimonials: source logos, Nextdoor recommend line, clamped quotes */
 .t-yelp {
-  width: auto;
-  height: 22px;
+  width: 66px;
+  height: auto;
   display: block;
 }
 .t-nextdoor {
-  width: auto;
-  height: 18px;
-  max-width: 124px;
+  width: 70px;
+  max-width: 70px;
+  height: auto;
   display: block;
   object-fit: contain;
   object-position: right center;
-}
-@media (max-width: 699px) {
-  .t-nextdoor {
-    height: 16px;
-    max-width: 92px;
-  }
 }
 .t-recommend {
   margin: 12px 0;
@@ -1482,7 +1476,7 @@ h3 { line-height: 1.25; }
   align-items: start;
 }
 [data-review-clamp] .t-card:has(.t-loc) .t-source-link {
-  margin-top: 4px;
+  margin-top: 7px;
 }
 
 .faq-more { margin: 26px 0 0; text-align: center; }
