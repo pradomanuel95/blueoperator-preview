@@ -1411,13 +1411,15 @@ h3 { line-height: 1.25; }
   font-weight: 700;
   font-size: 0.92rem;
   line-height: 1.15;
-  color: #1b8a3a;
+  color: #3E8E5A;
   letter-spacing: 0;
 }
-.t-recommend svg {
-  width: 16px;
-  height: 16px;
+.t-recommend svg,
+.t-fave-icon {
+  width: 20px;
+  height: 20px;
   flex: none;
+  display: block;
 }
 [data-review-clamp] .t-card {
   min-height: 100%;
