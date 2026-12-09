@@ -1016,12 +1016,12 @@
   }
 
   var SRC_SIZES = "(max-width: 640px) 351px, (max-width: 899px) 640px, 360px";
-  // Smaller WebP copies (name-480.webp, name-800.webp, name-1200.webp) so phones do not download the full 1600px photo.
+  // Smaller WebP copies (name-480.webp ... name-1200.webp) so phones do not download the full 1600px photo.
   function srcsetAttrs(path, w) {
     var m = /^(.*)\.webp$/.exec(path);
     if (!m) return "";
     var parts = [];
-    [480, 800, 1200].forEach(function (r) {
+    [480, 640, 800, 1200].forEach(function (r) {
       if (r <= w * 0.92) parts.push(m[1] + "-" + r + ".webp " + r + "w");
     });
     if (!parts.length) return "";
