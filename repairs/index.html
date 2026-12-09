@@ -23,8 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" imagesrcset="../assets/repairs/equipment-pad-480.webp 480w, ../assets/repairs/equipment-pad-640.webp 640w, ../assets/repairs/equipment-pad-800.webp 800w, ../assets/repairs/equipment-pad-1200.webp 1200w, ../assets/repairs/equipment-pad.webp 1600w" imagesizes="(max-width: 640px) 389px, 1280px" fetchpriority="high">
-  <link rel="stylesheet" href="../css/site.css?v=1812091227">
+  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="../assets/repairs/equipment-pad-480.webp 480w, ../assets/repairs/equipment-pad-640.webp 640w, ../assets/repairs/equipment-pad-800.webp 800w, ../assets/repairs/equipment-pad-1200.webp 1200w, ../assets/repairs/equipment-pad.webp 1600w" imagesizes="(max-width: 640px) 389px, 1280px" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 769px)" href="../assets/repairs/equipment-pad.webp" fetchpriority="high">
+  <link rel="stylesheet" href="../css/site.css?v=1812091331">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/repairs/#webpage", "url": "https://www.blueoperatorpool.com/repairs/", "name": "Pool Equipment Repair in Miami-Dade | Blue Operator", "description": "Pool pump, filter, salt system, heater and automation repairs and installs in Miami-Dade.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "What pool equipment do you repair?", "acceptedAnswer": {"@type": "Answer", "text": "We work on pumps, filters, valves, gaskets and o-rings, above-ground plumbing, and salt systems. We also replace and install heat pumps, gas heaters, pumps, salt systems, filters and automation systems."}}, {"@type": "Question", "name": "Will I know the cost before you start?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We find the cause first, then give you a clear estimate. You always get an estimate before any additional work is done."}}, {"@type": "Question", "name": "Should I repair my pump or replace it?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the problem and the condition of the pump. We'll check it and tell you honestly which makes more sense for your pool, without pushing a replacement you don't need."}}, {"@type": "Question", "name": "Do you do resurfacing or pool construction?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your pool needs resurfacing or construction, we can refer you to partners we trust."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/repairs/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/repairs/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Repairs", "item": "https://www.blueoperatorpool.com/repairs/"}]}, {"@type": "Service", "@id": "https://www.blueoperatorpool.com/repairs/#service", "name": "Pool Repair", "serviceType": "Pool equipment repair and installation", "description": "Repair, replacement and installation of residential pool pumps, filters, valves, above-ground plumbing, salt systems, heat pumps, gas heaters and automation, with an estimate before any work.", "url": "https://www.blueoperatorpool.com/repairs/", "provider": {"@id": "https://www.blueoperatorpool.com/#business"}, "areaServed": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "audience": {"@type": "Audience", "audienceType": "Residential homeowners"}, "mainEntityOfPage": {"@id": "https://www.blueoperatorpool.com/repairs/#webpage"}}]}
@@ -42,7 +43,7 @@
 <header class="site-header">
   <div class="header-bar">
     <a class="logo" href="../">
-      <img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px">
+      <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px"><img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69"></picture>
     </a>
     <a class="header-phone" href="tel:+13059254491"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>305-925-4491</span></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
@@ -73,14 +74,14 @@
 <main id="main">
   <section class="hero rp-hero" aria-labelledby="hero-title">
     <figure class="hero-photo rp-hero-photo">
-      <img src="../assets/repairs/equipment-pad.webp" alt="Pool equipment pad with filter, pump, valves and plumbing" width="1600" height="1200" fetchpriority="high" style="object-position:center 55%" srcset="../assets/repairs/equipment-pad-480.webp 480w, ../assets/repairs/equipment-pad-640.webp 640w, ../assets/repairs/equipment-pad-800.webp 800w, ../assets/repairs/equipment-pad-1200.webp 1200w, ../assets/repairs/equipment-pad.webp 1600w" sizes="(max-width: 640px) 389px, 1280px">
+      <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/repairs/equipment-pad-480.webp 480w, ../assets/repairs/equipment-pad-640.webp 640w, ../assets/repairs/equipment-pad-800.webp 800w, ../assets/repairs/equipment-pad-1200.webp 1200w, ../assets/repairs/equipment-pad.webp 1600w" sizes="(max-width: 640px) 389px, 1280px"><img src="../assets/repairs/equipment-pad.webp" alt="Pool equipment pad with filter, pump, valves and plumbing" width="1600" height="1200" fetchpriority="high" style="object-position:center 55%"></picture>
     </figure>
     <div class="wrap rp-hero-grid">
       <div class="rp-hero-copy">
         <p class="rp-eyebrow">Pool Repairs</p>
         <h1 id="hero-title">Pool Repairs in Miami-Dade</h1>
         <p class="rp-sub">Fast, reliable pool repairs when you need them.</p>
-        <ul class="rp-hero-list"><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Pumps, filters, valves &amp; plumbing</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Salt systems, heaters &amp; automation</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Free estimate before any work</span></li></ul>
+        <ul class="rp-hero-list"><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Pumps, filters, valves &amp; plumbing</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Salt systems, heaters &amp; automation</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Free estimate before any work</span></li></ul>
       </div>
       <div class="rp-hero-actions">
         <p class="rp-call"><a class="btn btn-yellow" href="tel:3059254491"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>CALL 305-925-4491</a></p>
@@ -155,7 +156,7 @@
             <p class="review-name">Sofi B.</p>
             <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
           </div>
-          <a class="review-google-link" href="https://maps.app.goo.gl/hGmXubJ91jCaUYRU7" target="_blank" rel="noopener noreferrer" aria-label="Read Sofi B.’s review on Google"><img class="review-google" src="../assets/google-wordmark.png" alt="Google" width="74" height="26" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+          <a class="review-google-link" href="https://maps.app.goo.gl/hGmXubJ91jCaUYRU7" target="_blank" rel="noopener noreferrer" aria-label="Read Sofi B.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="review-google" src="../assets/google-wordmark.png" alt="Google" width="74" height="26"></picture></a>
         </div>
         <p class="review-quote">Manny was excellent. He immediately responded to my call and found a solution of a problem with my pool heater that 5 other companies denied repairing…</p>
         <p class="review-source">Google review · <a class="review-source-link" href="https://maps.app.goo.gl/hGmXubJ91jCaUYRU7" target="_blank" rel="noopener">View on Google</a></p>
@@ -167,35 +168,35 @@
     <div class="marquee">
       <div class="marquee-track">
         <ul class="partner-set">
-          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm"><img src="../assets/partner-angi.png" alt="Angi" width="308" height="185" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"></a></li>
-          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami"><img src="../assets/partner-yelp.png" alt="Yelp" width="460" height="225" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"></a></li>
-          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/"><img src="../assets/partner-nextdoor.png" alt="Nextdoor" width="444" height="62" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"></a></li>
-          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115"><img src="../assets/partner-yellowpages.png" alt="Yellow Pages" width="453" height="104" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"></a></li>
-          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704"><img src="../assets/partner-bbb.png" alt="BBB" width="451" height="172" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"></a></li>
+          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"><img src="../assets/partner-angi.png" alt="Angi" width="308" height="185"></picture></a></li>
+          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"><img src="../assets/partner-yelp.png" alt="Yelp" width="460" height="225"></picture></a></li>
+          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"><img src="../assets/partner-nextdoor.png" alt="Nextdoor" width="444" height="62"></picture></a></li>
+          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"><img src="../assets/partner-yellowpages.png" alt="Yellow Pages" width="453" height="104"></picture></a></li>
+          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"><img src="../assets/partner-bbb.png" alt="BBB" width="451" height="172"></picture></a></li>
           <li><span class="partner-static"><img src="../assets/partner-thumbtack.svg" alt="Thumbtack" width="140" height="20"></span></li>
         </ul>
         <ul class="partner-set" aria-hidden="true">
-          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><img src="../assets/partner-angi.png" alt="" width="308" height="185" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"></a></li>
-          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><img src="../assets/partner-yelp.png" alt="" width="460" height="225" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"></a></li>
-          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"></a></li>
-          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"></a></li>
-          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><img src="../assets/partner-bbb.png" alt="" width="451" height="172" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"></a></li>
+          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"><img src="../assets/partner-angi.png" alt="" width="308" height="185"></picture></a></li>
+          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"><img src="../assets/partner-yelp.png" alt="" width="460" height="225"></picture></a></li>
+          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62"></picture></a></li>
+          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104"></picture></a></li>
+          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"><img src="../assets/partner-bbb.png" alt="" width="451" height="172"></picture></a></li>
           <li><span class="partner-static"><img src="../assets/partner-thumbtack.svg" alt="" width="140" height="20"></span></li>
         </ul>
         <ul class="partner-set" aria-hidden="true">
-          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><img src="../assets/partner-angi.png" alt="" width="308" height="185" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"></a></li>
-          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><img src="../assets/partner-yelp.png" alt="" width="460" height="225" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"></a></li>
-          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"></a></li>
-          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"></a></li>
-          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><img src="../assets/partner-bbb.png" alt="" width="451" height="172" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"></a></li>
+          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"><img src="../assets/partner-angi.png" alt="" width="308" height="185"></picture></a></li>
+          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"><img src="../assets/partner-yelp.png" alt="" width="460" height="225"></picture></a></li>
+          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62"></picture></a></li>
+          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104"></picture></a></li>
+          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"><img src="../assets/partner-bbb.png" alt="" width="451" height="172"></picture></a></li>
           <li><span class="partner-static"><img src="../assets/partner-thumbtack.svg" alt="" width="140" height="20"></span></li>
         </ul>
         <ul class="partner-set" aria-hidden="true">
-          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><img src="../assets/partner-angi.png" alt="" width="308" height="185" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"></a></li>
-          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><img src="../assets/partner-yelp.png" alt="" width="460" height="225" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"></a></li>
-          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"></a></li>
-          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"></a></li>
-          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><img src="../assets/partner-bbb.png" alt="" width="451" height="172" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"></a></li>
+          <li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w" sizes="(max-width: 640px) 66px, 87px"><img src="../assets/partner-angi.png" alt="" width="308" height="185"></picture></a></li>
+          <li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w" sizes="(max-width: 640px) 77px, 99px"><img src="../assets/partner-yelp.png" alt="" width="460" height="225"></picture></a></li>
+          <li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w" sizes="(max-width: 640px) 165px, 190px"><img src="../assets/partner-nextdoor.png" alt="" width="444" height="62"></picture></a></li>
+          <li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w" sizes="(max-width: 640px) 125px, 157px"><img src="../assets/partner-yellowpages.png" alt="" width="453" height="104"></picture></a></li>
+          <li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w" sizes="(max-width: 640px) 104px, 137px"><img src="../assets/partner-bbb.png" alt="" width="451" height="172"></picture></a></li>
           <li><span class="partner-static"><img src="../assets/partner-thumbtack.svg" alt="" width="140" height="20"></span></li>
         </ul>
       </div>
@@ -226,7 +227,7 @@
         </div>
       <div class="rp-typical">
         <h2 id="typical-title">Typical repairs include:</h2>
-        <ul class="rp-checks"><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Pump repairs (motor, seals, priming issues)</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Filter repairs (leaks, pressure problems, media replacement)</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Valves, gaskets, and o-rings</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Plumbing above ground (fittings, unions, leaks)</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Salt system troubleshooting and cleaning</span></li></ul>
+        <ul class="rp-checks"><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Pump repairs (motor, seals, priming issues)</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Filter repairs (leaks, pressure problems, media replacement)</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Valves, gaskets, and o-rings</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Plumbing above ground (fittings, unions, leaks)</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Salt system troubleshooting and cleaning</span></li></ul>
       </div>
     </div>
   </section>
@@ -240,14 +241,14 @@
           <div class="ba-slider ba-contain" style="--pos:50%;--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;" role="slider" tabindex="0" aria-label="Before and after comparison, heat pump replacement in Coral Gables" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
             <div class="ba-after">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/heat-pump-after-480.webp 480w, ../assets/repairs/heat-pump-after-640.webp 640w, ../assets/repairs/heat-pump-after-800.webp 800w, ../assets/repairs/heat-pump-after-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/heat-pump-after.webp">
                 <img src="../assets/repairs/heat-pump-after.jpg" alt="New Thermeau heat pump on a concrete pad beside a stucco wall, with new white PVC plumbing." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-after">After</span>
             </div>
             <div class="ba-before">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/heat-pump-before-480.webp 480w, ../assets/repairs/heat-pump-before-640.webp 640w, ../assets/repairs/heat-pump-before-800.webp 800w, ../assets/repairs/heat-pump-before-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/heat-pump-before.webp">
                 <img src="../assets/repairs/heat-pump-before.jpg" alt="Old tan heat pump beside a stucco wall, with a weathered fan guard and existing plumbing." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-before">Before</span>
@@ -273,14 +274,14 @@
           <div class="ba-slider ba-contain" style="--pos:50%;--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;" role="slider" tabindex="0" aria-label="Before and after comparison, Jacuzzi variable-speed pump replacement in Kendall" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
             <div class="ba-after">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/jacuzzi-vs-after-480.webp 480w, ../assets/repairs/jacuzzi-vs-after-640.webp 640w, ../assets/repairs/jacuzzi-vs-after-800.webp 800w, ../assets/repairs/jacuzzi-vs-after-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/jacuzzi-vs-after.webp">
                 <img src="../assets/repairs/jacuzzi-vs-after.jpg" alt="Tan Jacuzzi variable-speed pool pump on a concrete pad, with a filter tank behind it." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-after">After</span>
             </div>
             <div class="ba-before">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/jacuzzi-vs-before-480.webp 480w, ../assets/repairs/jacuzzi-vs-before-640.webp 640w, ../assets/repairs/jacuzzi-vs-before-800.webp 800w, ../assets/repairs/jacuzzi-vs-before-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/jacuzzi-vs-before.webp">
                 <img src="../assets/repairs/jacuzzi-vs-before.jpg" alt="Black Jacuzzi variable-speed pool pump with a digital keypad, photographed on the same pad during the replacement." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-before">Before</span>
@@ -306,14 +307,14 @@
           <div class="ba-slider ba-contain" style="--pos:50%;--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;" role="slider" tabindex="0" aria-label="Before and after comparison, single-speed pump replaced with a Jandy VS FloPro variable-speed pump" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
             <div class="ba-after">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/pump-vs-flopro-after-480.webp 480w, ../assets/repairs/pump-vs-flopro-after-640.webp 640w, ../assets/repairs/pump-vs-flopro-after-800.webp 800w, ../assets/repairs/pump-vs-flopro-after-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/pump-vs-flopro-after.webp">
                 <img src="../assets/repairs/pump-vs-flopro-after.jpg" alt="New Jandy VS FloPro variable-speed pump on the same concrete pad and filter tank, with a digital controller on the plumbing." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-after">After</span>
             </div>
             <div class="ba-before">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/pump-vs-flopro-before-480.webp 480w, ../assets/repairs/pump-vs-flopro-before-640.webp 640w, ../assets/repairs/pump-vs-flopro-before-800.webp 800w, ../assets/repairs/pump-vs-flopro-before-1200.webp 1200w" sizes="(max-width: 640px) 351px, 341px">
+                <source type="image/webp" srcset="../assets/repairs/pump-vs-flopro-before.webp">
                 <img src="../assets/repairs/pump-vs-flopro-before.jpg" alt="Old single-speed pool pump on a concrete pad, with worn plumbing, a filter tank, and a blue-handled valve." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-before">Before</span>
@@ -339,14 +340,14 @@
           <div class="ba-slider ba-contain" style="--pos:50%;--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;" role="slider" tabindex="0" aria-label="Before and after comparison, pump and skimmer and main drain valve replacement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
             <div class="ba-after">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/pump-valves-after-480.webp 480w, ../assets/repairs/pump-valves-after-640.webp 640w, ../assets/repairs/pump-valves-after-800.webp 800w, ../assets/repairs/pump-valves-after-1200.webp 1200w" sizes="341px">
+                <source type="image/webp" srcset="../assets/repairs/pump-valves-after.webp">
                 <img src="../assets/repairs/pump-valves-after.jpg" alt="New Hayward Super Pump 700 single-speed pool pump on the same pad, with new skimmer and main drain valves." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-after">After</span>
             </div>
             <div class="ba-before">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/pump-valves-before-480.webp 480w, ../assets/repairs/pump-valves-before-640.webp 640w, ../assets/repairs/pump-valves-before-800.webp 800w, ../assets/repairs/pump-valves-before-1200.webp 1200w" sizes="341px">
+                <source type="image/webp" srcset="../assets/repairs/pump-valves-before.webp">
                 <img src="../assets/repairs/pump-valves-before.jpg" alt="Single-speed pool pump on a concrete pad, with white PVC plumbing and blue-handled skimmer and main drain valves, before replacement." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-before">Before</span>
@@ -371,7 +372,7 @@
         <figure class="recent-work-job" data-job-id="heat-pump-install">
           <div class="ba-photo ba-contain" style="--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;">
             <picture>
-              <source type="image/webp" srcset="../assets/repairs/heat-pump-install-480.webp 480w, ../assets/repairs/heat-pump-install-640.webp 640w, ../assets/repairs/heat-pump-install-800.webp 800w, ../assets/repairs/heat-pump-install-1200.webp 1200w" sizes="341px">
+              <source type="image/webp" srcset="../assets/repairs/heat-pump-install.webp">
                 <img src="../assets/repairs/heat-pump-install.jpg" alt="New Moov 50,000 BTU heat pump installed on a concrete pad in front of a wood fence." width="1600" height="1699" loading="lazy" decoding="async">
             </picture>
             <span class="ba-tag ba-tag-after">New install</span>
@@ -387,14 +388,14 @@
           <div class="ba-slider ba-contain" style="--pos:50%;--ba-w:1600;--ba-h:1699;aspect-ratio:1600/1699;" role="slider" tabindex="0" aria-label="Before and after comparison, valve replacement and salt system installation in Cutler Bay" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
             <div class="ba-after">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/valves-salt-after-480.webp 480w, ../assets/repairs/valves-salt-after-640.webp 640w, ../assets/repairs/valves-salt-after-800.webp 800w, ../assets/repairs/valves-salt-after-1200.webp 1200w" sizes="341px">
+                <source type="image/webp" srcset="../assets/repairs/valves-salt-after.webp">
                 <img src="../assets/repairs/valves-salt-after.jpg" alt="Three new blue-handle suction-side valves and a Jandy salt cell installed on a pool equipment pad, with the filter tank above." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-after">After</span>
             </div>
             <div class="ba-before">
               <picture>
-                <source type="image/webp" srcset="../assets/repairs/valves-salt-before-480.webp 480w, ../assets/repairs/valves-salt-before-640.webp 640w, ../assets/repairs/valves-salt-before-800.webp 800w, ../assets/repairs/valves-salt-before-1200.webp 1200w" sizes="341px">
+                <source type="image/webp" srcset="../assets/repairs/valves-salt-before.webp">
                 <img src="../assets/repairs/valves-salt-before.jpg" alt="Old suction-side valves with worn gray handles on a pool equipment pad, with the filter tank above and no salt cell." width="1600" height="1699" loading="lazy" decoding="async">
               </picture>
               <span class="ba-tag ba-tag-before">Before</span>
@@ -422,7 +423,7 @@
         <blockquote>
           <p>Very friendly, trustworthy, and reliable. Manuel is awesome. Very knowledgeable and hard working. Great customer service</p>
         </blockquote>
-        <figcaption class="recent-work-quote-by"><span>— Ravi U., Google review</span> <img class="card-review-google" src="../assets/google-wordmark.png" alt="" width="74" height="16" decoding="async" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></figcaption>
+        <figcaption class="recent-work-quote-by"><span>— Ravi U., Google review</span> <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="card-review-google" src="../assets/google-wordmark.png" alt="" width="74" height="16" decoding="async"></picture></figcaption>
         <p class="recent-work-quote-link"><a href="https://maps.app.goo.gl/VmsCgL42L4mNBx918" target="_blank" rel="noopener noreferrer">View on Google</a></p>
       </figure>
       <p class="recent-work-more"><a href="../our-work/#repairs">See more of our work</a></p>
@@ -433,13 +434,13 @@
     <div class="local-grid">
       <figure class="local-photo rp-replace-photo">
         <div class="local-photo-frame">
-          <img src="../assets/repairs/replacements-pad.webp" alt="Pool equipment pad with heater, filter, pump and automation" width="1600" height="900" loading="lazy" style="object-position:center 40%" srcset="../assets/repairs/replacements-pad-480.webp 480w, ../assets/repairs/replacements-pad-640.webp 640w, ../assets/repairs/replacements-pad-800.webp 800w, ../assets/repairs/replacements-pad-1200.webp 1200w" sizes="(max-width: 640px) 389px, 528px" decoding="async">
+          <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/repairs/replacements-pad-480.webp 480w, ../assets/repairs/replacements-pad-640.webp 640w, ../assets/repairs/replacements-pad-800.webp 800w, ../assets/repairs/replacements-pad-1200.webp 1200w" sizes="(max-width: 640px) 389px, 528px"><img src="../assets/repairs/replacements-pad.webp" alt="Pool equipment pad with heater, filter, pump and automation" width="1600" height="900" loading="lazy" style="object-position:center 40%" decoding="async"></picture>
         </div>
       </figure>
       <div class="local-copy">
         <h2 id="replace-title">Replacements and installations</h2>
         <p>Sometimes a repair isn't worth it, and a new piece of equipment will save you money and headaches. When that's the case, we'll tell you straight and help you pick the right option for your pool. We replace and install:</p>
-        <ul class="rp-checks rp-checks-tight"><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Heat pumps and gas heaters</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Single speed and variable speed pumps</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Salt systems</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Sand, cartridge and DE filters</span></li><li><img src="../assets/check.png" alt="" width="20" height="20" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><span>Automation systems</span></li></ul>
+        <ul class="rp-checks rp-checks-tight"><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Heat pumps and gas heaters</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Single speed and variable speed pumps</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Salt systems</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Sand, cartridge and DE filters</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Automation systems</span></li></ul>
       </div>
     </div>
   </section>
@@ -504,7 +505,7 @@
               <p class="t-name">Jesus G.</p>
               <p class="t-date">Google review</p>
             </div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/T3sRR86o2gK7e9e27" target="_blank" rel="noopener noreferrer" aria-label="Read Jesus G.’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/T3sRR86o2gK7e9e27" target="_blank" rel="noopener noreferrer" aria-label="Read Jesus G.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>I contacted Manny to help me with algae I could not kill. Manny arrived and noted my salt cell was not working and the PH was extremely high. He did a great job, clean the cell, balanced the pool chemicals and kill the algae. I have owned the pool for 15+ years and had always done the maintenance myself. After Manny’s visit I realized that it was best to have the pool serviced by a professional like Manny.</p>
@@ -517,7 +518,7 @@
               <p class="t-name">Maia &amp; Michael T.</p>
               <p class="t-date">Google review</p>
             </div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/faZ4jepvvDuEkiEc7" target="_blank" rel="noopener noreferrer" aria-label="Read Maia &amp;amp; Michael T.’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/faZ4jepvvDuEkiEc7" target="_blank" rel="noopener noreferrer" aria-label="Read Maia &amp;amp; Michael T.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>Manny and team are very responsive, always positive, and proficient in pool maintenance and repair. Better than the two previous companies we had servicing our pool.</p>
@@ -530,7 +531,7 @@
               <p class="t-name">Yali S.</p>
               <p class="t-date">Google review</p>
             </div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/fEnQTYN5xsQ2Fgwv6" target="_blank" rel="noopener noreferrer" aria-label="Read Yali S.’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/fEnQTYN5xsQ2Fgwv6" target="_blank" rel="noopener noreferrer" aria-label="Read Yali S.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>I have had three different pool services in the last 10 years until I found this one. Excellent service, Manuel is always available for any issues with the pool. He does not only do the “usual” weekly maintenance but he makes sure that everything is working properly. We are very please with his service.</p>
@@ -543,7 +544,7 @@
               <p class="t-name">Nelson T.</p>
               <p class="t-date">Google review</p>
             </div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/2mMafAoUHnNhrUz79" target="_blank" rel="noopener noreferrer" aria-label="Read Nelson T.’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/2mMafAoUHnNhrUz79" target="_blank" rel="noopener noreferrer" aria-label="Read Nelson T.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>Manuel did outstanding job in taking care and fixing my pool He cares about his job and customers</p>
@@ -556,14 +557,14 @@
               <p class="t-name">Angel F.</p>
               <p class="t-date">Google review</p>
             </div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/k4ye7cT9Z89faMYG8" target="_blank" rel="noopener noreferrer" aria-label="Read Angel F.’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/k4ye7cT9Z89faMYG8" target="_blank" rel="noopener noreferrer" aria-label="Read Angel F.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>Manuel's work is top of the line. He's quick but very thorough at his job!</p>
           <a class="t-review-link" href="https://maps.app.goo.gl/k4ye7cT9Z89faMYG8" target="_blank" rel="noopener">View on Google</a>
         </article>
         <a class="t-card t-card-more" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" target="_blank" rel="noopener noreferrer">
-          <img class="t-more-google" src="../assets/google-wordmark.png" alt="Google" width="84" height="30" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px">
+          <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-more-google" src="../assets/google-wordmark.png" alt="Google" width="84" height="30"></picture>
           <p class="t-stars t-more-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p class="t-more-title">5.0 Stars on Google</p>
           <p class="t-more-copy">Want to see more? Read all of our homeowner reviews on our Google profile.</p>
@@ -623,8 +624,8 @@
         <p>Sun: Closed</p>
       </div>
       <ul class="social">
-        <li><a href="https://www.facebook.com/profile.php?id=100088062919705" aria-label="Facebook"><img src="../assets/facebook.png" alt="Facebook" width="22" height="22" srcset="../assets/facebook-png-28.webp 28w, ../assets/facebook-png-56.webp 56w, ../assets/facebook-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"></a></li>
-        <li><a href="https://www.instagram.com/blueoperatorpool/" aria-label="Instagram"><img src="../assets/instagram.png" alt="Instagram" width="22" height="22" srcset="../assets/instagram-png-28.webp 28w, ../assets/instagram-png-56.webp 56w, ../assets/instagram-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100088062919705" aria-label="Facebook"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/facebook-png-28.webp 28w, ../assets/facebook-png-56.webp 56w, ../assets/facebook-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"><img src="../assets/facebook.png" alt="Facebook" width="22" height="22"></picture></a></li>
+        <li><a href="https://www.instagram.com/blueoperatorpool/" aria-label="Instagram"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/instagram-png-28.webp 28w, ../assets/instagram-png-56.webp 56w, ../assets/instagram-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"><img src="../assets/instagram.png" alt="Instagram" width="22" height="22"></picture></a></li>
       </ul>
     </div>
     <div class="footer-areas">
@@ -660,7 +661,7 @@
   </div>
   <p class="copyright">© 2026 by Blue Operator Inc.</p>
 </footer>
-<script src="../js/site.js?v=1812091227" defer></script>
+<script src="../js/site.js?v=1812091331" defer></script>
 <script src="../js/ba-slider.js?v=1811290750" defer></script>
 
 </div>

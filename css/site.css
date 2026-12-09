@@ -2220,7 +2220,9 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   -webkit-user-drag: none;
 }
 .ba-slider > .ba-after,
-.ba-slider > .ba-before {
+.ba-slider > .ba-before,
+.ba-slider > picture.bo-pic > .ba-after,
+.ba-slider > picture.bo-pic > .ba-before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3409,3 +3411,9 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
   .sr-teaser-copy p { font-size: 0.92rem; margin-bottom: 6px; }
   .sr-teaser-cta { font-size: 0.9rem; }
 }
+
+/* Responsive images: the <picture class="bo-pic"> wrapper only offers a lighter WebP on phones (max-width: 768px).
+   display: contents keeps the wrapper out of layout, so the <img> is laid out exactly as without it. */
+picture.bo-pic { display: contents; }
+/* Chrome treats <source> inside a display:contents <picture> as a box (it would take a grid/flex slot), so hide it. */
+picture.bo-pic > source { display: none; }

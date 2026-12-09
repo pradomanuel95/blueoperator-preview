@@ -1015,9 +1015,10 @@
     return specs;
   }
 
-  var SRC_SIZES = "(max-width: 640px) 351px, (max-width: 899px) 640px, 360px";
-  // Smaller WebP copies (name-480.webp ... name-1200.webp) so phones do not download the full 1600px photo.
-  function srcsetAttrs(path, w) {
+  // Lighter WebP copies (name-480.webp ... name-1200.webp) are offered only on phones (max-width: 768px).
+  // Wider screens load the original file from <img src>, exactly as before. The <picture> wrapper has
+  // display: contents, so layout is unchanged; child-combinator CSS also lists the wrapper.
+  function mobileSource(path, w) {
     var m = /^(.*)\.webp$/.exec(path);
     if (!m) return "";
     var parts = [];
@@ -1026,8 +1027,9 @@
     });
     if (!parts.length) return "";
     parts.push(path + " " + w + "w");
-    return ' srcset="' + escapeHtml(parts.join(", ")) + '" sizes="' + SRC_SIZES + '"';
+    return '<picture class="bo-pic"><source media="(max-width: 768px)" srcset="' + escapeHtml(parts.join(", ")) + '" sizes="(max-width: 640px) 351px, 640px">';
   }
+  function closePic(path, w) { return mobileSource(path, w) ? "</picture>" : ""; }
 
   function renderPool(pool, index) {
     var src = IMG_DIR + (pool.photo || "");
@@ -1051,7 +1053,7 @@
     return (
       '<figure class="recent-work-job serviced-pools-card" data-pool-id="' + escapeHtml(pool.id || "") + '">' +
         '<div class="serviced-pools-photo">' +
-          '<img src="' + escapeHtml(src) + '"' + srcsetAttrs(src, w) + ' alt="' + escapeHtml(pool.alt || "") + '" width="' + w + '" height="' + h + '"' + eager + ' decoding="async">' +
+          mobileSource(src, w) + '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(pool.alt || "") + '" width="' + w + '" height="' + h + '"' + eager + ' decoding="async">' + closePic(src, w) +
         "</div>" +
         '<figcaption class="recent-work-caption">' +
           title +
