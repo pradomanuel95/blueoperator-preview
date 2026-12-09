@@ -1015,6 +1015,20 @@
     return specs;
   }
 
+  var SRC_SIZES = "(max-width: 640px) 351px, (max-width: 899px) 640px, 360px";
+  // Smaller WebP copies (name-480.webp, name-800.webp, name-1200.webp) so phones do not download the full 1600px photo.
+  function srcsetAttrs(path, w) {
+    var m = /^(.*)\.webp$/.exec(path);
+    if (!m) return "";
+    var parts = [];
+    [480, 800, 1200].forEach(function (r) {
+      if (r <= w * 0.92) parts.push(m[1] + "-" + r + ".webp " + r + "w");
+    });
+    if (!parts.length) return "";
+    parts.push(path + " " + w + "w");
+    return ' srcset="' + escapeHtml(parts.join(", ")) + '" sizes="' + SRC_SIZES + '"';
+  }
+
   function renderPool(pool, index) {
     var src = IMG_DIR + (pool.photo || "");
     var w = pool.width || 1600;
@@ -1037,7 +1051,7 @@
     return (
       '<figure class="recent-work-job serviced-pools-card" data-pool-id="' + escapeHtml(pool.id || "") + '">' +
         '<div class="serviced-pools-photo">' +
-          '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(pool.alt || "") + '" width="' + w + '" height="' + h + '"' + eager + ' decoding="async">' +
+          '<img src="' + escapeHtml(src) + '"' + srcsetAttrs(src, w) + ' alt="' + escapeHtml(pool.alt || "") + '" width="' + w + '" height="' + h + '"' + eager + ' decoding="async">' +
         "</div>" +
         '<figcaption class="recent-work-caption">' +
           title +

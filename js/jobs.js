@@ -287,6 +287,20 @@
     return specs;
   }
 
+  var SRC_SIZES = "(max-width: 640px) 351px, (max-width: 899px) 640px, 360px";
+  // Smaller WebP copies (name-480.webp, name-800.webp, name-1200.webp) so phones do not download the full 1600px photo.
+  function srcsetAttrs(path, w) {
+    var m = /^(.*)\.webp$/.exec(path);
+    if (!m) return "";
+    var parts = [];
+    [480, 800, 1200].forEach(function (r) {
+      if (r <= w * 0.92) parts.push(m[1] + "-" + r + ".webp " + r + "w");
+    });
+    if (!parts.length) return "";
+    parts.push(path + " " + w + "w");
+    return ' srcset="' + escapeHtml(parts.join(", ")) + '" sizes="' + SRC_SIZES + '"';
+  }
+
   function renderJob(job) {
     var before = IMG_DIR + job.before;
     var after = IMG_DIR + job.after;
@@ -312,8 +326,8 @@
     return (
       '<figure class="recent-work-job" data-job-id="' + escapeHtml(job.id || "") + '">' +
         '<div class="ba-slider" style="--pos:50%;--ba-w:' + w + ";--ba-h:" + h + ';" role="slider" tabindex="0" aria-label="' + escapeHtml(aria) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">' +
-          '<img class="ba-after" src="' + escapeHtml(after) + '" alt="' + escapeHtml(job.altAfter || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
-          '<img class="ba-before" src="' + escapeHtml(before) + '" alt="' + escapeHtml(job.altBefore || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
+          '<img class="ba-after" src="' + escapeHtml(after) + '"' + srcsetAttrs(after, w) + ' alt="' + escapeHtml(job.altAfter || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
+          '<img class="ba-before" src="' + escapeHtml(before) + '"' + srcsetAttrs(before, w) + ' alt="' + escapeHtml(job.altBefore || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
           '<div class="ba-handle" aria-hidden="true">' +
             '<span class="ba-line"></span>' +
             '<span class="ba-knob">' +
