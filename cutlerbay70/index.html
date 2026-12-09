@@ -24,7 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/site.css?v=1812070943">
+  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" imagesizes="(max-width: 640px) 433px, 1280px" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 769px)" href="../assets/hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="../css/site.css?v=1812091331">
   <link rel="stylesheet" href="../css/campaign.css?v=1811221400">
   <script>document.documentElement.classList.add("js");</script>
 <!-- Google tag (gtag.js) -->
@@ -41,7 +43,7 @@
 <header class="site-header">
   <div class="header-bar">
     <a class="logo" href="../">
-      <img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69">
+      <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px"><img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69"></picture>
     </a>
     <a class="header-phone" href="tel:+13059254491"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>305-925-4491</span></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
@@ -71,7 +73,7 @@
 
 <main id="main">
   <section class="cp-hero " aria-labelledby="hero-title">
-    <figure class="cp-hero-photo"><img src="../assets/hero.jpg" alt="" fetchpriority="high"></figure>
+    <figure class="cp-hero-photo"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" sizes="(max-width: 640px) 433px, 1280px"><img src="../assets/hero.jpg" alt="" fetchpriority="high" width="768" height="1001"></picture></figure>
     <div class="wrap narrow cp-hero-inner">
       <p class="cp-lang"><a href="../postal/" hreflang="es">Español →</a></p>
       
@@ -101,24 +103,24 @@
     </div>
   </section>
 
-  <section class="cp-checksec"><div class="wrap narrow"><ul class="cp-checks"><li><img src="../assets/check.png" alt="" width="20" height="20"><span>We’ll call or text you to discuss your pool’s needs.</span></li><li><img src="../assets/check.png" alt="" width="20" height="20"><span>You’ll get a clear, no-surprises quote, and a pool care plan you can count on.</span></li><li><img src="../assets/check.png" alt="" width="20" height="20"><span>Locally Owned, No Contracts, 100% Reliable</span></li></ul></div></section>
+  <section class="cp-checksec"><div class="wrap narrow"><ul class="cp-checks"><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>We’ll call or text you to discuss your pool’s needs.</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>You’ll get a clear, no-surprises quote, and a pool care plan you can count on.</span></li><li><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w" sizes="(max-width: 640px) 22px, 20px"><img src="../assets/check.png" alt="" width="20" height="20"></picture><span>Locally Owned, No Contracts, 100% Reliable</span></li></ul></div></section>
 
   <section class="why cp-why" aria-labelledby="why-title" data-reveal>
     <div class="wrap">
       <h2 id="why-title">Why Switch to Blue Operator Pool Service?</h2>
       <div class="why-grid">
         <article>
-          <img src="../assets/icon-show-up.png" alt="" width="88" height="88" loading="lazy">
+          <img src="../assets/icon-show-up.png" alt="" width="88" height="88" loading="lazy" decoding="async">
           <h3>We Show Up Every Time</h3>
           <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came—and what we did.</p>
         </article>
         <article>
-          <img src="../assets/icon-water.png" alt="" width="88" height="88" loading="lazy">
+          <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-water-png-72.webp 72w, ../assets/icon-water-png-144.webp 144w, ../assets/icon-water-png-289.webp 289w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-water.png" alt="" width="88" height="88" loading="lazy" decoding="async"></picture>
           <h3>No Green Guarantee</h3>
           <p>If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.</p>
         </article>
         <article>
-          <img src="../assets/icon-pricing.png" alt="" width="88" height="88" loading="lazy">
+          <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-pricing-png-72.webp 72w, ../assets/icon-pricing-png-144.webp 144w, ../assets/icon-pricing-png-282.webp 282w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-pricing.png" alt="" width="88" height="88" loading="lazy" decoding="async"></picture>
           <h3>No Surprise Charges. Ever.</h3>
           <p>You’ll always know what you’re paying for. No hidden fees, no nonsense—just honest, upfront pricing.</p>
         </article>
@@ -135,7 +137,7 @@
           <header>
             <span class="t-avatar" style="background:#34a853" aria-hidden="true">I</span>
             <div><p class="t-name">Italo Ungherese</p><p class="t-date">Sep 6 2026</p></div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/1UhZQzM9RAfTYd7k7" target="_blank" rel="noopener noreferrer" aria-label="Read Italo Ungherese’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/1UhZQzM9RAfTYd7k7" target="_blank" rel="noopener noreferrer" aria-label="Read Italo Ungherese’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 69px, 62px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>“Manuel came on a short notice and got rid of the algae in my pool immediately. I'm setting up a weekly service schedule with him.”</p>
@@ -145,7 +147,7 @@
           <header>
             <span class="t-avatar" style="background:#7b61ff" aria-hidden="true">S</span>
             <div><p class="t-name">Sheila Logue</p><p class="t-date">Aug 26 2026</p></div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/iQHVXYKWG2haKQG79" target="_blank" rel="noopener noreferrer" aria-label="Read Sheila Logue’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/iQHVXYKWG2haKQG79" target="_blank" rel="noopener noreferrer" aria-label="Read Sheila Logue’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 69px, 62px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>“Manny keeps our pool sparkling clean! He is the best pool person we have had in many years. I highly recommend him.”</p>
@@ -155,7 +157,7 @@
           <header>
             <span class="t-avatar" style="background:#1a73e8" aria-hidden="true">A</span>
             <div><p class="t-name">Adam Kinkler</p><p class="t-date">Aug 23 2026</p></div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/g6ke465DcqzRKcjw7" target="_blank" rel="noopener noreferrer" aria-label="Read Adam Kinkler’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/g6ke465DcqzRKcjw7" target="_blank" rel="noopener noreferrer" aria-label="Read Adam Kinkler’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 69px, 62px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>“I have been using this company for 5 months and I am very happy. Great service and great price!”</p>
@@ -165,7 +167,7 @@
           <header>
             <span class="t-avatar" style="background:#e85d4c" aria-hidden="true">D</span>
             <div><p class="t-name">Dikka Amuchastegui</p><p class="t-date">Aug 17 2026</p></div>
-            <a class="t-google-link" href="https://maps.app.goo.gl/LxvMh2UPoH7RpUDv9" target="_blank" rel="noopener noreferrer" aria-label="Read Dikka Amuchastegui’s review on Google"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></a>
+            <a class="t-google-link" href="https://maps.app.goo.gl/LxvMh2UPoH7RpUDv9" target="_blank" rel="noopener noreferrer" aria-label="Read Dikka Amuchastegui’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 69px, 62px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
           <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>“Consistent service with great communication! Our pool has never looked better.”</p>
@@ -236,8 +238,8 @@
         <p>Sun: Closed</p>
       </div>
       <ul class="social">
-        <li><a href="https://www.facebook.com/profile.php?id=100088062919705" aria-label="Facebook"><img src="../assets/facebook.png" alt="Facebook" width="22" height="22"></a></li>
-        <li><a href="https://www.instagram.com/blueoperatorpool/" aria-label="Instagram"><img src="../assets/instagram.png" alt="Instagram" width="22" height="22"></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100088062919705" aria-label="Facebook"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/facebook-png-28.webp 28w, ../assets/facebook-png-56.webp 56w, ../assets/facebook-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"><img src="../assets/facebook.png" alt="Facebook" width="22" height="22"></picture></a></li>
+        <li><a href="https://www.instagram.com/blueoperatorpool/" aria-label="Instagram"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/instagram-png-28.webp 28w, ../assets/instagram-png-56.webp 56w, ../assets/instagram-png-125.webp 125w" sizes="(max-width: 640px) 20px, 18px"><img src="../assets/instagram.png" alt="Instagram" width="22" height="22"></picture></a></li>
       </ul>
     </div>
     <div class="footer-areas">
@@ -273,7 +275,7 @@
   </div>
   <p class="copyright">© 2026 by Blue Operator Inc.</p>
 </footer>
-<script src="../js/site.js?v=1812070943" defer></script>
+<script src="../js/site.js?v=1812091331" defer></script>
 
 </div>
 </body>

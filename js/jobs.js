@@ -287,6 +287,22 @@
     return specs;
   }
 
+  // Lighter WebP copies (name-480.webp ... name-1200.webp) are offered only on phones (max-width: 768px).
+  // Wider screens load the original file from <img src>, exactly as before. The <picture> wrapper has
+  // display: contents, so layout is unchanged; child-combinator CSS also lists the wrapper.
+  function mobileSource(path, w) {
+    var m = /^(.*)\.webp$/.exec(path);
+    if (!m) return "";
+    var parts = [];
+    [480, 640, 800, 1200].forEach(function (r) {
+      if (r <= w * 0.92) parts.push(m[1] + "-" + r + ".webp " + r + "w");
+    });
+    if (!parts.length) return "";
+    parts.push(path + " " + w + "w");
+    return '<picture class="bo-pic"><source media="(max-width: 768px)" srcset="' + escapeHtml(parts.join(", ")) + '" sizes="(max-width: 640px) 351px, 640px">';
+  }
+  function closePic(path, w) { return mobileSource(path, w) ? "</picture>" : ""; }
+
   function renderJob(job) {
     var before = IMG_DIR + job.before;
     var after = IMG_DIR + job.after;
@@ -312,8 +328,8 @@
     return (
       '<figure class="recent-work-job" data-job-id="' + escapeHtml(job.id || "") + '">' +
         '<div class="ba-slider" style="--pos:50%;--ba-w:' + w + ";--ba-h:" + h + ';" role="slider" tabindex="0" aria-label="' + escapeHtml(aria) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">' +
-          '<img class="ba-after" src="' + escapeHtml(after) + '" alt="' + escapeHtml(job.altAfter || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
-          '<img class="ba-before" src="' + escapeHtml(before) + '" alt="' + escapeHtml(job.altBefore || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' +
+          mobileSource(after, w) + '<img class="ba-after" src="' + escapeHtml(after) + '" alt="' + escapeHtml(job.altAfter || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(after, w) +
+          mobileSource(before, w) + '<img class="ba-before" src="' + escapeHtml(before) + '" alt="' + escapeHtml(job.altBefore || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(before, w) +
           '<div class="ba-handle" aria-hidden="true">' +
             '<span class="ba-line"></span>' +
             '<span class="ba-knob">' +
