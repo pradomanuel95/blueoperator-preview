@@ -225,6 +225,7 @@
     var lang = camp ? camp.lang : (document.documentElement.lang === 'es' ? 'es' : 'en');
     var L = STR[lang];
     addHoneypot(form); phoneGuard(form, L);
+    if (!aiperPv) leadSourceFields(form);
     var zip = form.elements['Zip code'];
     if (zip) { zip.setAttribute('inputmode', 'numeric'); zip.setAttribute('pattern', '[0-9]{5}'); zip.setAttribute('maxlength', '5'); }
 
@@ -274,6 +275,7 @@
         payload.shallow_depth_ft = blank(r.shallowFt); payload.deep_depth_ft = blank(r.deepFt); payload.depth_too_shallow = !!r.depthTooShallow;
         payload.page_version = es ? 'postcard-es' : 'postcard-en'; payload.language = es ? 'Spanish' : 'English'; payload.lead_source = es ? 'Postcard-ES' : 'Postcard-EN';
         payload.entry_src = entrySrc(); payload.promo_code = camp.promo; payload.source = camp.source || ''; payload.coupon_code = camp.coupon_code || '';
+        var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];   // campaign quote forms: send attribution keys (how_heard stays empty, no dropdown here)
       }
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (res) {
