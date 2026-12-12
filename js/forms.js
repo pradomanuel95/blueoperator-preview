@@ -72,6 +72,28 @@
   function entrySrc() { var q = new URLSearchParams(location.search).get('src') || ''; q = q.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); return q || 'direct'; }
   var blank = function (n) { return n === null || n === undefined ? '' : n; };
 
+  // ---------- lead-source attribution (first-party storage, 90 days) ----------
+  // The inline Google Ads snippet on every page saves bo_attr (utm_*, gclid, landing page, referrer host) when a visit carries them.
+  var ATTR_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid'];
+  function readAttr() {
+    var a = {};
+    try { var o = JSON.parse(localStorage.getItem('bo_attr') || 'null'); if (o && o.t && Date.now() - o.t < 90 * 864e5) a = o; } catch (e) {}
+    var landing = a.landing || '';
+    if (!landing) { try { landing = sessionStorage.getItem('bo_landing') || ''; } catch (e) {} }
+    return { utm_source: a.utm_source || '', utm_medium: a.utm_medium || '', utm_campaign: a.utm_campaign || '', gclid: a.gclid || '',
+      landing_page: landing || location.pathname, referrer: a.referrer || (function () { try { return sessionStorage.getItem('bo_ref') || ''; } catch (e) { return ''; } })() };
+  }
+  function leadSourceFields(form) {
+    var a = readAttr(), names = ATTR_KEYS.concat(['landing_page', 'referrer']);
+    names.forEach(function (n) {
+      var el = form.querySelector('input[type="hidden"][name="' + n + '"]');
+      if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = n; form.appendChild(el); }
+      el.value = a[n] || '';
+    });
+    return { utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, gclid: a.gclid, landing_page: a.landing_page, referrer: a.referrer,
+      how_heard: val(form, 'How did you hear about us') };
+  }
+
   // ---------- transport ----------
   function send(payload) {
     if (CFG.RELAY_LIVE !== true || !CFG.RELAY_URL) {
@@ -146,7 +168,7 @@
   // ---------- A/B: Free Estimate + Claim Offer (2-step) ----------
   function wireEstimate(form) {
     var L = STR.en, offer = OFFER[S];
-    addHoneypot(form); phoneGuard(form, L);
+    addHoneypot(form); phoneGuard(form, L); leadSourceFields(form);
     form.setAttribute('novalidate', '');   // we validate per step ourselves (hidden step fields can't show native bubbles)
     var step1 = form.querySelector('.step-1'), step2 = form.querySelector('.step-2');
     function invalidIn(box) {
@@ -183,6 +205,7 @@
         coupon: val(form, 'Coupon Code'), company_website: val(form, 'company_website'), elapsed_ms: Date.now() - T0
       };
       if (offer) payload.offer = offer;
+      var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (r) {
         if (r && r.ok) { if (!r.mock) trackLead(payload.submission_id, payload.address); showBox(form, H(esc(L.received)) + P(L.phoneLine)); return; }

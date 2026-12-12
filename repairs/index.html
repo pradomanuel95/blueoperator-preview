@@ -34,7 +34,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17766740708"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","AW-17766740708");
 /* Google Ads: count taps on tel: links as a conversion (never sms:); remember the ad click id first-party for 90 days. No number swapping. */
-(function(){var L="AW-17766740708/fYD8CKrxzcodEOTl65dC";document.addEventListener("click",function(e){var t=e.target,a=t&&t.closest?t.closest("a[href]"):null;if(a&&/^tel:/i.test(a.getAttribute("href")))gtag("event","conversion",{send_to:L})},true);try{var g=new URLSearchParams(location.search).get("gclid");if(g){localStorage.setItem("bo_gclid",JSON.stringify({gclid:g,t:Date.now()}));document.cookie="bo_gclid="+encodeURIComponent(g)+"; max-age=7776000; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}}catch(x){}})();</script>
+(function(){var L="AW-17766740708/fYD8CKrxzcodEOTl65dC";document.addEventListener("click",function(e){var t=e.target,a=t&&t.closest?t.closest("a[href]"):null;if(a&&/^tel:/i.test(a.getAttribute("href")))gtag("event","conversion",{send_to:L})},true);try{var P=new URLSearchParams(location.search),g=P.get("gclid"),o={},has=!!g,rh="";try{rh=document.referrer?new URL(document.referrer).hostname:"";if(rh===location.hostname)rh=""}catch(z){}if(!sessionStorage.getItem("bo_landing")){sessionStorage.setItem("bo_landing",location.pathname);sessionStorage.setItem("bo_ref",rh)}["utm_source","utm_medium","utm_campaign"].forEach(function(k){var v=P.get(k);if(v){o[k]=v.slice(0,100);has=true}});if(g){g=g.slice(0,200);localStorage.setItem("bo_gclid",JSON.stringify({gclid:g,t:Date.now()}));document.cookie="bo_gclid="+encodeURIComponent(g)+"; max-age=7776000; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}if(has){o.gclid=g||"";o.landing=location.pathname;o.referrer=rh;o.t=Date.now();localStorage.setItem("bo_attr",JSON.stringify(o))}}catch(x){}})();</script>
 <!-- Microsoft Clarity (project zhtb2vrvqv); inputs are masked by default -->
 <script type="text/javascript">if(["www.blueoperatorpool.com","blueoperatorpool.com"].indexOf(location.hostname)!==-1){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zhtb2vrvqv");}</script>
 </head>
@@ -130,6 +130,23 @@
                 <label class="check"><input type="checkbox" name="Choose Services Needed" value="Acid Wash"> Acid Wash</label>
                 <label class="check"><input type="checkbox" name="Choose Services Needed" value="Other"> Other</label>
               </fieldset>
+              <label>How did you hear about us? <span aria-hidden="true">*</span>
+                <select name="How did you hear about us" autocomplete="off" required>
+                  <option value="" selected disabled>Select one</option>
+                  <option value="Google search">Google search</option>
+                  <option value="Google Maps">Google Maps</option>
+                  <option value="Google ad">Google ad</option>
+                  <option value="Facebook/Instagram">Facebook/Instagram</option>
+                  <option value="Nextdoor">Nextdoor</option>
+                  <option value="Thumbtack">Thumbtack</option>
+                  <option value="Yelp">Yelp</option>
+                  <option value="Angi">Angi</option>
+                  <option value="Saw our truck">Saw our truck</option>
+                  <option value="Door hanger or flyer">Door hanger or flyer</option>
+                  <option value="Friend or neighbor">Friend or neighbor</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
               <label>Coupon Code
                 <input name="Coupon Code" minlength="5" maxlength="20">
               </label>

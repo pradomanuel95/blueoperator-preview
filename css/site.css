@@ -967,6 +967,19 @@ h3 { line-height: 1.25; }
   background: #fff;
   color: var(--ink);
 }
+.estimate-card select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #d3e0ea;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: var(--ink);
+}
 .phone-field {
   display: flex;
   align-items: center;
