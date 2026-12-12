@@ -26,6 +26,18 @@
   <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" imagesizes="(max-width: 640px) 389px, 512px" fetchpriority="high">
   <link rel="preload" as="image" media="(min-width: 769px)" href="../assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/site.css?v=1812111200">
+  <style>
+    /* Service Area with map: desktop two columns, map on the left (~43%), text on the right. Mobile: map below the text. */
+    .coverage-map-left .area-map { display: block; margin: 28px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: #f6f8fa; line-height: 0; }
+    .coverage-map-left .area-map img { display: block; width: 100%; height: auto; }
+    @media (min-width: 900px) {
+      .coverage-map-left .coverage-grid { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 18px; align-content: center; }
+      .coverage-map-left .proud { grid-column: 2; grid-row: 1; align-self: end; }
+      .coverage-map-left .coverage-note { grid-column: 2; grid-row: 2; align-self: start; }
+      .coverage-map-left .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; max-width: min(100%, calc(450px * 1600 / 1110)); }
+      .coverage-map-left .area-map img { width: 100%; height: auto; }
+    }
+  </style>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/west-perrine-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/west-perrine-pool-service/", "name": "Pool Service in West Perrine, FL | Blue Operator", "description": "West Perrine pool service: chemicals included, filters cleaned monthly, same day each week, plus repairs and acid washes. Call or text 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in West Perrine?", "acceptedAnswer": {"@type": "Answer", "text": "Pricing depends on your pool’s size, its equipment, and its condition today. Chemicals and monthly filter cleaning are always included, with no surprise charges. Text us a photo or your address for your quote, or see what’s included on our Weekly Pool Service page."}}, {"@type": "Question", "name": "My pool is older. Can you still take care of it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many pools in West Perrine have been around for decades. Every weekly visit includes testing and balancing the water, brushing, vacuuming, and a check of your pump, filter, and salt system. If something needs fixing, we handle the repair too."}}, {"@type": "Question", "name": "Do you service pools in West Perrine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground pools at single-family homes across West Perrine. If you’re in 33157, call or text 305-925-4491 or fill out the form above."}}, {"@type": "Question", "name": "Will you come on the same day every week?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever possible, yes. We keep you on a set service day, and every visit includes testing and balancing the water."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/west-perrine-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/west-perrine-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in West Perrine, FL", "item": "https://www.blueoperatorpool.com/west-perrine-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/west-perrine-pool-service/#area", "name": "West Perrine, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "West Perrine", "addressRegion": "FL", "addressCountry": "US"}}]}
@@ -828,14 +840,20 @@
     </div>
   </section>
 
-  <section class="coverage" aria-labelledby="coverage-title" data-reveal>
+  <section class="coverage coverage-map-left" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving West Perrine, FL</p>
       <div class="coverage-note">
         <h2 id="coverage-title">Service Area</h2>
         <p class="serving-line"><img src="../assets/location.png" alt="" width="22" height="22"> Serving All of West Perrine</p>
-        <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services throughout West Perrine, on the single-family streets between U.S. 1 and Zoo Miami.</p>
+        <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services for single-family homes in West Perrine and nearby neighborhoods.</p>
       </div>
+      <a class="area-map" href="https://www.google.com/maps/search/?api=1&amp;query=West+Perrine%2C+FL" target="_blank" rel="noopener noreferrer" aria-label="Open West Perrine, FL in Google Maps">
+        <picture>
+          <source media="(max-width: 699px)" srcset="../assets/maps/west-perrine-map-mobile-800.webp" width="800" height="806">
+          <img src="../assets/maps/west-perrine-map-1600.webp" srcset="../assets/maps/west-perrine-map-800.webp 800w, ../assets/maps/west-perrine-map-1600.webp 1600w" sizes="(min-width: 900px) 482px, 94vw" width="1600" height="1109" loading="lazy" decoding="async" alt="Map of West Perrine, FL service area with nearby neighborhoods">
+        </picture>
+      </a>
     </div>
   </section>
 

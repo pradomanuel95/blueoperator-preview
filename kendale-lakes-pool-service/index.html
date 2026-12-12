@@ -26,6 +26,18 @@
   <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" imagesizes="(max-width: 640px) 389px, 512px" fetchpriority="high">
   <link rel="preload" as="image" media="(min-width: 769px)" href="../assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/site.css?v=1812111200">
+  <style>
+    /* Service Area with map: desktop two columns, map on the left (~43%), text on the right. Mobile: map below the text. */
+    .coverage-map-left .area-map { display: block; margin: 28px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: #f6f8fa; line-height: 0; }
+    .coverage-map-left .area-map img { display: block; width: 100%; height: auto; }
+    @media (min-width: 900px) {
+      .coverage-map-left .coverage-grid { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 18px; align-content: center; }
+      .coverage-map-left .proud { grid-column: 2; grid-row: 1; align-self: end; }
+      .coverage-map-left .coverage-note { grid-column: 2; grid-row: 2; align-self: start; }
+      .coverage-map-left .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; max-width: min(100%, calc(450px * 1600 / 1110)); }
+      .coverage-map-left .area-map img { width: 100%; height: auto; }
+    }
+  </style>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/", "name": "Pool Service in Kendale Lakes, FL | Blue Operator", "description": "Kendale Lakes pool service that protects older pools: chemicals included, monthly filter cleaning, repairs & acid washes. Call 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in Kendale Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your pool’s size, equipment, and condition. Your price always includes chemicals and monthly filter cleaning, with no surprise charges. Send a photo or your address and we’ll quote you by phone or text. See what’s included on our <a href=\"https://www.blueoperatorpool.com/services/\">Weekly Pool Service page<\/a>."}}, {"@type": "Question", "name": "Do you service pools in my part of Kendale Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over Kendale Lakes, from the golf course area to the streets around Kendale Lakes Park and Kendall Soccer Park. If you’re in 33175 or 33183, call or text 305-925-4491 or fill out the form above."}}, {"@type": "Question", "name": "My pool is older. Can you keep it in good shape?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Balanced water is the best protection an older pool can get, because it keeps the finish from etching and the equipment from scaling or corroding. If the surface is already stained, an acid or chlorine wash brings it back. If the water keeps dropping, we do leak detection, and we repair pumps, filters, and salt systems."}}, {"@type": "Question", "name": "Do you speak Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. We speak English and Spanish, so you can talk to us in whichever language you prefer."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in Kendale Lakes, FL", "item": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/kendale-lakes-pool-service/#area", "name": "Kendale Lakes, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "Kendale Lakes", "addressRegion": "FL", "addressCountry": "US"}}]}
@@ -828,14 +840,20 @@
     </div>
   </section>
 
-  <section class="coverage" aria-labelledby="coverage-title" data-reveal>
+  <section class="coverage coverage-map-left" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving Kendale Lakes, FL</p>
       <div class="coverage-note">
         <h2 id="coverage-title">Service Area</h2>
         <p class="serving-line"><img src="../assets/location.png" alt="" width="22" height="22"> Serving All of Kendale Lakes</p>
-        <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services throughout Kendale Lakes, including the golf course area and the streets around Kendale Lakes Park.</p>
+        <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services throughout Kendale Lakes and nearby neighborhoods.</p>
       </div>
+      <a class="area-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kendale+Lakes%2C+FL" target="_blank" rel="noopener noreferrer" aria-label="Open Kendale Lakes, FL in Google Maps">
+        <picture>
+          <source media="(max-width: 699px)" srcset="../assets/maps/kendale-lakes-map-mobile-800.webp" width="800" height="807">
+          <img src="../assets/maps/kendale-lakes-map-1600.webp" srcset="../assets/maps/kendale-lakes-map-800.webp 800w, ../assets/maps/kendale-lakes-map-1600.webp 1600w" sizes="(min-width: 900px) 482px, 94vw" width="1600" height="1110" loading="lazy" decoding="async" alt="Map of Kendale Lakes, FL service area with nearby neighborhoods">
+        </picture>
+      </a>
     </div>
   </section>
 
