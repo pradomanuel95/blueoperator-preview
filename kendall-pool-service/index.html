@@ -35,6 +35,9 @@
     .kendall-page .local-copy .local-note a { color: var(--muted); font-weight: 600; }
     .kendall-page .local + .local { border-top: 0; padding-top: 0; }
     .kendall-page .local-nophoto .local-copy { padding-top: 40px; }
+    .kendall-page .area-map { display: block; margin: 28px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: #f6f8fa; line-height: 0; }
+    .kendall-page .area-map img { display: block; width: 100%; height: auto; }
+    @media (min-width: 900px) { .kendall-page .area-map { grid-column: 1 / -1; margin-top: 8px; } }
     @media (min-width: 900px) {
       .kendall-page .local-copy p { margin-bottom: 24px; }
       .kendall-page .local-nophoto .local-copy { padding-top: 24px; padding-bottom: 72px; }
@@ -553,6 +556,9 @@
         <p class="serving-line"><img src="../assets/location.png" alt="" width="22" height="22"> Serving All of Kendall</p>
         <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services throughout Kendall, and in nearby neighborhoods like The Crossings and Sunset.</p>
       </div>
+      <a class="area-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kendall%2C+FL" target="_blank" rel="noopener noreferrer" aria-label="Open Kendall, FL in Google Maps">
+        <img src="../assets/maps/kendall-map-1600.webp" srcset="../assets/maps/kendall-map-800.webp 800w, ../assets/maps/kendall-map-1600.webp 1600w" sizes="(min-width: 1020px) 980px, 94vw" width="1600" height="1110" loading="lazy" decoding="async" alt="Map of Kendall, FL service area with nearby neighborhoods">
+      </a>
     </div>
   </section>
 
