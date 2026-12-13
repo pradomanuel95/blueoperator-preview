@@ -37,10 +37,23 @@
       .coverage-map-left .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; max-width: min(100%, calc(450px * 1600 / 1110)); }
       .coverage-map-left .area-map img { width: 100%; height: auto; }
     }
+      /* Local content: easier-to-read local text (spacing, subheadings, note), same as Kendall */
+    .area-rich .local-copy p { margin-bottom: 22px; }
+    .area-rich .local-copy h3 { font-size: 1.2rem; line-height: 1.35; color: var(--navy); margin: 34px 0 10px; }
+    .area-rich .local-copy h2 + p { margin-top: 4px; }
+    .area-rich .local-copy .local-note { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: -6px 0 26px; }
+    .area-rich .local-copy .local-note a { color: var(--muted); font-weight: 600; }
+    .area-rich .local + .local { border-top: 0; padding-top: 0; }
+    .area-rich .local-nophoto .local-copy { padding-top: 40px; }
+    @media (min-width: 900px) {
+      .area-rich .local-copy p { margin-bottom: 24px; }
+      .area-rich .local-nophoto .local-copy { padding-top: 24px; padding-bottom: 72px; }
+      .area-rich .local:not(.local-nophoto) { padding-bottom: 72px; }
+    }
   </style>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/cutler-bay-pool-service/", "name": "Pool Service in Cutler Bay, FL | Blue Operator", "description": "Cutler Bay pool service: chemicals included, monthly filter cleaning, same day each week. Repairs, acid washes & leak detection. Call 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the pool: how big it is, what equipment it has, and the shape it’s in. Your weekly price always includes chemicals and monthly filter cleaning, with no surprise charges. Send us a photo for your quote, or see what’s included on our <a href=\"https://www.blueoperatorpool.com/services/\">Weekly Pool Service page<\/a>."}}, {"@type": "Question", "name": "Do you service pools in my part of Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over Cutler Bay, including Saga Bay, Lakes by the Bay, and the old Cutler Ridge neighborhoods. If you’re in 33189, 33190, or 33157, call or text 305-925-4491 or fill out the form above."}}, {"@type": "Question", "name": "Can you drain and acid wash my pool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do acid and chlorine washes, and before we drain any pool we check that the groundwater is low enough to do it safely. We’ll go over the timing with you by phone first."}}, {"@type": "Question", "name": "Do you do repairs too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We repair pumps, filters, and salt systems, and we offer leak detection. Call or text us what’s going on with your pool, and we’ll tell you the next step."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in Cutler Bay, FL", "item": "https://www.blueoperatorpool.com/cutler-bay-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#area", "name": "Cutler Bay, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "Cutler Bay", "addressRegion": "FL", "addressCountry": "US"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/cutler-bay-pool-service/", "name": "Pool Service in Cutler Bay, FL | Blue Operator", "description": "Cutler Bay pool service: chemicals included, monthly filter cleaning, same day each week. Repairs, acid washes & leak detection. Call 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our Weekly Pool Service page to see what’s included, or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Who provides pool service in Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in Cutler Bay and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Do you service pools in my part of Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over Cutler Bay and nearby neighborhoods, including Saga Bay, Lakes by the Bay, and the old Cutler Ridge neighborhoods. Cutler Bay addresses use ZIP codes like 33157, 33189, and 33190. Call or text 305-925-4491 or fill out the form above and we’ll confirm your address."}}, {"@type": "Question", "name": "Do you take care of salt pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters."}}, {"@type": "Question", "name": "Can you work on both older and newer pools in Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cutler Bay has homes from the 1950s through today, so we see everything from original plaster and older equipment to newer pools. We balance the water every visit so it protects your finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit."}}, {"@type": "Question", "name": "Do you take care of townhouse or condo pools in Cutler Bay?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out."}}, {"@type": "Question", "name": "Do you service pools near Southland Mall and Lakes by the Bay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Southland Mall, Cutler Ridge Park, Saga Bay, and Lakes by the Bay are all inside Cutler Bay, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491."}}, {"@type": "Question", "name": "Can you drain and acid wash my pool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do acid and chlorine washes, and before we drain any pool we check that the groundwater is low enough to do it safely. We’ll go over the timing with you by phone first."}}, {"@type": "Question", "name": "Do you also service Palmetto Bay, South Miami Heights, West Perrine and Princeton?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we take care of pools in Palmetto Bay, South Miami Heights, West Perrine and Princeton too. See our Palmetto Bay, South Miami Heights, West Perrine and Princeton pages."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in Cutler Bay, FL", "item": "https://www.blueoperatorpool.com/cutler-bay-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#area", "name": "Cutler Bay, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "Cutler Bay", "addressRegion": "FL", "addressCountry": "US"}}]}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#service", "name": "Pool Service in Cutler Bay, FL", "serviceType": "Pool cleaning and maintenance", "description": "Weekly residential pool service, pool repair, acid and chlorine washes and leak detection for homes in Cutler Bay, FL (ZIP 33189, 33190, 33157).", "url": "https://www.blueoperatorpool.com/cutler-bay-pool-service/", "provider": {"@id": "https://www.blueoperatorpool.com/#business"}, "areaServed": {"@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#area"}, "audience": {"@type": "Audience", "audienceType": "Residential homeowners"}, "mainEntityOfPage": {"@id": "https://www.blueoperatorpool.com/cutler-bay-pool-service/#webpage"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Pool services in Cutler Bay", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Weekly pool service", "url": "https://www.blueoperatorpool.com/services/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool repair", "url": "https://www.blueoperatorpool.com/repairs/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Acid and chlorine wash", "url": "https://www.blueoperatorpool.com/acid-wash/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool leak detection", "url": "https://www.blueoperatorpool.com/leak-detection/"}}]}}]}
@@ -54,7 +67,7 @@
 <script type="text/javascript">if(["www.blueoperatorpool.com","blueoperatorpool.com"].indexOf(location.hostname)!==-1){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zhtb2vrvqv");}</script>
 </head>
 
-<body>
+<body class="area-rich">
 <div class="page-scroll">
 <a class="skip" href="#main">Skip to Main Content</a>
 <header class="site-header">
@@ -110,10 +123,6 @@
       </div>
       <figure class="hero-photo">
         <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" sizes="(max-width: 640px) 389px, 512px"><img src="../assets/hero.jpg" alt="Family swimming in a clear residential pool" width="768" height="1001" fetchpriority="high"></picture>
-        <ul class="guarantees">
-          <li>No Missed Stop Guarantee</li>
-          <li>No Green Guarantee</li>
-        </ul>
       </figure>
       <div class="hero-actions">
         <p class="cta-line"><a class="btn btn-yellow" href="../contact/">GET A FREE ESTIMATE</a></p>
@@ -345,12 +354,12 @@
         <article>
           <img src="../assets/icon-show-up.png" alt="" width="88" height="88">
           <h3>We show up Every Time</h3>
-          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
+          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and on-the-way texts mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-water-png-72.webp 72w, ../assets/icon-water-png-144.webp 144w, ../assets/icon-water-png-289.webp 289w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-water.png" alt="" width="88" height="88"></picture>
-          <h3>No Green Guarantee</h3>
-          <p>If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.</p>
+          <h3>Balanced water protects your pool</h3>
+          <p>Chemicals and water balancing are included, and they do more than keep the water clean. They protect your plaster or Diamond Brite finish and your equipment so they last as they should.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-pricing-png-72.webp 72w, ../assets/icon-pricing-png-144.webp 144w, ../assets/icon-pricing-png-282.webp 282w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-pricing.png" alt="" width="88" height="88"></picture>
@@ -491,6 +500,51 @@
     </div>
   </section>
 
+  <section class="faq" aria-labelledby="faq-title" data-reveal>
+  <div class="wrap narrow">
+    <h2 id="faq-title">Cutler Bay Pool Service FAQs</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How much is weekly pool service in Cutler Bay?</summary>
+        <p>It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our <a href="../services/">Weekly Pool Service page</a> to see what’s included, or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Who provides pool service in Cutler Bay?</summary>
+        <p>Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in Cutler Bay and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Do you service pools in my part of Cutler Bay?</summary>
+        <p>Yes. We take care of in-ground home pools all over Cutler Bay and nearby neighborhoods, including Saga Bay, Lakes by the Bay, and the old Cutler Ridge neighborhoods. Cutler Bay addresses use ZIP codes like 33157, 33189, and 33190. Call or text 305-925-4491 or fill out the form above and we’ll confirm your address.</p>
+      </details>
+      <details>
+        <summary>Do you take care of salt pools?</summary>
+        <p>Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters.</p>
+      </details>
+      <details>
+        <summary>Can you work on both older and newer pools in Cutler Bay?</summary>
+        <p>Yes. Cutler Bay has homes from the 1950s through today, so we see everything from original plaster and older equipment to newer pools. We balance the water every visit so it protects your finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit.</p>
+      </details>
+      <details>
+        <summary>Do you take care of townhouse or condo pools in Cutler Bay?</summary>
+        <p>We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out.</p>
+      </details>
+      <details>
+        <summary>Do you service pools near Southland Mall and Lakes by the Bay?</summary>
+        <p>Yes. Southland Mall, Cutler Ridge Park, Saga Bay, and Lakes by the Bay are all inside Cutler Bay, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491.</p>
+      </details>
+      <details>
+        <summary>Can you drain and acid wash my pool?</summary>
+        <p>Yes. We do acid and chlorine washes, and before we drain any pool we check that the groundwater is low enough to do it safely. We’ll go over the timing with you by phone first.</p>
+      </details>
+      <details>
+        <summary>Do you also service Palmetto Bay, South Miami Heights, West Perrine and Princeton?</summary>
+        <p>Yes, we take care of pools in <a href="../palmetto-bay-pool-service/">Palmetto Bay</a>, <a href="../south-miami-heights-pool-service/">South Miami Heights</a>, <a href="../west-perrine-pool-service/">West Perrine</a> and <a href="../princeton-pool-service/">Princeton</a> too. See our <a href="../palmetto-bay-pool-service/">Palmetto Bay</a>, <a href="../south-miami-heights-pool-service/">South Miami Heights</a>, <a href="../west-perrine-pool-service/">West Perrine</a> and <a href="../princeton-pool-service/">Princeton</a> pages.</p>
+      </details>
+    </div>
+    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
+  </div>
+</section>
+
   <section class="coverage coverage-map-left" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving Cutler Bay, FL</p>
@@ -513,7 +567,7 @@
       <div class="local-copy">
         <h2 id="local-title">Local Pool Service in Cutler Bay</h2>
           <p>Cutler Bay became a town in 2005, but plenty of locals still call it Cutler Ridge, the name the area went by for generations. It runs from US-1 to the edge of Biscayne Bay, with lake communities like Saga Bay and Lakes by the Bay and parks like Lakes by the Bay Park and Cutler Ridge Park. We take care of home pools across the town, from the streets around Southland Mall to the neighborhoods off Old Cutler Road. If you’re in 33189, 33190, or 33157, you’re in our Cutler Bay service area.</p>
-          <p>Learn more about Cutler Bay on <a href="https://en.wikipedia.org/wiki/Cutler_Bay,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q1986600" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
+          <p class="local-note">Learn more about Cutler Bay on <a href="https://en.wikipedia.org/wiki/Cutler_Bay,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q1986600" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
           <p>Cutler Bay is flat, low, and close to the bay, so in the rainy season the canals and lakes run full and the water table sits close to the surface. That matters for your pool. Heavy summer rain dilutes the chemicals and washes in dirt, and a pool should never be drained without checking the groundwater first, because pressure from below can damage the shell.</p>
           <p>That’s why we keep things steady week to week. Chemicals are included, your filter gets cleaned every month, and we come on the same day each week whenever possible. Balanced water protects your plaster or Diamond Brite finish and keeps your pump, filter, and salt system running longer. When a pool needs more than routine care, we handle repairs, leak detection, and acid and chlorine washes, and we check the groundwater before we drain anything.</p>
           <p>We’re insured, and we speak English and Spanish. For a quote, text us a photo of your pool or send your address and we’ll measure it on Google Maps. Call or text 305-925-4491. We also serve nearby <a href="../palmetto-bay-pool-service/">Palmetto Bay</a> and <a href="../pinecrest-pool-service/">Pinecrest</a>.</p>
@@ -527,30 +581,37 @@
     </div>
   </section>
 
-<section class="faq" aria-labelledby="faq-title" data-reveal>
-  <div class="wrap narrow">
-    <h2 id="faq-title">Cutler Bay Pool Service FAQs</h2>
-    <div class="faq-list">
-      <details>
-        <summary>How much is weekly pool service in Cutler Bay?</summary>
-        <p>It depends on the pool: how big it is, what equipment it has, and the shape it’s in. Your weekly price always includes chemicals and monthly filter cleaning, with no surprise charges. Send us a photo for your quote, or see what’s included on our <a href="../services/">Weekly Pool Service page</a>.</p>
-      </details>
-      <details>
-        <summary>Do you service pools in my part of Cutler Bay?</summary>
-        <p>Yes. We take care of in-ground home pools all over Cutler Bay, including Saga Bay, Lakes by the Bay, and the old Cutler Ridge neighborhoods. If you’re in 33189, 33190, or 33157, call or text 305-925-4491 or fill out the form above.</p>
-      </details>
-      <details>
-        <summary>Can you drain and acid wash my pool?</summary>
-        <p>Yes. We do acid and chlorine washes, and before we drain any pool we check that the groundwater is low enough to do it safely. We’ll go over the timing with you by phone first.</p>
-      </details>
-      <details>
-        <summary>Do you do repairs too?</summary>
-        <p>Yes. We repair pumps, filters, and salt systems, and we offer leak detection. Call or text us what’s going on with your pool, and we’ll tell you the next step.</p>
-      </details>
+  <section class="local local-nophoto" aria-labelledby="cutler-bay-care-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="cutler-bay-care-title">Pool Care in Cutler Bay</h2>
+        <h3>A mix of older and newer homes</h3>
+        <p>Cutler Bay has a mix of ages. Census estimates put the typical Cutler Bay home’s build year at 1984, with about four in ten homes built before 1980 and about a third built since 2000.</p>
+        <p>Older pools often have worn plaster, scale on the tile, and pumps, filters, and salt systems that have been running for years, and newer pools have their own needs, like getting the chemistry right from the start. Either way, every weekly visit starts with the water and the equipment.</p>
+        <p>We balance the chemistry so it protects your plaster or Diamond Brite finish and keeps your pump, filter, and salt system running longer. If something wears out, we handle <a href="../repairs/">repairs</a>, and for stains and discoloration we offer <a href="../acid-wash/">acid and chlorine washes</a>.</p>
+        <h3>Low ground and the groundwater</h3>
+        <p>Cutler Bay is flat and low, with canals and lakes, and the water table sits close to the surface. A pool should never be drained without checking the groundwater first, because pressure from below can damage the shell. That’s why we check the groundwater before we drain anything for an acid wash or repair.</p>
+        <h3>Houses and townhouses</h3>
+        <p>About two out of three Cutler Bay homes are single-family houses, about 14% are townhouses or other attached homes, and about 18% are in buildings with five or more units. We focus on in-ground pools at private homes, which includes a townhouse with its own pool, so we don’t service condo or building pools.</p>
+        <h3>On-the-way texts and photo reports</h3>
+        <p>However old your pool is, you’ll know when we’re coming and what we did. We send you an on-the-way text before we arrive, our visits are GPS-tracked, and you get a detailed service report with photos after each visit. We speak English and Spanish, so you can talk to us in whichever language you prefer.</p>
+      </div>
     </div>
-    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
-  </div>
-</section>
+  </section>
+
+  <section class="local local-nophoto" aria-labelledby="cutler-bay-where-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="cutler-bay-where-title">Where We Work in Cutler Bay</h2>
+        <h3>Cutler Bay’s boundaries</h3>
+        <p>Cutler Bay is a town that incorporated in 2005, just west of Biscayne Bay. Its northern border runs along SW 184th Street (Eureka Drive) east of U.S. 1, and its southern border is SW 232nd Street.</p>
+        <h3>Places inside Cutler Bay</h3>
+        <p>Places inside Cutler Bay include the Cutler Ridge area, Saga Bay, Lakes by the Bay, Southland Mall, Cutler Ridge Park, and Lakes by the Bay Park. We take care of home pools all around them.</p>
+        <h3>Nearby communities</h3>
+        <p>We also take care of pools in the nearby neighborhoods around Cutler Bay: <a href="../palmetto-bay-pool-service/">Palmetto Bay</a>, <a href="../south-miami-heights-pool-service/">South Miami Heights</a>, <a href="../west-perrine-pool-service/">West Perrine</a>, <a href="../princeton-pool-service/">Princeton</a>, and <a href="../pinecrest-pool-service/">Pinecrest</a>.</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 <footer class="site-footer">
