@@ -15,14 +15,29 @@
     if (reduce || !("IntersectionObserver" in window)) {
       nodes.forEach(function (node) { node.classList.add("is-in"); });
     } else {
-      var reveal = new IntersectionObserver(function (entries) {
+      var revealCb = function (entries, obs) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
-          reveal.unobserve(entry.target);
+          obs.unobserve(entry.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-      nodes.forEach(function (node) { reveal.observe(node); });
+      };
+      var reveal = new IntersectionObserver(revealCb, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      // Very tall sections can never show 12% of themselves on short phone screens, so reveal them once a small fixed slice is visible.
+      var revealTall = new IntersectionObserver(revealCb, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      var pick = function (node) {
+        var limit = (window.innerHeight || document.documentElement.clientHeight) * 0.92 / 0.12 * 0.8;
+        return node.getBoundingClientRect().height > limit ? revealTall : reveal;
+      };
+      nodes.forEach(function (node) { pick(node).observe(node); });
+      window.addEventListener("load", function () {
+        nodes.forEach(function (node) {
+          if (node.classList.contains("is-in") || pick(node) !== revealTall) return;
+          reveal.unobserve(node);
+          revealTall.unobserve(node);
+          revealTall.observe(node);
+        });
+      });
     }
   }
 
