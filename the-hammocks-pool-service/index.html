@@ -37,10 +37,23 @@
       .coverage-map-left .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; max-width: min(100%, calc(450px * 1600 / 1110)); }
       .coverage-map-left .area-map img { width: 100%; height: auto; }
     }
+      /* Local content: easier-to-read local text (spacing, subheadings, note), same as Kendall */
+    .area-rich .local-copy p { margin-bottom: 22px; }
+    .area-rich .local-copy h3 { font-size: 1.2rem; line-height: 1.35; color: var(--navy); margin: 34px 0 10px; }
+    .area-rich .local-copy h2 + p { margin-top: 4px; }
+    .area-rich .local-copy .local-note { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: -6px 0 26px; }
+    .area-rich .local-copy .local-note a { color: var(--muted); font-weight: 600; }
+    .area-rich .local + .local { border-top: 0; padding-top: 0; }
+    .area-rich .local-nophoto .local-copy { padding-top: 40px; }
+    @media (min-width: 900px) {
+      .area-rich .local-copy p { margin-bottom: 24px; }
+      .area-rich .local-nophoto .local-copy { padding-top: 24px; padding-bottom: 72px; }
+      .area-rich .local:not(.local-nophoto) { padding-bottom: 72px; }
+    }
   </style>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/the-hammocks-pool-service/", "name": "Pool Service in The Hammocks, FL | Blue Operator", "description": "Weekly pool service in The Hammocks with chemicals included and monthly filter cleaning. Repairs, acid washes & leak detection. Call 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your pool: its size, your equipment (salt or chlorine, pump and filter), and its condition. Chemicals and monthly filter cleaning are always included, with no surprise charges. Text us a photo or your address and we’ll send your price by phone or text. See what’s included on our <a href=\"https://www.blueoperatorpool.com/services/\">Weekly Pool Service page<\/a>."}}, {"@type": "Question", "name": "Do you service pools in my part of The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over The Hammocks, including Parkside, Lakeside, Pelican Point, Live Oak, and Spicewood. If you’re in 33186 or 33196, call or text 305-925-4491 or fill out the form above."}}, {"@type": "Question", "name": "Will you come on the same day every week?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Whenever possible, your pool stays on the same service day every week, and our No Missed Stop Guarantee backs it up."}}, {"@type": "Question", "name": "What’s included in weekly service?", "acceptedAnswer": {"@type": "Answer", "text": "Every visit we brush, skim, vacuum, and empty the baskets, then test and balance the water. Chemicals are included, we clean your filter every month, and we check your equipment each visit."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in The Hammocks, FL", "item": "https://www.blueoperatorpool.com/the-hammocks-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#area", "name": "The Hammocks, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "The Hammocks", "addressRegion": "FL", "addressCountry": "US"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/the-hammocks-pool-service/", "name": "Pool Service in The Hammocks, FL | Blue Operator", "description": "Weekly pool service in The Hammocks with chemicals included and monthly filter cleaning. Repairs, acid washes & leak detection. Call 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our Weekly Pool Service page to see what’s included, or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Who provides pool service in The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in The Hammocks and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Do you service pools in my part of The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over The Hammocks and nearby neighborhoods, from Parkside, Lakeside, and Pelican Point to Live Oak and Spicewood. Hammocks addresses use ZIP codes like 33186 and 33196. Call or text 305-925-4491 or fill out the form above and we’ll confirm your address."}}, {"@type": "Question", "name": "Do you take care of salt pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters."}}, {"@type": "Question", "name": "My Hammocks home is from the 80s or 90s. Can you work on an older pool and equipment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. About two-thirds of Hammocks homes were built in the 1980s and 1990s, and the pools and equipment are often just as old. We balance the water every visit so it protects your plaster or Diamond Brite finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit. If something wears out, we handle repairs, and for stains or discoloration we offer acid and chlorine washes."}}, {"@type": "Question", "name": "Do you take care of townhouse or condo pools in The Hammocks?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out."}}, {"@type": "Question", "name": "Do you service pools near Hammocks Boulevard and Hammocks Middle School?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hammocks Boulevard, Hammocks Middle School, and the Hammocks sections like Parkside, Lakeside, and Pelican Point are all inside The Hammocks, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491."}}, {"@type": "Question", "name": "Can you repair my pump or salt system?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We repair pumps, filters, and salt systems, and we check them as part of the weekly visit so small problems get caught early. We work on both salt and chlorine pools."}}, {"@type": "Question", "name": "Do you also service Kendale Lakes, Kendall West, Kendall and Country Walk?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we take care of pools in Kendale Lakes, Kendall West, Kendall and Country Walk too. See our Kendale Lakes, Kendall West, Kendall and Country Walk pages."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in The Hammocks, FL", "item": "https://www.blueoperatorpool.com/the-hammocks-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#area", "name": "The Hammocks, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "The Hammocks", "addressRegion": "FL", "addressCountry": "US"}}]}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#service", "name": "Pool Service in The Hammocks, FL", "serviceType": "Pool cleaning and maintenance", "description": "Weekly residential pool service, pool repair, acid and chlorine washes and leak detection for homes in The Hammocks, FL (ZIP 33186, 33196).", "url": "https://www.blueoperatorpool.com/the-hammocks-pool-service/", "provider": {"@id": "https://www.blueoperatorpool.com/#business"}, "areaServed": {"@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#area"}, "audience": {"@type": "Audience", "audienceType": "Residential homeowners"}, "mainEntityOfPage": {"@id": "https://www.blueoperatorpool.com/the-hammocks-pool-service/#webpage"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Pool services in The Hammocks", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Weekly pool service", "url": "https://www.blueoperatorpool.com/services/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool repair", "url": "https://www.blueoperatorpool.com/repairs/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Acid and chlorine wash", "url": "https://www.blueoperatorpool.com/acid-wash/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool leak detection", "url": "https://www.blueoperatorpool.com/leak-detection/"}}]}}]}
@@ -54,7 +67,7 @@
 <script type="text/javascript">if(["www.blueoperatorpool.com","blueoperatorpool.com"].indexOf(location.hostname)!==-1){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zhtb2vrvqv");}</script>
 </head>
 
-<body>
+<body class="area-rich">
 <div class="page-scroll">
 <a class="skip" href="#main">Skip to Main Content</a>
 <header class="site-header">
@@ -110,10 +123,6 @@
       </div>
       <figure class="hero-photo">
         <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" sizes="(max-width: 640px) 389px, 512px"><img src="../assets/hero.jpg" alt="Family swimming in a clear residential pool" width="768" height="1001" fetchpriority="high"></picture>
-        <ul class="guarantees">
-          <li>No Missed Stop Guarantee</li>
-          <li>No Green Guarantee</li>
-        </ul>
       </figure>
       <div class="hero-actions">
         <p class="cta-line"><a class="btn btn-yellow" href="../contact/">GET A FREE ESTIMATE</a></p>
@@ -352,12 +361,12 @@
         <article>
           <img src="../assets/icon-show-up.png" alt="" width="88" height="88">
           <h3>We show up Every Time</h3>
-          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
+          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and on-the-way texts mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-water-png-72.webp 72w, ../assets/icon-water-png-144.webp 144w, ../assets/icon-water-png-289.webp 289w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-water.png" alt="" width="88" height="88"></picture>
-          <h3>No Green Guarantee</h3>
-          <p>If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.</p>
+          <h3>Balanced water protects your pool</h3>
+          <p>Chemicals and water balancing are included, and they do more than keep the water clean. They protect your plaster or Diamond Brite finish and your equipment so they last as they should.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-pricing-png-72.webp 72w, ../assets/icon-pricing-png-144.webp 144w, ../assets/icon-pricing-png-282.webp 282w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-pricing.png" alt="" width="88" height="88"></picture>
@@ -511,6 +520,51 @@
     </div>
   </section>
 
+  <section class="faq" aria-labelledby="faq-title" data-reveal>
+  <div class="wrap narrow">
+    <h2 id="faq-title">The Hammocks Pool Service FAQs</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How much is weekly pool service in The Hammocks?</summary>
+        <p>It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our <a href="../services/">Weekly Pool Service page</a> to see what’s included, or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Who provides pool service in The Hammocks?</summary>
+        <p>Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in The Hammocks and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Do you service pools in my part of The Hammocks?</summary>
+        <p>Yes. We take care of in-ground home pools all over The Hammocks and nearby neighborhoods, from Parkside, Lakeside, and Pelican Point to Live Oak and Spicewood. Hammocks addresses use ZIP codes like 33186 and 33196. Call or text 305-925-4491 or fill out the form above and we’ll confirm your address.</p>
+      </details>
+      <details>
+        <summary>Do you take care of salt pools?</summary>
+        <p>Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters.</p>
+      </details>
+      <details>
+        <summary>My Hammocks home is from the 80s or 90s. Can you work on an older pool and equipment?</summary>
+        <p>Yes. About two-thirds of Hammocks homes were built in the 1980s and 1990s, and the pools and equipment are often just as old. We balance the water every visit so it protects your plaster or Diamond Brite finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit. If something wears out, we handle repairs, and for stains or discoloration we offer acid and chlorine washes.</p>
+      </details>
+      <details>
+        <summary>Do you take care of townhouse or condo pools in The Hammocks?</summary>
+        <p>We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out.</p>
+      </details>
+      <details>
+        <summary>Do you service pools near Hammocks Boulevard and Hammocks Middle School?</summary>
+        <p>Yes. Hammocks Boulevard, Hammocks Middle School, and the Hammocks sections like Parkside, Lakeside, and Pelican Point are all inside The Hammocks, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491.</p>
+      </details>
+      <details>
+        <summary>Can you repair my pump or salt system?</summary>
+        <p>Yes. We repair pumps, filters, and salt systems, and we check them as part of the weekly visit so small problems get caught early. We work on both salt and chlorine pools.</p>
+      </details>
+      <details>
+        <summary>Do you also service Kendale Lakes, Kendall West, Kendall and Country Walk?</summary>
+        <p>Yes, we take care of pools in <a href="../kendale-lakes-pool-service/">Kendale Lakes</a>, <a href="../kendall-west-pool-service/">Kendall West</a>, <a href="../kendall-pool-service/">Kendall</a> and <a href="../country-walk-pool-service/">Country Walk</a> too. See our <a href="../kendale-lakes-pool-service/">Kendale Lakes</a>, <a href="../kendall-west-pool-service/">Kendall West</a>, <a href="../kendall-pool-service/">Kendall</a> and <a href="../country-walk-pool-service/">Country Walk</a> pages.</p>
+      </details>
+    </div>
+    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
+  </div>
+</section>
+
   <section class="coverage coverage-map-left" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving The Hammocks, FL</p>
@@ -533,9 +587,9 @@
       <div class="local-copy">
         <h2 id="local-title">Local Pool Service in The Hammocks</h2>
           <p>The Hammocks is one of West Kendall’s best-known planned communities, built around a chain of lakes, walking trails, and parks between SW 88th Street and SW 120th Street. We take care of home pools all through it, from Parkside, Lakeside, and Pelican Point to Live Oak and Spicewood, and the streets near Hammocks Boulevard and West Kendall Baptist Hospital. If you’re in 33186 or 33196, you’re in our Hammocks service area.</p>
-          <p>Learn more about The Hammocks on <a href="https://en.wikipedia.org/wiki/The_Hammocks,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q2428996" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
-          <p>Most of The Hammocks was built in the 1970s and ’80s, so a lot of pools here have years on the finish and the equipment. Summer sun burns off chlorine fast, and almost-daily afternoon storms dilute the water and wash in debris. When the chemistry drifts, it’s not only the water that suffers: unbalanced water etches plaster and Diamond Brite, leaves scale on tile, and wears down pumps, heaters, and salt cells.</p>
-          <p>Our weekly service stops that before it starts. Chemicals are included, we clean your filter every month, and we come on the same day each week whenever possible, backed by our No Missed Stop Guarantee and No Green Guarantee. If something breaks, we repair pumps, filters, and salt systems, and we also offer acid and chlorine washes and <a href="../leak-detection/">pool leak detection in The Hammocks</a>.</p>
+          <p class="local-note">Learn more about The Hammocks on <a href="https://en.wikipedia.org/wiki/The_Hammocks,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q2428996" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
+          <p>Most of The Hammocks was built in the 1980s and ’90s, so a lot of pools here have years on the finish and the equipment. Summer sun burns off chlorine fast, and almost-daily afternoon storms dilute the water and wash in debris. When the chemistry drifts, it’s not only the water that suffers: unbalanced water etches plaster and Diamond Brite, leaves scale on tile, and wears down pumps, heaters, and salt cells.</p>
+          <p>Our weekly service stops that before it starts. Chemicals are included, we clean your filter every month, and we come on the same day each week whenever possible. If something breaks, we repair pumps, filters, and salt systems, and we also offer acid and chlorine washes and <a href="../leak-detection/">pool leak detection in The Hammocks</a>.</p>
           <p>We’re insured, and we speak English and Spanish. Text us a few photos of your pool for a quote. Call or text 305-925-4491. We also serve nearby <a href="../kendall-pool-service/">Kendall</a>, <a href="../country-walk-pool-service/">Country Walk</a>, and <a href="../kendall-west-pool-service/">Kendall West</a>.</p>
       </div>
       <figure class="local-photo">
@@ -547,30 +601,38 @@
     </div>
   </section>
 
-<section class="faq" aria-labelledby="faq-title" data-reveal>
-  <div class="wrap narrow">
-    <h2 id="faq-title">The Hammocks Pool Service FAQs</h2>
-    <div class="faq-list">
-      <details>
-        <summary>How much is weekly pool service in The Hammocks?</summary>
-        <p>It depends on your pool: its size, your equipment (salt or chlorine, pump and filter), and its condition. Chemicals and monthly filter cleaning are always included, with no surprise charges. Text us a photo or your address and we’ll send your price by phone or text. See what’s included on our <a href="../services/">Weekly Pool Service page</a>.</p>
-      </details>
-      <details>
-        <summary>Do you service pools in my part of The Hammocks?</summary>
-        <p>Yes. We take care of in-ground home pools all over The Hammocks, including Parkside, Lakeside, Pelican Point, Live Oak, and Spicewood. If you’re in 33186 or 33196, call or text 305-925-4491 or fill out the form above.</p>
-      </details>
-      <details>
-        <summary>Will you come on the same day every week?</summary>
-        <p>Yes. Whenever possible, your pool stays on the same service day every week, and our No Missed Stop Guarantee backs it up.</p>
-      </details>
-      <details>
-        <summary>What’s included in weekly service?</summary>
-        <p>Every visit we brush, skim, vacuum, and empty the baskets, then test and balance the water. Chemicals are included, we clean your filter every month, and we check your equipment each visit.</p>
-      </details>
+  <section class="local local-nophoto" aria-labelledby="the-hammocks-care-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="the-hammocks-care-title">Pool Care in The Hammocks</h2>
+        <h3>Homes from the 80s and 90s</h3>
+        <p>The Hammocks is a planned community, and most of it was built in the 1980s and 1990s. Census estimates put the typical Hammocks home’s build year at 1991, and about two-thirds of homes were built in those two decades.</p>
+        <p>Pools at homes that age have years on the finish and the equipment, with worn plaster, scale on the tile, and pumps, heaters, and salt systems that have been running for a long time. That’s why every weekly visit starts with the water and the equipment.</p>
+        <p>We balance the chemistry so it protects your plaster or Diamond Brite finish and keeps your pump, filter, and salt system running longer, and we check the equipment as part of the visit. If something wears out, we handle <a href="../repairs/">repairs</a>, and for stains and discoloration we offer <a href="../acid-wash/">acid and chlorine washes</a>.</p>
+        <h3>Lakes, trails and mature landscaping</h3>
+        <p>The Hammocks is built around a chain of lakes, walking trails, and parks, and the landscaping has had decades to mature. Leaves, seed pods, and palm fronds drop into backyard pools, clog skimmer baskets and pump strainers, and shaded corners get less circulation, so algae often starts there first.</p>
+        <p>Weekly brushing, skimming, and chemical checks keep it from getting ahead of the pool, and if leaf stains have already set in, an acid or chlorine wash brings the surface back.</p>
+        <h3>Houses, not condo pools</h3>
+        <p>About two-thirds of Hammocks homes are single-family houses, and about three in ten are in buildings with five or more units. We focus on in-ground pools at private homes, which includes a townhouse with its own pool, so we don’t service condo or building pools.</p>
+        <h3>On-the-way texts and photo reports</h3>
+        <p>However old your pool is, you’ll know when we’re coming and what we did. We send you an on-the-way text before we arrive, our visits are GPS-tracked, and you get a detailed service report with photos after each visit. We speak English and Spanish, so you can talk to us in whichever language you prefer.</p>
+      </div>
     </div>
-    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
-  </div>
-</section>
+  </section>
+
+  <section class="local local-nophoto" aria-labelledby="the-hammocks-where-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="the-hammocks-where-title">Where We Work in The Hammocks</h2>
+        <h3>The Hammocks’ boundaries</h3>
+        <p>The Hammocks is a planned community about 18 miles southwest of downtown Miami. It covers the area west of SW 137th Avenue, south of SW 88th Street, east of SW 177th Avenue, and north of SW 120th Street.</p>
+        <h3>Places inside The Hammocks</h3>
+        <p>Places inside The Hammocks include Hammocks Middle School, Oliver Hoover Elementary School, Hammocks Boulevard, and sections like Parkside, Lakeside, Pelican Point, Live Oak, and Spicewood. We take care of home pools all around them.</p>
+        <h3>Nearby communities</h3>
+        <p>We also take care of pools in the nearby neighborhoods around The Hammocks: <a href="../kendale-lakes-pool-service/">Kendale Lakes</a>, <a href="../kendall-west-pool-service/">Kendall West</a>, <a href="../kendall-pool-service/">Kendall</a>, and <a href="../country-walk-pool-service/">Country Walk</a>.</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 <footer class="site-footer">

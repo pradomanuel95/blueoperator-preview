@@ -37,10 +37,23 @@
       .coverage-map-left .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; max-width: min(100%, calc(450px * 1600 / 1110)); }
       .coverage-map-left .area-map img { width: 100%; height: auto; }
     }
+      /* Local content: easier-to-read local text (spacing, subheadings, note), same as Kendall */
+    .area-rich .local-copy p { margin-bottom: 22px; }
+    .area-rich .local-copy h3 { font-size: 1.2rem; line-height: 1.35; color: var(--navy); margin: 34px 0 10px; }
+    .area-rich .local-copy h2 + p { margin-top: 4px; }
+    .area-rich .local-copy .local-note { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: -6px 0 26px; }
+    .area-rich .local-copy .local-note a { color: var(--muted); font-weight: 600; }
+    .area-rich .local + .local { border-top: 0; padding-top: 0; }
+    .area-rich .local-nophoto .local-copy { padding-top: 40px; }
+    @media (min-width: 900px) {
+      .area-rich .local-copy p { margin-bottom: 24px; }
+      .area-rich .local-nophoto .local-copy { padding-top: 24px; padding-bottom: 72px; }
+      .area-rich .local:not(.local-nophoto) { padding-bottom: 72px; }
+    }
   </style>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/three-lakes-pool-service/", "name": "Pool Service in Three Lakes, FL | Blue Operator", "description": "Three Lakes pool service with chemicals included, monthly filter cleaning and repairs. Call or text 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in Three Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Every pool is priced on its size, its equipment, and the shape it’s in right now. Chemicals and monthly filter cleaning are always included, with no surprise charges. Text us a photo or your address for your quote, or see what’s included on our Weekly Pool Service page."}}, {"@type": "Question", "name": "Do you service pools in Deerwood and Bonita Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over Three Lakes, including Deerwood, Bonita Lakes, and the Three Lakes neighborhood. If you’re in 33186, call or text 305-925-4491 or fill out the form above."}}, {"@type": "Question", "name": "Will you come on the same day every week?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever possible, yes. We keep you on a set service day, and every visit includes testing and balancing the water."}}, {"@type": "Question", "name": "Are you insured?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we’re insured."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in Three Lakes, FL", "item": "https://www.blueoperatorpool.com/three-lakes-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#area", "name": "Three Lakes, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "Three Lakes", "addressRegion": "FL", "addressCountry": "US"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": ["WebPage", "FAQPage"], "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#webpage", "url": "https://www.blueoperatorpool.com/three-lakes-pool-service/", "name": "Pool Service in Three Lakes, FL | Blue Operator", "description": "Three Lakes pool service with chemicals included, monthly filter cleaning and repairs. Call or text 305-925-4491.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "mainEntity": [{"@type": "Question", "name": "How much is weekly pool service in Three Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our Weekly Pool Service page to see what’s included, or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Who provides pool service in Three Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in Three Lakes and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote."}}, {"@type": "Question", "name": "Do you service pools in my part of Three Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We take care of in-ground home pools all over Three Lakes and nearby neighborhoods, including Deerwood, Bonita Lakes, and the Three Lakes neighborhood itself. Three Lakes addresses use ZIP code 33186. If you’re not sure about your address, call or text 305-925-4491 or fill out the form above and we’ll confirm it."}}, {"@type": "Question", "name": "Do you take care of salt pools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters."}}, {"@type": "Question", "name": "My Three Lakes pool is 20 or 30 years old. Can you work on older equipment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. About two-thirds of Three Lakes homes were built in the 1990s and 2000s, and the pools and equipment are often just as old. We balance the water every visit so it protects your plaster or Diamond Brite finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit. If something wears out, we handle repairs, and for stains or discoloration we offer acid and chlorine washes."}}, {"@type": "Question", "name": "Do you take care of townhouse or condo pools in Three Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out."}}, {"@type": "Question", "name": "Do you service pools in Deerwood and Bonita Lakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Deerwood, Bonita Lakes, and Deerwood Bonita Lakes Park are all inside Three Lakes, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491."}}, {"@type": "Question", "name": "My pool is close to a lake. Can you keep up with the leaves and debris?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Weekly visits keep leaves and debris from building up in the pool and the skimmer. If debris has already stained the surface, an acid or chlorine wash removes stains, algae, and discoloration."}}, {"@type": "Question", "name": "Do you also service Country Walk, Richmond Heights, Kendall and Richmond West?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we take care of pools in Country Walk, Richmond Heights, Kendall and Richmond West too. See our Country Walk, Richmond Heights, Kendall and Richmond West pages."}}], "breadcrumb": {"@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Pool Service in Three Lakes, FL", "item": "https://www.blueoperatorpool.com/three-lakes-pool-service/"}]}, {"@type": "Place", "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#area", "name": "Three Lakes, FL", "containedInPlace": {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"}, "address": {"@type": "PostalAddress", "addressLocality": "Three Lakes", "addressRegion": "FL", "addressCountry": "US"}}]}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#service", "name": "Pool Service in Three Lakes, FL", "serviceType": "Pool cleaning and maintenance", "description": "Weekly residential pool service, pool repair, acid and chlorine washes and leak detection for homes in Three Lakes, FL (ZIP 33186).", "url": "https://www.blueoperatorpool.com/three-lakes-pool-service/", "provider": {"@id": "https://www.blueoperatorpool.com/#business"}, "areaServed": {"@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#area"}, "audience": {"@type": "Audience", "audienceType": "Residential homeowners"}, "mainEntityOfPage": {"@id": "https://www.blueoperatorpool.com/three-lakes-pool-service/#webpage"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Pool services in Three Lakes", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Weekly pool service", "url": "https://www.blueoperatorpool.com/services/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool repair", "url": "https://www.blueoperatorpool.com/repairs/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Acid and chlorine wash", "url": "https://www.blueoperatorpool.com/acid-wash/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pool leak detection", "url": "https://www.blueoperatorpool.com/leak-detection/"}}]}}]}
@@ -54,7 +67,7 @@
 <script type="text/javascript">if(["www.blueoperatorpool.com","blueoperatorpool.com"].indexOf(location.hostname)!==-1){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zhtb2vrvqv");}</script>
 </head>
 
-<body>
+<body class="area-rich">
 <div class="page-scroll">
 <a class="skip" href="#main">Skip to Main Content</a>
 <header class="site-header">
@@ -110,10 +123,6 @@
       </div>
       <figure class="hero-photo">
         <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" sizes="(max-width: 640px) 389px, 512px"><img src="../assets/hero.jpg" alt="Family swimming in a clear residential pool" width="768" height="1001" fetchpriority="high"></picture>
-        <ul class="guarantees">
-          <li>No Missed Stop Guarantee</li>
-          <li>No Green Guarantee</li>
-        </ul>
       </figure>
       <div class="hero-actions">
         <p class="cta-line"><a class="btn btn-yellow" href="../contact/">GET A FREE ESTIMATE</a></p>
@@ -345,12 +354,12 @@
         <article>
           <img src="../assets/icon-show-up.png" alt="" width="88" height="88">
           <h3>We show up Every Time</h3>
-          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
+          <p>Your pool guy disappearing? Not here. Our GPS-tracked visits and on-the-way texts mean you’ll always know we came—and what we did. Plus, you get a detailed service report with photos after each visit.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-water-png-72.webp 72w, ../assets/icon-water-png-144.webp 144w, ../assets/icon-water-png-289.webp 289w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-water.png" alt="" width="88" height="88"></picture>
-          <h3>No Green Guarantee</h3>
-          <p>If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.</p>
+          <h3>Balanced water protects your pool</h3>
+          <p>Chemicals and water balancing are included, and they do more than keep the water clean. They protect your plaster or Diamond Brite finish and your equipment so they last as they should.</p>
         </article>
         <article>
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/icon-pricing-png-72.webp 72w, ../assets/icon-pricing-png-144.webp 144w, ../assets/icon-pricing-png-282.webp 282w" sizes="(max-width: 640px) 80px, 72px"><img src="../assets/icon-pricing.png" alt="" width="88" height="88"></picture>
@@ -491,6 +500,51 @@
     </div>
   </section>
 
+  <section class="faq" aria-labelledby="faq-title" data-reveal>
+  <div class="wrap narrow">
+    <h2 id="faq-title">Three Lakes Pool Service FAQs</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How much is weekly pool service in Three Lakes?</summary>
+        <p>It depends on your pool: its size, your equipment (salt or chlorine, pump and filter type), and the condition it’s in. Check our <a href="../services/">Weekly Pool Service page</a> to see what’s included, or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Who provides pool service in Three Lakes?</summary>
+        <p>Blue Operator Pool Service provides weekly pool service, repairs, acid and chlorine washes, and leak detection for homes in Three Lakes and nearby neighborhoods. We’re a local team, we speak English and Spanish, and we send an on-the-way text before every visit and a service report with photos after. Call or text 305-925-4491 or fill out the form above for a free quote.</p>
+      </details>
+      <details>
+        <summary>Do you service pools in my part of Three Lakes?</summary>
+        <p>Yes. We take care of in-ground home pools all over Three Lakes and nearby neighborhoods, including Deerwood, Bonita Lakes, and the Three Lakes neighborhood itself. Three Lakes addresses use ZIP code 33186. If you’re not sure about your address, call or text 305-925-4491 or fill out the form above and we’ll confirm it.</p>
+      </details>
+      <details>
+        <summary>Do you take care of salt pools?</summary>
+        <p>Yes. We service both salt and chlorine pools, and we repair salt systems, pumps, and filters.</p>
+      </details>
+      <details>
+        <summary>My Three Lakes pool is 20 or 30 years old. Can you work on older equipment?</summary>
+        <p>Yes. About two-thirds of Three Lakes homes were built in the 1990s and 2000s, and the pools and equipment are often just as old. We balance the water every visit so it protects your plaster or Diamond Brite finish, tile, and equipment, and we check your pump, filter, and salt system as part of the weekly visit. If something wears out, we handle repairs, and for stains or discoloration we offer acid and chlorine washes.</p>
+      </details>
+      <details>
+        <summary>Do you take care of townhouse or condo pools in Three Lakes?</summary>
+        <p>We focus on in-ground pools at private homes, which includes a townhouse with its own pool. We don’t service condo or building pools. If you’re not sure which one you have, call or text 305-925-4491 and we’ll help you figure it out.</p>
+      </details>
+      <details>
+        <summary>Do you service pools in Deerwood and Bonita Lakes?</summary>
+        <p>Yes. Deerwood, Bonita Lakes, and Deerwood Bonita Lakes Park are all inside Three Lakes, and we take care of home pools there. If you’re not sure about your address, call or text 305-925-4491.</p>
+      </details>
+      <details>
+        <summary>My pool is close to a lake. Can you keep up with the leaves and debris?</summary>
+        <p>Yes. Weekly visits keep leaves and debris from building up in the pool and the skimmer. If debris has already stained the surface, an acid or chlorine wash removes stains, algae, and discoloration.</p>
+      </details>
+      <details>
+        <summary>Do you also service Country Walk, Richmond Heights, Kendall and Richmond West?</summary>
+        <p>Yes, we take care of pools in <a href="../country-walk-pool-service/">Country Walk</a>, <a href="../richmond-heights-pool-service/">Richmond Heights</a>, <a href="../kendall-pool-service/">Kendall</a> and <a href="../richmond-west-pool-service/">Richmond West</a> too. See our <a href="../country-walk-pool-service/">Country Walk</a>, <a href="../richmond-heights-pool-service/">Richmond Heights</a>, <a href="../kendall-pool-service/">Kendall</a> and <a href="../richmond-west-pool-service/">Richmond West</a> pages.</p>
+      </details>
+    </div>
+    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
+  </div>
+</section>
+
   <section class="coverage coverage-map-left" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving Three Lakes, FL</p>
@@ -513,7 +567,7 @@
       <div class="local-copy">
         <h2 id="local-title">Local Pool Service in Three Lakes</h2>
           <p>Three Lakes is a planned community between SW 120th Street and Coral Reef Drive, with Country Walk to the west, The Crossings to the north, and Zoo Miami just to the south. It’s made up of three main neighborhoods, Deerwood, Bonita Lakes, and Three Lakes itself, and about a sixth of its area is water. Families head to Deerwood Bonita Lakes Park on SW 122nd Avenue for its lighted baseball and soccer fields. We take care of home pools all across the community. If you’re in 33186, you’re in our Three Lakes service area.</p>
-          <p>Learn more about Three Lakes on <a href="https://en.wikipedia.org/wiki/Three_Lakes,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q1840900" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
+          <p class="local-note">Learn more about Three Lakes on <a href="https://en.wikipedia.org/wiki/Three_Lakes,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a> (<a href="https://www.wikidata.org/wiki/Q1840900" target="_blank" rel="noopener noreferrer">Wikidata</a>). Area codes: 305 / 786.</p>
           <p>The community has grown fast. The Census counted about 7,000 residents here in 2000 and more than 16,500 in 2020. Census estimates put the typical home’s build year around 1997, with a mix of single-family houses and townhomes, so about half the homes are close to 30 years old or older, and so is a lot of the pool equipment behind them. Add strong sun that burns off chlorine and summer storms that dilute the water, and the chemistry can slip in a hurry.</p>
           <p>That’s what our weekly service is for. Chemicals are included, filters are cleaned monthly, and we keep you on the same day each week whenever possible. Keeping the water balanced protects your plaster or Diamond Brite and helps your pump, filter, and salt system last. We also do equipment repairs, acid and chlorine washes, and <a href="../leak-detection/">leak detection</a>.</p>
           <p>We’re insured, and we speak English and Spanish. Text a photo of your pool to 305-925-4491, or send your address and we’ll measure your pool on Google Maps for your quote. We also serve neighboring <a href="../country-walk-pool-service/">Country Walk</a>, <a href="../the-hammocks-pool-service/">The Hammocks</a>, and <a href="../richmond-heights-pool-service/">Richmond Heights</a>.</p>
@@ -527,30 +581,38 @@
     </div>
   </section>
 
-<section class="faq" aria-labelledby="faq-title" data-reveal>
-  <div class="wrap narrow">
-    <h2 id="faq-title">Three Lakes Pool Service FAQs</h2>
-    <div class="faq-list">
-      <details>
-        <summary>How much is weekly pool service in Three Lakes?</summary>
-        <p>Every pool is priced on its size, its equipment, and the shape it’s in right now. Chemicals and monthly filter cleaning are always included, with no surprise charges. Text us a photo or your address for your quote, or see what’s included on our Weekly Pool Service page.</p>
-      </details>
-      <details>
-        <summary>Do you service pools in Deerwood and Bonita Lakes?</summary>
-        <p>Yes. We take care of in-ground home pools all over Three Lakes, including Deerwood, Bonita Lakes, and the Three Lakes neighborhood. If you’re in 33186, call or text 305-925-4491 or fill out the form above.</p>
-      </details>
-      <details>
-        <summary>Will you come on the same day every week?</summary>
-        <p>Whenever possible, yes. We keep you on a set service day, and every visit includes testing and balancing the water.</p>
-      </details>
-      <details>
-        <summary>Are you insured?</summary>
-        <p>Yes, we’re insured.</p>
-      </details>
+  <section class="local local-nophoto" aria-labelledby="three-lakes-care-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="three-lakes-care-title">Pool Care in Three Lakes</h2>
+        <h3>Homes from the 90s and 2000s</h3>
+        <p>Three Lakes is a planned community that has grown fast, from about 7,000 residents in 2000 to more than 16,500 in 2020. Census estimates put the typical Three Lakes home’s build year at 1997, and about two-thirds of homes were built in the 1990s and 2000s.</p>
+        <p>Pools at homes that age are now 20 to 30 years old, which is when pumps get noisy, filters wear out, and older finishes start showing every chemistry mistake. That’s why every weekly visit starts with the water and the equipment.</p>
+        <p>We balance the chemistry so it protects your plaster or Diamond Brite finish and keeps your pump, filter, and salt system running longer, and we check the equipment as part of the visit. If something wears out, we handle <a href="../repairs/">repairs</a>, and for stains and discoloration we offer <a href="../acid-wash/">acid and chlorine washes</a>.</p>
+        <h3>Lakes and landscaping</h3>
+        <p>About a sixth of Three Lakes is water, and homes are spread across its three main neighborhoods: Deerwood, Bonita Lakes, and Three Lakes itself. Pools near the lakes and landscaping can collect leaves and debris, and shaded corners get less circulation, so algae often starts there first.</p>
+        <p>Weekly brushing, skimming, and chemical checks keep it from getting ahead of the pool, and if leaf stains have already set in, an acid or chlorine wash brings the surface back.</p>
+        <h3>Houses, not condo pools</h3>
+        <p>About eight in ten Three Lakes homes are single-family houses, and about one in six is in a building with five or more units. We focus on in-ground pools at private homes, which includes a townhouse with its own pool, so we don’t service condo or building pools.</p>
+        <h3>On-the-way texts and photo reports</h3>
+        <p>However old your pool is, you’ll know when we’re coming and what we did. We send you an on-the-way text before we arrive, our visits are GPS-tracked, and you get a detailed service report with photos after each visit. We speak English and Spanish, so you can talk to us in whichever language you prefer.</p>
+      </div>
     </div>
-    <p class="faq-more"><a class="btn btn-outline" href="../faqs/">See All FAQs</a></p>
-  </div>
-</section>
+  </section>
+
+  <section class="local local-nophoto" aria-labelledby="three-lakes-where-title" data-reveal>
+    <div class="local-grid">
+      <div class="local-copy">
+        <h2 id="three-lakes-where-title">Where We Work in Three Lakes</h2>
+        <h3>Three Lakes’ boundaries</h3>
+        <p>Three Lakes is a planned community about 16 miles southwest of downtown Miami, between SW 120th Street and Coral Reef Drive, with Zoo Miami just to the south.</p>
+        <h3>Places inside Three Lakes</h3>
+        <p>Places inside Three Lakes include the Deerwood, Bonita Lakes, and Three Lakes neighborhoods and Deerwood Bonita Lakes Park on SW 122nd Avenue. We take care of home pools all around them.</p>
+        <h3>Nearby communities</h3>
+        <p>We also take care of pools in the nearby neighborhoods around Three Lakes: <a href="../country-walk-pool-service/">Country Walk</a>, <a href="../richmond-heights-pool-service/">Richmond Heights</a>, <a href="../kendall-pool-service/">Kendall</a>, and <a href="../richmond-west-pool-service/">Richmond West</a>.</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 <footer class="site-footer">
