@@ -43,8 +43,8 @@
       "height": 1699
     },
     {
-      "id": "south-miami-heights-33177-green-to-clean",
-      "neighborhood": "South Miami Heights",
+      "id": "richmond-west-33177-b-green-to-clean",
+      "neighborhood": "Richmond West",
       "zip": "33177",
       "service": "Green-to-clean recovery",
       "note": "The water had gone green. It's clear blue now.",
@@ -54,10 +54,10 @@
         "Sand filter"
       ],
       "pump": "Single-speed pump",
-      "before": "green-pool-before-south-miami-heights-33177.webp",
-      "after": "green-to-clean-after-south-miami-heights-33177.webp",
-      "altBefore": "Green rectangular pool with a travertine deck, pergola, and a white fence in South Miami Heights, before recovery.",
-      "altAfter": "The same South Miami Heights pool after recovery, with clear blue water, a travertine deck, and a white fence.",
+      "before": "green-pool-before-richmond-west-33177-b.webp",
+      "after": "green-to-clean-after-richmond-west-33177-b.webp",
+      "altBefore": "Green rectangular pool with a travertine deck, pergola, and a white fence in Richmond West, before recovery.",
+      "altAfter": "The same Richmond West pool after recovery, with clear blue water, a travertine deck, and a white fence.",
       "width": 1600,
       "height": 1699
     },

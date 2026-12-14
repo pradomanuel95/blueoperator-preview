@@ -240,7 +240,7 @@
       zip: "33185",
       specs: ["Saltwater", "About 10,000 gallons", "Cartridge filter"],
       pump: "Variable-speed pump",
-      photo: "weekly-pool-tamiami-33185.webp",
+      photo: "weekly-pool-west-kendall-33185-d.webp",
       alt: "Clear freeform saltwater pool with lush plants and a rock waterfall in West Kendall.",
       width: 1600,
       height: 1600
@@ -318,7 +318,7 @@
       zip: "33185",
       specs: ["Saltwater", "About 4,200 gallons", "Cartridge filter"],
       pump: "Single-speed pump",
-      photo: "weekly-pool-tamiami-33185-b.webp",
+      photo: "weekly-pool-west-kendall-33185-e.webp",
       alt: "Clear freeform saltwater pool with a paver deck and hedges in West Kendall.",
       width: 1600,
       height: 1600
