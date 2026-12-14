@@ -235,13 +235,13 @@
       height: 1600
     },
     {
-      id: "tamiami-33185-weekly",
-      neighborhood: "Tamiami",
+      id: "west-kendall-33185-d-weekly",
+      neighborhood: "West Kendall",
       zip: "33185",
       specs: ["Saltwater", "About 10,000 gallons", "Cartridge filter"],
       pump: "Variable-speed pump",
       photo: "weekly-pool-tamiami-33185.webp",
-      alt: "Clear freeform saltwater pool with lush plants and a rock waterfall in Tamiami.",
+      alt: "Clear freeform saltwater pool with lush plants and a rock waterfall in West Kendall.",
       width: 1600,
       height: 1600
     },
@@ -313,13 +313,13 @@
       height: 1600
     },
     {
-      id: "tamiami-33185-b-weekly",
-      neighborhood: "Tamiami",
+      id: "west-kendall-33185-e-weekly",
+      neighborhood: "West Kendall",
       zip: "33185",
       specs: ["Saltwater", "About 4,200 gallons", "Cartridge filter"],
       pump: "Single-speed pump",
       photo: "weekly-pool-tamiami-33185-b.webp",
-      alt: "Clear freeform saltwater pool with a paver deck and hedges in Tamiami.",
+      alt: "Clear freeform saltwater pool with a paver deck and hedges in West Kendall.",
       width: 1600,
       height: 1600
     },
