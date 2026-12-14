@@ -15,13 +15,15 @@
     if (reduce || !("IntersectionObserver" in window)) {
       nodes.forEach(function (node) { node.classList.add("is-in"); });
     } else {
+      // threshold 0: reveal as soon as any part of a section is visible. A percentage threshold (formerly 0.12)
+      // can never be reached by a very tall section on a short phone screen, which left it blank.
       var reveal = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
           reveal.unobserve(entry.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
       nodes.forEach(function (node) { reveal.observe(node); });
     }
   }
