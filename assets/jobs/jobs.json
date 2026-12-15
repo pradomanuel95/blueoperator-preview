@@ -18,7 +18,9 @@
       "altBefore": "Green rectangular pool in Kendall before recovery, with cloudy green water and a mosaic tile sun shelf.",
       "altAfter": "The same Kendall pool after recovery, with clear water and a mosaic tile sun shelf.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green rectangular pool with cloudy water and a mosaic tile sun shelf, before recovery.",
+      "altAfterGeneric": "The same pool after recovery, with clear water and a mosaic tile sun shelf."
     },
     {
       "id": "kendall-33176-green-to-clean",
@@ -40,7 +42,9 @@
       "altBefore": "Green kidney-shaped pool with a spa, pink deck, and shed in Kendall, before recovery.",
       "altAfter": "The same Kendall kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green kidney-shaped pool with a spa, pink deck, and shed, before recovery.",
+      "altAfterGeneric": "The same kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water."
     },
     {
       "id": "richmond-west-33177-b-green-to-clean",
@@ -59,7 +63,9 @@
       "altBefore": "Green rectangular pool with a travertine deck, pergola, and a white fence in Richmond West, before recovery.",
       "altAfter": "The same Richmond West pool after recovery, with clear blue water, a travertine deck, and a white fence.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green rectangular pool with a travertine deck, pergola, and a white fence, before recovery.",
+      "altAfterGeneric": "The same pool after recovery, with clear blue water, a travertine deck, and a white fence."
     },
     {
       "id": "hammocks-33193-green-to-clean",
@@ -79,7 +85,9 @@
       "altBefore": "Green rectangular pool with a sun shelf and screen enclosure in The Hammocks, before recovery.",
       "altAfter": "The same Hammocks pool after recovery, with clear water, a sun shelf, and screen enclosure.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green rectangular pool with a sun shelf and screen enclosure, before recovery.",
+      "altAfterGeneric": "The same pool after recovery, with clear water, a sun shelf, and screen enclosure."
     },
     {
       "id": "kendall-33186-b-green-to-clean",
@@ -98,7 +106,9 @@
       "altBefore": "Green rectangular pool with brick coping and a safety fence in Kendall, before recovery.",
       "altAfter": "Clear rectangular pool with brick coping and a handrail in Kendall after recovery.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green rectangular pool with brick coping and a safety fence, before recovery.",
+      "altAfterGeneric": "Clear rectangular pool with brick coping and a handrail after recovery."
     },
     {
       "id": "kendall-33176-cloudy-to-clear",
@@ -119,7 +129,9 @@
       "altBefore": "Saltwater pool in Kendall with algae-clouded green water, a white house, and light stone deck, before it was cleared.",
       "altAfter": "The same Kendall pool after the algae was cleared, with a white house and light stone deck.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Saltwater pool with algae-clouded green water, a white house, and light stone deck, before it was cleared.",
+      "altAfterGeneric": "The same pool after the algae was cleared, with a white house and light stone deck."
     },
     {
       "id": "kendall-33186-green-to-clean",
@@ -138,7 +150,9 @@
       "altBefore": "Green pool with a rounded sun shelf, safety fence, and terracotta deck in Kendall, before recovery.",
       "altAfter": "The same Kendall pool after recovery, with clear blue water, a rounded sun shelf, and safety fence.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Green pool with a rounded sun shelf, safety fence, and terracotta deck, before recovery.",
+      "altAfterGeneric": "The same pool after recovery, with clear blue water, a rounded sun shelf, and safety fence."
     },
     {
       "id": "kendall-lakes-33183-green-to-clean",
@@ -157,7 +171,9 @@
       "altBefore": "Murky green rectangular pool with a white stone deck and pergola in Kendall Lakes, before recovery.",
       "altAfter": "The same Kendall Lakes pool after recovery, with clear water, white stone deck, and a pergola at the far end.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Murky green rectangular pool with a white stone deck and pergola, before recovery.",
+      "altAfterGeneric": "The same pool after recovery, with clear water, white stone deck, and a pergola at the far end."
     },
     {
       "id": "west-kendall-33196-algae-to-clear",
@@ -176,7 +192,9 @@
       "altBefore": "Oval pool with light cloudy green water, a sun shelf, and a tile roof in West Kendall, before it was cleared.",
       "altAfter": "The same West Kendall pool after the water was cleared, with a sun shelf and tile roof.",
       "width": 1600,
-      "height": 1699
+      "height": 1699,
+      "altBeforeGeneric": "Oval pool with light cloudy green water, a sun shelf, and a tile roof, before it was cleared.",
+      "altAfterGeneric": "The same pool after the water was cleared, with a sun shelf and tile roof."
     }
   ]
 }

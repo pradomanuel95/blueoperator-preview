@@ -15,6 +15,8 @@
       after: "green-to-clean-after-kendall.webp",
       altBefore: "Green rectangular pool in Kendall before recovery, with cloudy green water and a mosaic tile sun shelf.",
       altAfter: "The same Kendall pool after recovery, with clear water and a mosaic tile sun shelf.",
+      altBeforeGeneric: "Green rectangular pool with cloudy water and a mosaic tile sun shelf, before recovery.",
+      altAfterGeneric: "The same pool after recovery, with clear water and a mosaic tile sun shelf.",
       width: 1600,
       height: 1699
     },
@@ -32,6 +34,8 @@
       after: "green-to-clean-after-kendall-33176.webp",
       altBefore: "Green kidney-shaped pool with a spa, pink deck, and shed in Kendall, before recovery.",
       altAfter: "The same Kendall kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water.",
+      altBeforeGeneric: "Green kidney-shaped pool with a spa, pink deck, and shed, before recovery.",
+      altAfterGeneric: "The same kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water.",
       width: 1600,
       height: 1699
     },
@@ -47,6 +51,8 @@
       after: "green-to-clean-after-richmond-west-33177-b.webp",
       altBefore: "Green rectangular pool with a travertine deck, pergola, and a white fence in Richmond West, before recovery.",
       altAfter: "The same Richmond West pool after recovery, with clear blue water, a travertine deck, and a white fence.",
+      altBeforeGeneric: "Green rectangular pool with a travertine deck, pergola, and a white fence, before recovery.",
+      altAfterGeneric: "The same pool after recovery, with clear blue water, a travertine deck, and a white fence.",
       width: 1600,
       height: 1699
     },
@@ -63,6 +69,8 @@
       after: "green-to-clean-after-hammocks-33193.webp",
       altBefore: "Green rectangular pool with a sun shelf and screen enclosure in The Hammocks, before recovery.",
       altAfter: "The same Hammocks pool after recovery, with clear water, a sun shelf, and screen enclosure.",
+      altBeforeGeneric: "Green rectangular pool with a sun shelf and screen enclosure, before recovery.",
+      altAfterGeneric: "The same pool after recovery, with clear water, a sun shelf, and screen enclosure.",
       width: 1600,
       height: 1699
     },
@@ -78,6 +86,8 @@
       after: "green-to-clean-after-kendall-33186-b.webp",
       altBefore: "Green rectangular pool with brick coping and a safety fence in Kendall, before recovery.",
       altAfter: "Clear rectangular pool with brick coping and a handrail in Kendall after recovery.",
+      altBeforeGeneric: "Green rectangular pool with brick coping and a safety fence, before recovery.",
+      altAfterGeneric: "Clear rectangular pool with brick coping and a handrail after recovery.",
       width: 1600,
       height: 1699
     },
@@ -95,6 +105,8 @@
       after: "clear-pool-after-kendall-33176-b.webp",
       altBefore: "Saltwater pool in Kendall with algae-clouded green water, a white house, and light stone deck, before it was cleared.",
       altAfter: "The same Kendall pool after the algae was cleared, with a white house and light stone deck.",
+      altBeforeGeneric: "Saltwater pool with algae-clouded green water, a white house, and light stone deck, before it was cleared.",
+      altAfterGeneric: "The same pool after the algae was cleared, with a white house and light stone deck.",
       width: 1600,
       height: 1699
     },
@@ -110,6 +122,8 @@
       after: "green-to-clean-after-kendall-33186.webp",
       altBefore: "Green pool with a rounded sun shelf, safety fence, and terracotta deck in Kendall, before recovery.",
       altAfter: "The same Kendall pool after recovery, with clear blue water, a rounded sun shelf, and safety fence.",
+      altBeforeGeneric: "Green pool with a rounded sun shelf, safety fence, and terracotta deck, before recovery.",
+      altAfterGeneric: "The same pool after recovery, with clear blue water, a rounded sun shelf, and safety fence.",
       width: 1600,
       height: 1699
     },
@@ -125,6 +139,8 @@
       after: "green-to-clean-after-kendall-lakes-33183.webp",
       altBefore: "Murky green rectangular pool with a white stone deck and pergola in Kendall Lakes, before recovery.",
       altAfter: "The same Kendall Lakes pool after recovery, with clear water, white stone deck, and a pergola at the far end.",
+      altBeforeGeneric: "Murky green rectangular pool with a white stone deck and pergola, before recovery.",
+      altAfterGeneric: "The same pool after recovery, with clear water, white stone deck, and a pergola at the far end.",
       width: 1600,
       height: 1699
     },
@@ -140,6 +156,8 @@
       after: "clear-pool-after-west-kendall-33196.webp",
       altBefore: "Oval pool with light cloudy green water, a sun shelf, and a tile roof in West Kendall, before it was cleared.",
       altAfter: "The same West Kendall pool after the water was cleared, with a sun shelf and tile roof.",
+      altBeforeGeneric: "Oval pool with light cloudy green water, a sun shelf, and a tile roof, before it was cleared.",
+      altAfterGeneric: "The same pool after the water was cleared, with a sun shelf and tile roof.",
       width: 1600,
       height: 1699
     }
@@ -303,7 +321,13 @@
   }
   function closePic(path, w) { return mobileSource(path, w) ? "</picture>" : ""; }
 
+  var PAGE_TOWN = "";
+  function sameTown(a, b) { return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
+
   function renderJob(job) {
+    var local = !PAGE_TOWN || sameTown(job.neighborhood, PAGE_TOWN);
+    var altBefore = "Before: " + ((local ? job.altBefore : (job.altBeforeGeneric || job.altBefore)) || "");
+    var altAfter = "After: " + ((local ? job.altAfter : (job.altAfterGeneric || job.altAfter)) || "");
     var before = IMG_DIR + job.before;
     var after = IMG_DIR + job.after;
     var w = job.width || 1600;
@@ -328,8 +352,8 @@
     return (
       '<figure class="recent-work-job" data-job-id="' + escapeHtml(job.id || "") + '">' +
         '<div class="ba-slider" style="--pos:50%;--ba-w:' + w + ";--ba-h:" + h + ';" role="slider" tabindex="0" aria-label="' + escapeHtml(aria) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">' +
-          mobileSource(after, w) + '<img class="ba-after" src="' + escapeHtml(after) + '" alt="' + escapeHtml(job.altAfter || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(after, w) +
-          mobileSource(before, w) + '<img class="ba-before" src="' + escapeHtml(before) + '" alt="' + escapeHtml(job.altBefore || "") + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(before, w) +
+          mobileSource(after, w) + '<img class="ba-after" src="' + escapeHtml(after) + '" alt="' + escapeHtml(altAfter) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(after, w) +
+          mobileSource(before, w) + '<img class="ba-before" src="' + escapeHtml(before) + '" alt="' + escapeHtml(altBefore) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' + closePic(before, w) +
           '<div class="ba-handle" aria-hidden="true">' +
             '<span class="ba-line"></span>' +
             '<span class="ba-knob">' +
@@ -399,6 +423,7 @@
     var dataUrl = grid.getAttribute("data-src") || DATA_URL;
     var imgDir = grid.getAttribute("data-img-dir");
     if (imgDir) IMG_DIR = imgDir;
+    PAGE_TOWN = grid.getAttribute("data-town") || "";
     var mode = grid.getAttribute("data-jobs") || "home";
     fetch(dataUrl, { credentials: "same-origin" })
       .then(function (res) { if (!res.ok) throw new Error("jobs.json " + res.status); return res.json(); })
