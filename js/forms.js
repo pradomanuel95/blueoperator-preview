@@ -124,6 +124,8 @@
     }
     gadsFired[id] = true;
     try { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: GADS_SEND_TO, value: 1.0, currency: 'USD', transaction_id: id }); } catch (e) {}
+    // Google Analytics 4: key event generate_lead (boGa is defined only on the live hostname, so previews send nothing)
+    try { if (typeof window.boGa === 'function') window.boGa('generate_lead', { transaction_id: id, form_page: S }); } catch (e) {}
   }
 
   // ---------- shared UI ----------
