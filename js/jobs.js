@@ -322,10 +322,11 @@
   function closePic(path, w) { return mobileSource(path, w) ? "</picture>" : ""; }
 
   var PAGE_TOWN = "";
+  var PAGE_TOWN_ALSO = "";
   function sameTown(a, b) { return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
 
   function renderJob(job) {
-    var local = !PAGE_TOWN || sameTown(job.neighborhood, PAGE_TOWN);
+    var local = !PAGE_TOWN || sameTown(job.neighborhood, PAGE_TOWN) || (PAGE_TOWN_ALSO && sameTown(job.neighborhood, PAGE_TOWN_ALSO));
     var altBefore = "Before: " + ((local ? job.altBefore : (job.altBeforeGeneric || job.altBefore)) || "");
     var altAfter = "After: " + ((local ? job.altAfter : (job.altAfterGeneric || job.altAfter)) || "");
     var before = IMG_DIR + job.before;
@@ -424,6 +425,7 @@
     var imgDir = grid.getAttribute("data-img-dir");
     if (imgDir) IMG_DIR = imgDir;
     PAGE_TOWN = grid.getAttribute("data-town") || "";
+    PAGE_TOWN_ALSO = grid.getAttribute("data-town-also") || "";
     var mode = grid.getAttribute("data-jobs") || "home";
     fetch(dataUrl, { credentials: "same-origin" })
       .then(function (res) { if (!res.ok) throw new Error("jobs.json " + res.status); return res.json(); })
