@@ -60,7 +60,7 @@
 <!-- Google Analytics 4 (G-HNF4H0VEJK): live hostname only, reuses the Google Ads gtag above (no second loader). Events: phone_call_click, generate_lead (see js/forms.js) -->
 <script>(function(){var h=location.hostname;if(h!=="www.blueoperatorpool.com"&&h!=="blueoperatorpool.com"||typeof gtag!=="function")return;var ID="G-HNF4H0VEJK";try{gtag("config",ID);window.boGa=function(n,p){try{var o={send_to:ID};for(var k in p)o[k]=p[k];gtag("event",n,o)}catch(e){}};document.addEventListener("click",function(e){var t=e.target,a=t&&t.closest?t.closest("a[href]"):null;if(a&&/^tel:/i.test(a.getAttribute("href")))window.boGa("phone_call_click",{link_url:a.getAttribute("href"),page_path:location.pathname})},true)}catch(x){}})();</script>
 <style>
-.gd-wl{margin:22px 0 26px;padding:20px 18px;background:var(--mist);border:1px solid var(--line);border-radius:20px}
+.gd-wl{scroll-margin-top:110px;margin:22px 0 26px;padding:20px 18px;background:var(--mist);border:1px solid var(--line);border-radius:20px}
 .gd-wl .gd-wl-h{font-size:1.2rem;margin:0 0 14px;color:var(--navy)}
 .gd-wl-list{display:grid;grid-template-columns:1fr;gap:16px;max-width:720px}
 .gd-wl-card{margin:0;background:#fff;border:1px solid var(--review-border);border-radius:16px;overflow:hidden}
@@ -123,7 +123,7 @@
 <ul>
 <li><strong>Lowering:</strong> heavy rain has pushed the water above the middle of the skimmer opening, or it’s close to spilling over. A pool that’s too high doesn’t skim well, because the skimmer needs a few inches of space to pull floating debris in.</li>
 </ul>
-<div class="gd-wl" role="group" aria-labelledby="gd-wl-h">
+<div class="gd-wl" id="proper-water-level" role="group" aria-labelledby="gd-wl-h">
 <h4 id="gd-wl-h" class="gd-wl-h">Proper water level</h4>
 <div class="gd-wl-list">
 <figure class="gd-wl-card"><picture class="bo-pic"><source type="image/webp" srcset="../../assets/guides/water-level-ideal-480.webp 480w, ../../assets/guides/water-level-ideal-760.webp 760w, ../../assets/guides/water-level-ideal.webp 1509w" sizes="(max-width: 820px) calc(100vw - 76px), 720px"><img src="../../assets/guides/water-level-ideal.png" alt="Diagram of a pool wall’s tile line with the skimmer opening in the middle, labeled “Skimmer” with an arrow. A green band marks the ideal water level, running across about the middle of the skimmer opening." width="1509" height="654" loading="lazy" decoding="async"></picture><figcaption><p class="gd-wl-title">Ideal Water Level</p></figcaption></figure>
@@ -173,7 +173,7 @@
 <h2>Does filter backwash water count too?</h2>
 <p>Yes. The state’s guidance covers backwash along with drained pool water. Backwash is full of the dirt the filter caught, and that cloudiness alone can break surface water standards. The county’s storm drain rule applies to it as well, so backwash shouldn’t be aimed at the street or a canal either.</p>
 <h2>How do I lower a pool that’s too high or about to overflow?</h2>
-<p>Bring it back to its normal level, and no lower. The Florida Swimming Pool Association says a pool that rain has overfilled can be drained down to its regular level. UF/IFAS Extension suggests waiting until the yard is no longer flooded, then bringing the water to about the middle of the tile line or halfway up the skimmer.</p>
+<p>Bring it back to its normal level, and no lower. The Florida Swimming Pool Association says a pool that rain has overfilled can be drained down to its regular level. UF/IFAS Extension suggests waiting until the yard is no longer flooded, then bringing the water to about the middle of the tile line or halfway up the skimmer. (<a href="#proper-water-level">see example</a>)</p>
 <ul>
 <li>Stay with it. UF/IFAS warns not to turn your back on a draining pool, because it’s easy to forget and take off too much.</li>
 <li>Watch where the hose points. The water you take off is still pool water, so the same rules apply to it.</li>
