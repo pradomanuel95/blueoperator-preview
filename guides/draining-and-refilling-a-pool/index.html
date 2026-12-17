@@ -62,6 +62,15 @@
 <style>
 .gd-wl{scroll-margin-top:110px;margin:22px 0 26px;padding:20px 18px;background:var(--mist);border:1px solid var(--line);border-radius:20px}
 #safest-time,#where-water-goes,#how-to-drain{scroll-margin-top:96px}
+.gd-photo{margin:10px 0 18px;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.gd-photo summary{cursor:pointer;font-weight:800;color:var(--blue-deep);padding:12px 28px 12px 0;list-style:none;position:relative}
+.gd-photo summary::-webkit-details-marker{display:none}
+.gd-photo summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg)}
+.gd-photo[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.gd-photo figure{margin:0 0 14px}
+.gd-photo picture{display:block}
+.gd-photo img{width:100%;height:auto;display:block;border-radius:10px}
+.gd-photo figcaption{margin-top:8px;font-size:.95rem;color:#243646}
 .gd-wl .gd-wl-h{font-size:1.2rem;margin:0 0 14px;color:var(--navy)}
 .gd-wl-list{display:grid;grid-template-columns:1fr;gap:16px;max-width:720px}
 .gd-wl-card{margin:0;background:#fff;border:1px solid var(--review-border);border-radius:16px;overflow:hidden}
@@ -156,7 +165,9 @@
 </ul>
 <h3>Sand or DE filter</h3>
 <p>Turn the pump off, set the multiport valve to “Waste,” and turn the pump back on. The water goes out the waste port and hose instead of back to the pool.</p>
-<!-- TODO photo example (sand or DE filter multiport valve set to Waste): Manuel will send a real photo. Add <details class="gd-photo"><summary>See photo example</summary>…</details> here once it arrives. Do not use stock or AI images, and don't leave the dropdown empty. -->
+<details class="gd-photo"><summary>See photo example</summary>
+<figure><picture class="bo-pic"><source type="image/webp" srcset="../../assets/guides/multiport-valve-sand-filter-480.webp 480w, ../../assets/guides/multiport-valve-sand-filter-760.webp 760w, ../../assets/guides/multiport-valve-sand-filter.webp 1200w" sizes="(max-width: 600px) calc(100vw - 72px), 520px"><img src="../../assets/guides/multiport-valve-sand-filter.jpg" alt="A Hayward Vari-Flo XL multiport valve on top of a sand filter, seen from above, with its Filter, Backwash, Rinse, Waste, Recirculate, Closed and Winter positions labeled. The handle points down toward Backwash." width="1200" height="1210" loading="lazy" decoding="async"></picture><figcaption>Multiport valve on a sand filter. To drain, the handle goes to Waste.</figcaption></figure>
+</details>
 <h3>Cartridge filter</h3>
 <p>Most cartridge filters have a separate regular valve on the plumbing, called the waste or drain valve. With the pump off, open that valve, close the return side as your setup requires, and turn the pump on.</p>
 <!-- TODO photo example (cartridge filter waste/drain valve): Manuel will send a real photo. Add <details class="gd-photo"><summary>See photo example</summary>…</details> here once it arrives. Do not use stock or AI images, and don't leave the dropdown empty. -->
