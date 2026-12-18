@@ -3513,3 +3513,10 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 picture.bo-pic { display: contents; }
 /* Chrome treats <source> inside a display:contents <picture> as a box (it would take a grid/flex slot), so hide it. */
 picture.bo-pic > source { display: none; }
+
+/* Stats bar: the "5 ★ Average Rating" cell links to our Google reviews. Look stays the same (white, no underline); the whole cell, padding included, is clickable. */
+.stat-grid .stat-rating { position: relative; }
+.stat-grid .stat-rating-link { color: inherit; text-decoration: none; cursor: pointer; }
+.stat-grid .stat-rating-link::after { content: ""; position: absolute; inset: 0; }
+.stat-grid .stat-rating-link:focus-visible { outline: none; }
+.stat-grid .stat-rating:has(.stat-rating-link:focus-visible) { outline: 3px solid var(--yellow); outline-offset: -3px; }
