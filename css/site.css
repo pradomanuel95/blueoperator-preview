@@ -1877,6 +1877,7 @@ a.tel-inline { color: var(--navy); font-weight: 800; text-underline-offset: 3px;
 @media (min-width: 700px) {
   .rp-step-list.rp-step-4 { grid-template-columns: 1fr 1fr; }
   .rp-more-links { grid-template-columns: repeat(3, 1fr); }
+  .rp-more-links.rp-more-links-4 { grid-template-columns: repeat(2, 1fr); }
   .rp-expect .rp-why-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {
