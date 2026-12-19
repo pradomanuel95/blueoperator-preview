@@ -357,7 +357,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Google Ads offer');
     var target = formTarget();
-    var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request a quote below</a>.' : 'when you request a quote below.';
+    var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request an estimate below</a>.' : 'when you request an estimate below.';
     bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 OFF</span><span>weekly pool service</span></span>' +
       '<span class="bo-promo-note">Applied automatically ' + tail + '</span></div>';
     header.parentNode.insertBefore(bar, header);
