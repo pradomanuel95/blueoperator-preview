@@ -179,7 +179,27 @@
       for (var i = 0; i < els.length; i++) if (!els[i].checkValidity()) return els[i];
       return null;
     }
-    function gotoStep(n) { var r = form.querySelector('#form-step-' + n) || form.querySelector('.step-radio:nth-of-type(' + n + ')'); if (r) r.checked = true; }
+    function gotoStep(n) {
+      if (form.querySelector('[data-step-next]')) { form.classList.toggle('is-step-2', n === 2); return; }   // Dec 19, 2026: Next/Back are buttons
+      var r = form.querySelector('#form-step-' + n) || form.querySelector('.step-radio:nth-of-type(' + n + ')'); if (r) r.checked = true;
+    }
+    // Dec 19, 2026 accessibility: Next / Back are real <button type="button"> elements (were labels + hidden radios).
+    function focusFirst(box) {
+      if (!box) return;
+      var el = box.querySelector('input:not([type="hidden"]), select, textarea');
+      if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+    form.querySelectorAll('[data-step-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = form.elements['Phone']; if (p) p.setCustomValidity(p.value && !phoneOk(p.value) ? L.badPhone : '');
+        var bad = invalidIn(step1);
+        if (bad) { bad.reportValidity(); return; }
+        gotoStep(2); focusFirst(step2);
+      });
+    });
+    form.querySelectorAll('[data-step-back]').forEach(function (btn) {
+      btn.addEventListener('click', function () { gotoStep(1); focusFirst(step1); });
+    });
     form.querySelectorAll('label[for$="step-2"]').forEach(function (lbl) {
       lbl.addEventListener('click', function (ev) {
         var p = form.elements['Phone']; if (p) p.setCustomValidity(p.value && !phoneOk(p.value) ? L.badPhone : '');

@@ -125,6 +125,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 h1, h2, h3,
 .stat-grid dt,
+.stat-grid .stat-num,
 .hero-phone a,
 .footer-brand,
 .proud,
@@ -685,13 +686,15 @@ h3 { line-height: 1.25; }
 .stat-grid div { padding: 16px 10px; }
 .stat-grid div:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.18); }
 .stat-grid div:nth-child(-n + 2) { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
-.stat-grid dt {
+.stat-grid dt,
+.stat-grid .stat-num {
   font-size: clamp(2.5rem, 6vw, 3.4rem);
   color: #fff;
   margin: 0;
   line-height: 1;
 }
-.stat-grid dd {
+.stat-grid dd,
+.stat-grid .stat-label {
   margin: 8px 0 0;
   font-size: 0.98rem;
   font-weight: 700;
@@ -1028,6 +1031,19 @@ h3 { line-height: 1.25; }
 .step-2 { display: none; }
 #form-step-2:checked ~ .estimate-card .step-1 { display: none; }
 #form-step-2:checked ~ .estimate-card .step-2 { display: block; }
+/* Dec 19, 2026 accessibility: Next/Back are real <button>s; js/forms.js toggles .is-step-2 on the form. */
+.estimate.is-step-2 .estimate-card .step-1 { display: none; }
+.estimate.is-step-2 .estimate-card .step-2 { display: block; }
+/* Match the old label.btn look exactly (.estimate-card label rules used to win over .btn on Next/Back). */
+.step-nav button.btn[data-step-next],
+.step-nav button.btn[data-step-back] {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  text-align: start;
+}
 
 .social {
   list-style: none;
@@ -1344,7 +1360,7 @@ h3 { line-height: 1.25; }
 }
 
 @media (min-width: 1000px) {
-  .nav-burger { display: none; }
+  .nav-burger, .nav-toggle { display: none; }
   .site-nav {
     display: flex;
     position: static;
@@ -1517,7 +1533,7 @@ h3 { line-height: 1.25; }
   font-weight: 700;
   font-size: 0.92rem;
   line-height: 1.15;
-  color: #3E8E5A;
+  color: #2F7A4A;
   letter-spacing: 0;
 }
 .t-recommend svg,

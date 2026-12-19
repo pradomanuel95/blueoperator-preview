@@ -302,7 +302,7 @@
   if (!document.querySelector("form.estimate")) return;
   var me = document.querySelector('script[src*="js/site.js"]');
   var base = me ? me.src.replace(/js\/site\.js.*$/, "") : "";
-  var V = "1812142100";
+  var V = "1812191800";
   function add(src, cb) { var s = document.createElement("script"); s.src = base + src + "?v=" + V; s.onload = cb || null; document.head.appendChild(s); }
   add("js/bo-config.js", function () { add("js/bo-quote.js", function () { add("js/forms.js"); }); });
 })();
@@ -412,4 +412,16 @@
   function init() { buildBar(); tagForms(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* Dec 19, 2026 accessibility: Escape closes the open mobile menu and returns focus to the menu toggle. */
+(function () {
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" && e.key !== "Esc") return;
+    var t = document.getElementById("nav-toggle");
+    if (!t || !t.checked) return;
+    t.checked = false;
+    var inNav = document.activeElement && document.activeElement.closest && document.activeElement.closest(".site-nav");
+    if (inNav || document.activeElement === t) { try { t.focus({ preventScroll: true }); } catch (x) { t.focus(); } }
+  });
 })();

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/site.css?v=1812111200">
+  <link rel="stylesheet" href="../css/site.css?v=1812191800">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.blueoperatorpool.com/#business", "name": "Blue Operator Pool Service", "url": "https://www.blueoperatorpool.com/", "telephone": "+1-305-925-4491", "image": "https://www.blueoperatorpool.com/assets/og.png", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "postalCode": "33146", "addressCountry": "US"}}, {"@type": "ContactPage", "@id": "https://www.blueoperatorpool.com/contact/#webpage", "url": "https://www.blueoperatorpool.com/contact/", "name": "Get a Free Pool Service Estimate in Miami | Blue Operator", "description": "Get a free estimate for weekly pool service or repairs in Miami-Dade. Call or text 305-925-4491 or fill out our quick form.", "inLanguage": "en-US", "about": {"@id": "https://www.blueoperatorpool.com/#business"}, "breadcrumb": {"@id": "https://www.blueoperatorpool.com/contact/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.blueoperatorpool.com/contact/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.blueoperatorpool.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact Us", "item": "https://www.blueoperatorpool.com/contact/"}]}]}
@@ -48,11 +48,11 @@
       <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px"><img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69"></picture>
     </a>
     <a class="header-phone" href="tel:+13059254491"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>305-925-4491</span></a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-controls="site-nav">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true">
       <span></span><span></span><span></span>
     </label>
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="../">Home</a>
       <a href="../our-work/">Our work</a>
       <a class="nav-dup" href="./">Contact Us</a>
@@ -89,8 +89,6 @@
       <div class="rp-form-wrap rp-formband-wrap" id="estimate">
         <div class="rp-form-card">
           <form class="estimate" id="estimate-form" action="mailto:service@blueoperatorpool.com?subject=Free%20Estimate%20Request" method="post" enctype="text/plain">
-          <input class="step-radio" type="radio" name="form-step" id="form-step-1" checked aria-label="Step 1 of 2">
-          <input class="step-radio" type="radio" name="form-step" id="form-step-2" aria-label="Step 2 of 2">
           <div class="estimate-card">
             <div class="step-1">
               <h3>Get a Free Estimate</h3>
@@ -106,7 +104,7 @@
                   <input name="Phone" type="tel" autocomplete="tel" required aria-label="Phone">
                 </span>
               </label>
-              <p class="step-nav"><label class="btn btn-yellow" for="form-step-2">Next</label></p>
+              <p class="step-nav"><button class="btn btn-yellow" type="button" data-step-next>Next</button></p>
             </div>
             <div class="step-2">
               <label>Email <span aria-hidden="true">*</span>
@@ -143,7 +141,7 @@
                 <input name="Coupon Code" minlength="5" maxlength="20" aria-label="Coupon Code">
               </label>
               <p class="step-nav">
-                <label class="btn btn-text" for="form-step-1">Back</label>
+                <button class="btn btn-text" type="button" data-step-back>Back</button>
                 <button class="btn btn-yellow" type="submit">Submit</button>
               </p>
             </div>
@@ -184,6 +182,7 @@
     </div>
     <div class="footer-areas">
       <p><a href="../privacy-policy/">Privacy Policy</a></p>
+      <p><a href="../accessibility/">Accessibility</a></p>
       <p><a href="../faqs/">FAQs</a></p>
       <p><a href="../guides/">Pool Care Guides</a></p>
       <h2>Areas We Serve</h2>
@@ -216,7 +215,7 @@
   </div>
   <p class="copyright">© 2026 by Blue Operator Inc.</p>
 </footer>
-<script src="../js/site.js?v=1812191415" defer></script>
+<script src="../js/site.js?v=1812191800" defer></script>
 
 </div>
 </body>
