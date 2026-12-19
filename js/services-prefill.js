@@ -86,6 +86,7 @@
         f.value.trim() && l.value.trim() && phoneOk(p.value) && f.checkValidity() && l.checkValidity()) {
       var s2 = form.querySelector('#form-step-2');
       if (s2) s2.checked = true;
+      else if (form.querySelector('[data-step-next]')) form.classList.add('is-step-2');   // Dec 19, 2026: button-based steps
       if (location.hash === '#estimate') {
         var wrap = document.getElementById('estimate');
         setTimeout(function () { try { (wrap || form).scrollIntoView({ block: 'start' }); } catch (e) {} }, 50);

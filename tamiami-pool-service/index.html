@@ -25,7 +25,7 @@
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="../assets/hero-jpg-480.webp 480w, ../assets/hero-jpg-640.webp 640w, ../assets/hero-jpg-768.webp 768w" imagesizes="(max-width: 640px) 389px, 512px" fetchpriority="high">
   <link rel="preload" as="image" media="(min-width: 769px)" href="../assets/hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="../css/site.css?v=1812181800">
+  <link rel="stylesheet" href="../css/site.css?v=1812191800">
   <style>
     /* Service Area with map: desktop two columns, map on the left (~43%), text on the right. Mobile: map below the text. */
     .coverage-map-left .area-map { display: block; margin: 28px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: #f6f8fa; line-height: 0; }
@@ -78,11 +78,11 @@
       <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px"><img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69"></picture>
     </a>
     <a class="header-phone" href="tel:+13059254491"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>305-925-4491</span></a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="nav-burger" aria-label="Open menu">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-controls="site-nav">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true">
       <span></span><span></span><span></span>
     </label>
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a href="../">Home</a>
       <a href="../our-work/">Our work</a>
       <a class="nav-dup" href="../contact/">Contact Us</a>
@@ -147,7 +147,7 @@
     <div class="review-avatar" aria-hidden="true">K</div>
     <div class="review-id">
       <p class="review-name">Kathleen W.</p>
-      <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+      <p role="img" class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
     </div>
     <a class="review-google-link" href="https://maps.app.goo.gl/xUSkUGcKhakYWZ856" target="_blank" rel="noopener noreferrer" aria-label="Read Kathleen W.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="review-google" src="../assets/google-wordmark.png" alt="Google" width="74" height="26"></picture></a>
   </div>
@@ -222,12 +222,12 @@
   <section class="stats" aria-labelledby="stats-title" data-reveal>
     <div class="wrap">
       <h2 id="stats-title">EXPERIENCE YOU CAN TRUST</h2>
-      <dl class="stat-grid">
-        <div><dt>500+</dt><dd>Happy Clients</dd></div>
-        <div class="stat-rating"><a class="stat-rating-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" target="_blank" rel="noopener noreferrer" aria-label="5.0 Stars on Google — read our Google reviews"><dt>5 ★</dt><dd>Average Rating</dd></a></div>
-        <div><dt>9+</dt><dd>Years Experience</dd></div>
-        <div><dt>36</dt><dd>Zip Codes Serviced</dd></div>
-      </dl>
+      <div class="stat-grid">
+        <div><p class="stat-num">500+</p><p class="stat-label">Happy Clients</p></div>
+        <div class="stat-rating"><a class="stat-rating-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" target="_blank" rel="noopener noreferrer" aria-label="5 ★ Average Rating — read our Google reviews"><p class="stat-num">5 ★</p><p class="stat-label">Average Rating</p></a></div>
+        <div><p class="stat-num">9+</p><p class="stat-label">Years Experience</p></div>
+        <div><p class="stat-num">36</p><p class="stat-label">Zip Codes Serviced</p></div>
+      </div>
     </div>
   </section>
 
@@ -250,7 +250,7 @@
       </div>
       </div>
       <figure class="recent-work-quote">
-        <p class="recent-work-quote-stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <p role="img" class="recent-work-quote-stars" aria-label="5 out of 5 stars">★★★★★</p>
         <blockquote>
           <p>Manuel did outstanding job in taking care and fixing my pool. He cares about his job and customers</p>
         </blockquote>
@@ -422,7 +422,7 @@
             </div>
             <a class="t-google-link" href="https://maps.app.goo.gl/3JVexzV6HmcBc4kL8" target="_blank" rel="noopener noreferrer" aria-label="Read Maia &amp;amp; Michael T.’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
-          <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p role="img" class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p>Manny and team are very responsive, always positive, and proficient in pool maintenance and repair. Better than the two previous companies we had servicing our pool.</p>
           <a class="t-review-link" href="https://maps.app.goo.gl/3JVexzV6HmcBc4kL8" target="_blank" rel="noopener">View on Google</a>
         </article>
@@ -434,7 +434,7 @@
 </div>
 <a aria-label="Read ravi udnani’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
 </header>
-<p aria-label="5 out of 5 stars" class="t-stars">★★★★★</p>
+<p role="img" aria-label="5 out of 5 stars" class="t-stars">★★★★★</p>
 <p class="t-quote">Very friendly, trustworthy, and reliable. Manuel is awesome. Very knowledgeable and hard working. Great customer service</p>
 <a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
 </article>
@@ -446,14 +446,14 @@
             </div>
             <a class="t-google-link" href="https://maps.app.goo.gl/5P1pAjXZKKb6VBx8A" target="_blank" rel="noopener noreferrer" aria-label="Read jtpen1’s review on Google"><picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-google" src="../assets/google-wordmark.png" alt="Google" width="62" height="22"></picture></a>
           </header>
-          <p class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p role="img" class="t-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p class="t-quote">After years of subpar pool service, someone recommended America’s Pools.  Finally, I got a dependable service professional that treats my pool like it was his own and answers all my annoying calls with a smile.  Manuel is the greatest and America’s Pools is the best!</p>
           <a class="t-review-link" href="https://maps.app.goo.gl/5P1pAjXZKKb6VBx8A" target="_blank" rel="noopener">View on Google</a>
         </article>
       
         <a class="t-card t-card-more" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" target="_blank" rel="noopener noreferrer">
           <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w" sizes="(max-width: 640px) 93px, 84px"><img class="t-more-google" src="../assets/google-wordmark.png" alt="Google" width="84" height="30"></picture>
-          <p class="t-stars t-more-stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <p role="img" class="t-stars t-more-stars" aria-label="5 out of 5 stars">★★★★★</p>
           <p class="t-more-title">5.0 Stars on Google</p>
           <p class="t-more-copy">Want to see more? Read all of our homeowner reviews on our Google profile.</p>
           <span class="btn btn-navy t-more-btn">See all reviews on Google <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -468,8 +468,6 @@
       <div class="request-copy">
         <h2 id="request-title">Get a Free Pool Service Quote in Tamiami</h2>
         <form class="estimate" action="mailto:service@blueoperatorpool.com?subject=Service%20Request" method="post" enctype="text/plain">
-          <input class="step-radio" type="radio" name="form-step" id="form-step-1" checked aria-label="Step 1 of 2">
-          <input class="step-radio" type="radio" name="form-step" id="form-step-2" aria-label="Step 2 of 2">
           <div class="estimate-card">
             <div class="step-1">
               <h3>Get a Free Estimate</h3>
@@ -485,7 +483,7 @@
                   <input name="Phone" type="tel" autocomplete="tel" required aria-label="Phone">
                 </span>
               </label>
-              <p class="step-nav"><label class="btn btn-yellow" for="form-step-2">Next</label></p>
+              <p class="step-nav"><button class="btn btn-yellow" type="button" data-step-next>Next</button></p>
             </div>
             <div class="step-2">
               <label>Email <span aria-hidden="true">*</span>
@@ -522,7 +520,7 @@
                 <input name="Coupon Code" minlength="5" maxlength="20" aria-label="Coupon Code">
               </label>
               <p class="step-nav">
-                <label class="btn btn-text" for="form-step-1">Back</label>
+                <button class="btn btn-text" type="button" data-step-back>Back</button>
                 <button class="btn btn-yellow" type="submit">Submit</button>
               </p>
             </div>
@@ -734,6 +732,7 @@
     </div>
     <div class="footer-areas">
       <p><a href="../privacy-policy/">Privacy Policy</a></p>
+      <p><a href="../accessibility/">Accessibility</a></p>
       <p><a href="../faqs/">FAQs</a></p>
       <h2>Areas We Serve</h2>
       <ul class="area-list">
@@ -765,7 +764,7 @@
   </div>
   <p class="copyright">© 2026 by Blue Operator Inc.</p>
 </footer>
-<script src="../js/site.js?v=1812191415" defer></script>
+<script src="../js/site.js?v=1812191800" defer></script>
 <script src="../js/jobs.js?v=1797315823" defer></script>
 <script src="../js/card-reviews.js?v=1811291745" defer data-src="../assets/work-reviews.json?v=1811291740" data-google="../assets/google-wordmark.png"></script>
 <script src="../js/video-facade.js?v=1811291950" defer></script>
