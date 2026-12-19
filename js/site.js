@@ -306,3 +306,110 @@
   function add(src, cb) { var s = document.createElement("script"); s.src = base + src + "?v=" + V; s.onload = cb || null; document.head.appendChild(s); }
   add("js/bo-config.js", function () { add("js/bo-quote.js", function () { add("js/forms.js"); }); });
 })();
+
+/* Google Ads $100 off top bar (Dec 19, 2026). Shows a slim bar above the header ONLY when the visit
+   arrived with ?promo=100, ?promo=google100 or ?coupon=GOOGLE100 (case-insensitive), and keeps it for the
+   same browser tab via sessionStorage. Visitors without that trigger get no bar, no styles and no DOM change.
+   The quote form's existing "Coupon Code" field is filled with GOOGLE100 (only if empty), which js/forms.js
+   already sends as payload.coupon, and a "Coupon code GOOGLE100 applied" note (same style as WINTER100 on
+   /services/) is shown under the form title on Step 1. */
+(function () {
+  'use strict';
+  var KEY = 'boPromo100', CODE = 'GOOGLE100', active = false, fromUrl = false;
+  try {
+    var qs = new URLSearchParams(location.search), p = '', c = '';
+    qs.forEach(function (v, k) {
+      k = k.toLowerCase(); v = String(v || '').trim().toLowerCase();
+      if (k === 'promo' && !p) p = v;
+      if (k === 'coupon' && !c) c = v;
+    });
+    if (p === '100' || p === 'google100' || c === 'google100') { fromUrl = true; active = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+  } catch (e) {}
+  if (!active) { try { active = sessionStorage.getItem(KEY) === '1'; } catch (e) {} }
+  if (!active) return;
+
+  var css = '' +
+    '.bo-promo-bar{background:#16324a;color:#fff;font-family:inherit;border-bottom:3px solid #ffc107;position:relative;z-index:41}' +
+    '.bo-promo-inner{width:min(var(--wrap,1180px),calc(100% - 32px));margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;padding:8px 0;text-align:center;line-height:1.3}' +
+    '.bo-promo-offer{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.01em;color:#fff}' +
+    '.bo-promo-badge{display:inline-block;background:#ffc107;color:#16324a;font-weight:800;font-size:13px;line-height:1;padding:4px 8px;border-radius:4px;white-space:nowrap}' +
+    '.bo-promo-note{font-size:14px;font-weight:500;color:#e7f0f7}' +
+    '.bo-promo-note a{color:#ffc107;font-weight:700;text-decoration:underline;text-underline-offset:2px}' +
+    '.bo-promo-coupon-note{margin:0 0 12px;padding:8px 12px;border-radius:6px;background:#FFF6DC;border:1px solid #FEC02E;color:#1C4967;font-weight:bold;text-align:center}' +
+    '@media (max-width:599px){.bo-promo-inner{padding:7px 0;gap:3px 8px}.bo-promo-offer{font-size:14px}.bo-promo-badge{font-size:12px;padding:4px 7px}.bo-promo-note{font-size:12.5px;flex-basis:100%}}';
+
+  function formTarget() {
+    var f = document.querySelector('form.estimate:not(.cp-form)') || document.querySelector('form.estimate');
+    if (!f) return null;
+    return f.closest('#estimate') || f.closest('section') || f;
+  }
+
+  function buildBar() {
+    if (document.querySelector('.bo-promo-bar')) return;
+    var header = document.querySelector('.site-header');
+    if (!header || !header.parentNode) return;
+    var st = document.createElement('style');
+    st.id = 'bo-promo-style';
+    st.textContent = css;
+    document.head.appendChild(st);
+    var bar = document.createElement('div');
+    bar.className = 'bo-promo-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Google Ads offer');
+    var target = formTarget();
+    var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request a quote below</a>.' : 'when you request a quote below.';
+    bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 OFF</span><span>weekly pool service</span></span>' +
+      '<span class="bo-promo-note">Applied automatically ' + tail + '</span></div>';
+    header.parentNode.insertBefore(bar, header);
+    var link = bar.querySelector('.bo-promo-link');
+    if (link) link.addEventListener('click', function (e) {
+      var t = formTarget(); if (!t) return;
+      e.preventDefault();
+      var h = document.querySelector('.site-header');
+      var y = t.getBoundingClientRect().top + (window.scrollY || 0) - (h ? h.getBoundingClientRect().height : 0) - 12;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+      var first = t.querySelector('input[name="First name"]');
+      if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, reduce ? 0 : 600);
+    });
+  }
+
+  function otherCouponInUrl() {
+    if (!fromUrl && !location.search) return false;
+    try {
+      var qs = new URLSearchParams(location.search), other = false;
+      qs.forEach(function (v, k) {
+        k = k.toLowerCase();
+        if (k !== 'coupon' && k !== 'promo' && k !== 'code') return;
+        v = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        if (v && v !== '100' && v !== CODE && v.length >= 5) other = true;
+      });
+      return other;
+    } catch (e) { return false; }
+  }
+
+  function tagForms() {
+    if (otherCouponInUrl()) return;   // e.g. a WINTER100 email link opened in the same tab keeps its own code
+    document.querySelectorAll('form.estimate:not(.cp-form)').forEach(function (form) {
+      var el = form.elements['Coupon Code'];
+      if (!el || typeof el.value !== 'string') return;
+      if (!el.value.trim()) el.value = CODE;
+      if (el.value.trim().toUpperCase() !== CODE) return;
+      var card = form.parentNode;
+      if ((card && card.querySelector('.bo-coupon-note, .bo-promo-coupon-note')) || form.querySelector('.bo-promo-coupon-note')) return;
+      var note = document.createElement('p');
+      note.className = 'bo-promo-coupon-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Coupon code ' + CODE + ' applied';
+      var title = card && card.querySelector('.rp-form-title');
+      var h3 = form.querySelector('.step-1 h3');
+      if (title) title.insertAdjacentElement('afterend', note);
+      else if (h3) h3.insertAdjacentElement('afterend', note);
+      else form.querySelector('.estimate-card').insertBefore(note, form.querySelector('.estimate-card').firstChild);
+    });
+  }
+
+  function init() { buildBar(); tagForms(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
