@@ -181,6 +181,12 @@
   <h1 id="hp-declined-title">Got it, no problem at all.</h1>
   <p>We will not send any follow-up reminders about this tune-up. If you ever want us to take a look at your pool heat pump later, just call or text <a href="tel:3059254491">305-925-4491</a>.</p>
 </section>
+
+<section class="hp-confirm" id="hp-confirm-expired" hidden aria-labelledby="hp-expired-title">
+  <div class="hp-badge hp-badge-no" aria-hidden="true">i</div>
+  <h1 id="hp-expired-title">This seasonal offer has ended.</h1>
+  <p>Our winter Annual Heat Pump Tune-Up special has closed for the season. Call or text <a href="tel:3059254491">305-925-4491</a> for current pricing and availability.</p>
+</section>
 </main>
 
 <footer class="hp-footer">
@@ -222,24 +228,75 @@
   function localStatus(status) {
     return window.location.pathname + "?status=" + status + (name ? "&name=" + encodeURIComponent(name) : "");
   }
-  var status = (params.get("status") || "").toLowerCase();
-  if (status === "approved" || status === "declined") {
-    document.getElementById("hp-offer-view").hidden = true;
-    var card = document.getElementById(status === "approved" ? "hp-confirm-approved" : "hp-confirm-declined");
-    var title = document.getElementById(status === "approved" ? "hp-approved-title" : "hp-declined-title");
-    if (name) {
-      title.textContent = status === "approved" ? "You are on the schedule, " + name + "!" : "Got it, " + name + ", no problem at all.";
-    }
-    card.hidden = false;
-    document.title = (status === "approved" ? "Approved" : "Got it") + " | Annual Heat Pump Tune-Up | Blue Operator Pool Service";
-    return;
+  var LS_APPROVED = "bo_hp_tuneup_2026_approved";
+  var LS_NAME = "bo_hp_tuneup_2026_name";
+  var EXPIRES_AT = Date.parse("2027-05-01T00:00:00-04:00");
+  function getStored(k) {
+    try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; }
   }
-  var a = document.getElementById("hp-approve-btn");
-  var d = document.getElementById("hp-decline-link");
-  a.setAttribute("href", trusted(params.get("approve")) || localStatus("approved"));
-  d.setAttribute("href", trusted(params.get("decline")) || localStatus("declined"));
-  a.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_approve_click", { page_path: location.pathname }); } catch (e) {} } });
-  d.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_decline_click", { page_path: location.pathname }); } catch (e) {} } });
+  function setStored(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+  function showApproved(displayName) {
+    document.getElementById("hp-offer-view").hidden = true;
+    document.getElementById("hp-confirm-declined").hidden = true;
+    document.getElementById("hp-confirm-expired").hidden = true;
+    var title = document.getElementById("hp-approved-title");
+    title.textContent = displayName ? "You are on the schedule, " + displayName + "!" : "You are on the schedule!";
+    document.getElementById("hp-confirm-approved").hidden = false;
+    document.title = "Approved | Annual Heat Pump Tune-Up | Blue Operator Pool Service";
+  }
+  function showDeclined(displayName) {
+    document.getElementById("hp-offer-view").hidden = true;
+    document.getElementById("hp-confirm-approved").hidden = true;
+    document.getElementById("hp-confirm-expired").hidden = true;
+    var title = document.getElementById("hp-declined-title");
+    title.textContent = displayName ? "Got it, " + displayName + ", no problem at all." : "Got it, no problem at all.";
+    document.getElementById("hp-confirm-declined").hidden = false;
+    document.title = "Got it | Annual Heat Pump Tune-Up | Blue Operator Pool Service";
+  }
+  function showExpired() {
+    document.getElementById("hp-offer-view").hidden = true;
+    document.getElementById("hp-confirm-approved").hidden = true;
+    document.getElementById("hp-confirm-declined").hidden = true;
+    document.getElementById("hp-confirm-expired").hidden = false;
+    document.title = "Offer Ended | Annual Heat Pump Tune-Up | Blue Operator Pool Service";
+  }
+  var status = (params.get("status") || "").toLowerCase();
+  var wired = false;
+  function applyState() {
+    var savedName = cleanName(getStored(LS_NAME));
+    var effectiveName = name || savedName;
+    if (status === "approved") {
+      setStored(LS_APPROVED, "1");
+      if (name) setStored(LS_NAME, name);
+      showApproved(effectiveName);
+      return;
+    }
+    if (getStored(LS_APPROVED) === "1") {
+      showApproved(effectiveName);
+      return;
+    }
+    if (status === "declined") {
+      showDeclined(name);
+      return;
+    }
+    if (Date.now() >= EXPIRES_AT) {
+      showExpired();
+      return;
+    }
+    if (!wired) {
+      wired = true;
+      var a = document.getElementById("hp-approve-btn");
+      var d = document.getElementById("hp-decline-link");
+      a.setAttribute("href", trusted(params.get("approve")) || localStatus("approved"));
+      d.setAttribute("href", trusted(params.get("decline")) || localStatus("declined"));
+      a.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_approve_click", { page_path: location.pathname }); } catch (e) {} } });
+      d.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_decline_click", { page_path: location.pathname }); } catch (e) {} } });
+    }
+  }
+  applyState();
+  window.addEventListener("pageshow", applyState);
 })();
 </script>
 <script>
