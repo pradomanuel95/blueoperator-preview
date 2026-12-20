@@ -201,7 +201,9 @@
 /* 1-Click Approve flow.
    ?status=approved / ?status=declined shows the matching confirmation card.
    ?approve= / ?decline= can point the buttons at Hexona trigger links (https on trusted Hexona, LeadConnector or Blue Operator hosts).
-   With no trusted ?approve= / ?decline=, the buttons use ?status=approved / ?status=declined and keep the name. */
+   With no trusted ?approve= / ?decline=, the buttons use ?status=approved / ?status=declined and keep the name.
+   Cross-device lock: ?cid=<contact id> lets the offer view ask /api/heat-pump-status whether this contact already approved.
+   ?status=declined never locks. After May 1, 2027 ET the offer shows as ended unless already approved. */
 (function () {
   var params = new URLSearchParams(window.location.search);
   function cleanName(raw) {
@@ -225,18 +227,31 @@
       return ok ? u.href : "";
     } catch (e) { return ""; }
   }
+  var cidRaw = (params.get("cid") || "").trim();
+  var cid = /^[A-Za-z0-9_-]{8,64}$/.test(cidRaw) ? cidRaw : "";
   function localStatus(status) {
-    return window.location.pathname + "?status=" + status + (name ? "&name=" + encodeURIComponent(name) : "");
+    return window.location.pathname + "?status=" + status + (name ? "&name=" + encodeURIComponent(name) : "") + (cid ? "&cid=" + encodeURIComponent(cid) : "");
   }
   var LS_APPROVED = "bo_hp_tuneup_2026_approved";
   var LS_NAME = "bo_hp_tuneup_2026_name";
   var EXPIRES_AT = Date.parse("2027-05-01T00:00:00-04:00");
+  function removeStored(k) {
+    try { window.localStorage.removeItem(k); } catch (e) {}
+  }
   function getStored(k) {
     try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; }
   }
   function setStored(k, v) {
     try { window.localStorage.setItem(k, v); } catch (e) {}
   }
+  function showOffer() {
+    document.getElementById("hp-confirm-approved").hidden = true;
+    document.getElementById("hp-confirm-declined").hidden = true;
+    document.getElementById("hp-confirm-expired").hidden = true;
+    document.getElementById("hp-offer-view").hidden = false;
+    document.title = OFFER_TITLE;
+  }
+  var OFFER_TITLE = document.title;
   function showApproved(displayName) {
     document.getElementById("hp-offer-view").hidden = true;
     document.getElementById("hp-confirm-declined").hidden = true;
@@ -264,36 +279,111 @@
   }
   var status = (params.get("status") || "").toLowerCase();
   var wired = false;
+  function wireButtons() {
+    if (wired) return;
+    wired = true;
+    var a = document.getElementById("hp-approve-btn");
+    var d = document.getElementById("hp-decline-link");
+    a.setAttribute("href", trusted(params.get("approve")) || localStatus("approved"));
+    d.setAttribute("href", trusted(params.get("decline")) || localStatus("declined"));
+    a.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_approve_click", { page_path: location.pathname }); } catch (e) {} } });
+    d.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_decline_click", { page_path: location.pathname }); } catch (e) {} } });
+  }
+  function setControlsChecking(checking) {
+    var box = document.getElementById("quote");
+    if (!box) return;
+    box.style.visibility = checking ? "hidden" : "";
+    if (checking) box.setAttribute("aria-busy", "true"); else box.removeAttribute("aria-busy");
+  }
+  function recordApproval() {
+    // Harmless when the server uses the live Hexona tag check (it answers 405 and stores nothing).
+    if (!cid || typeof fetch !== "function") return;
+    try {
+      fetch("/api/heat-pump-status?cid=" + encodeURIComponent(cid), { method: "POST", cache: "no-store", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function fetchServerStatus() {
+    return new Promise(function (resolve) {
+      if (typeof fetch !== "function") { resolve(null); return; }
+      var done = false;
+      var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(null);
+      }, 2500);
+      var opts = { method: "GET", cache: "no-store", credentials: "same-origin" };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch("/api/heat-pump-status?cid=" + encodeURIComponent(cid), opts).then(function (res) {
+        if (!res.ok) throw new Error("status " + res.status);
+        return res.json();
+      }).then(function (data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(data && data.approved === true ? true : (data && data.approved === false ? false : null));
+      }).catch(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(null);
+      });
+    });
+  }
+  var checkSeq = 0;
+  function effectiveName() {
+    return name || cleanName(getStored(LS_NAME));
+  }
+  function showOfferOrExpired() {
+    if (Date.now() >= EXPIRES_AT) { showExpired(); return; }
+    showOffer();
+    wireButtons();
+  }
   function applyState() {
-    var savedName = cleanName(getStored(LS_NAME));
-    var effectiveName = name || savedName;
+    var seq = ++checkSeq;
     if (status === "approved") {
       setStored(LS_APPROVED, "1");
       if (name) setStored(LS_NAME, name);
-      showApproved(effectiveName);
-      return;
-    }
-    if (getStored(LS_APPROVED) === "1") {
-      showApproved(effectiveName);
+      recordApproval();
+      showApproved(effectiveName());
       return;
     }
     if (status === "declined") {
+      // Declining never locks: a client who declined can come back later and approve.
+      if (getStored(LS_APPROVED) === "1" && !cid) { showApproved(effectiveName()); return; }
       showDeclined(name);
       return;
     }
-    if (Date.now() >= EXPIRES_AT) {
-      showExpired();
+    if (cid) {
+      // Ask the server first so an approval made on another device shows here,
+      // and so removing the approval in the backend unlocks this device again.
+      setControlsChecking(true);
+      fetchServerStatus().then(function (result) {
+        if (seq !== checkSeq) return;
+        setControlsChecking(false);
+        if (result === true) {
+          setStored(LS_APPROVED, "1");
+          if (name) setStored(LS_NAME, name);
+          showApproved(effectiveName());
+          return;
+        }
+        if (result === false) {
+          removeStored(LS_APPROVED);
+          showOfferOrExpired();
+          return;
+        }
+        // Server unknown (network error or timeout): fall back to this device's own lock.
+        if (getStored(LS_APPROVED) === "1") { showApproved(effectiveName()); return; }
+        showOfferOrExpired();
+      });
       return;
     }
-    if (!wired) {
-      wired = true;
-      var a = document.getElementById("hp-approve-btn");
-      var d = document.getElementById("hp-decline-link");
-      a.setAttribute("href", trusted(params.get("approve")) || localStatus("approved"));
-      d.setAttribute("href", trusted(params.get("decline")) || localStatus("declined"));
-      a.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_approve_click", { page_path: location.pathname }); } catch (e) {} } });
-      d.addEventListener("click", function () { if (typeof gtag === "function") { try { gtag("event", "heat_pump_decline_click", { page_path: location.pathname }); } catch (e) {} } });
+    if (getStored(LS_APPROVED) === "1") {
+      showApproved(effectiveName());
+      return;
     }
+    showOfferOrExpired();
   }
   applyState();
   window.addEventListener("pageshow", applyState);
