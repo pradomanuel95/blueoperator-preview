@@ -20,6 +20,8 @@
     .hp-hero p { margin: 0 auto; max-width: 620px; color: #eef6fb; font-size: 1.06rem; line-height: 1.6; }
     .hp-body { padding: 30px 0 8px; background: #fff; }
     .hp-lead p { margin: 0 0 14px; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
+    .hp-lead p.greeting { font-weight: 700; color: var(--navy); }
+    .hp-lead p.greeting[hidden] { display: none; }
     .hp-h2 { margin: 30px 0 16px; font-size: clamp(1.45rem, 4.6vw, 1.9rem); color: var(--navy); text-align: center; }
     .hp-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
     .hp-step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 18px; box-shadow: var(--shadow); }
@@ -70,6 +72,7 @@
   <section class="hp-body">
     <div class="hp-wrap">
       <div class="hp-lead">
+        <p id="client-greeting" class="greeting" hidden></p>
         <p>Your pool heat pump is already working overtime this winter, and the coldest stretch is still ahead. A clogged coil quietly drives up your electric bill, and worn internal electrical parts can kill a $2,000+ compressor or leave you with a cold pool right before a weekend.</p>
       </div>
 
@@ -98,7 +101,6 @@
       <div class="hp-offer" id="quote">
         <p class="hp-anchor">One emergency repair call can easily run hundreds of dollars. A full annual tune-up right now is just:</p>
         <p class="hp-price">$149 flat rate</p>
-        <p class="hp-price-note">(for existing Blue Operator clients)</p>
         <p class="hp-zero">No need to be home. Once you approve, we handle it right at your equipment pad.</p>
         <a class="btn btn-yellow" id="hp-quote-btn" href="../contact/" data-fallback="../contact/">Review My Quote</a>
         <p class="hp-help" id="hp-quote-help">Tapping the button opens your personal quote. Just tap Approve on the next page and we will get you on the schedule.</p>
@@ -137,6 +139,20 @@
       btn.setAttribute("data-quote", "skimmer");
     }
   } catch (e) { /* invalid URL: keep the fallback */ }
+})();
+</script>
+<script>
+/* Personal greeting: ?name= (also ?first_name= or ?fn=). Letters (including accents), spaces, apostrophes, hyphens, periods only; max 40 chars. */
+(function () {
+  var el = document.getElementById("client-greeting");
+  if (!el) return;
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get("name") || params.get("first_name") || params.get("fn") || "";
+  var clean = raw.replace(/[^\p{L}\s'\-.]/gu, "").replace(/\s+/g, " ").trim();
+  clean = Array.from(clean).slice(0, 40).join("").trim();
+  if (!clean || !/\p{L}/u.test(clean)) return;
+  el.textContent = "Hi " + clean + ",";
+  el.hidden = false;
 })();
 </script>
 </body>
