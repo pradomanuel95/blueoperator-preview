@@ -81,3 +81,8 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 /404.html
   X-Robots-Tag: noindex, nofollow
+
+/heat-pump-tune-up
+  X-Robots-Tag: noindex, nofollow
+/heat-pump-tune-up/*
+  X-Robots-Tag: noindex, nofollow
