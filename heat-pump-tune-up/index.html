@@ -213,7 +213,7 @@
       if (u.origin === window.location.origin && u.pathname === window.location.pathname) return u.href;
       var h = u.hostname.toLowerCase();
       var ok = u.protocol === "https:" && (
-        h.endsWith(".msgsndr.com") || h.endsWith(".leadconnectorhq.com") || h.endsWith(".gohighlevel.com") || h.endsWith(".hexona.io") ||
+        h === "msgsndr.com" || h.endsWith(".msgsndr.com") || h === "leadconnectorhq.com" || h.endsWith(".leadconnectorhq.com") || h === "gohighlevel.com" || h.endsWith(".gohighlevel.com") || h === "hexona.io" || h.endsWith(".hexona.io") ||
         h === "link.blueoperatorpool.com" || h === "www.blueoperatorpool.com" || h === "blueoperatorpool.com" ||
         h === "green-pool-cleanup.blueoperator-site.pages.dev" || h.endsWith(".pages.dev"));
       return ok ? u.href : "";
