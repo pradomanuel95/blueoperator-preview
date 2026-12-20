@@ -8,117 +8,149 @@
   <meta name="description" content="How to keep your electric bill down and avoid a mid-winter heat pump breakdown. Licensed &amp; insured.">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/site.css?v=1812191800">
-  <link rel="stylesheet" href="../css/campaign.css?v=1811221400">
   <style>
-    .hp-wrap { width: min(720px, calc(100% - 32px)); margin: 0 auto; }
-    .hp-hero { background: var(--navy); color: #fff; padding: 34px 0 38px; text-align: center; }
-    .hp-eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .hp-hero h1 { color: #fff; font-size: clamp(1.8rem, 6.2vw, 2.7rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.01em; }
-    .hp-hero p { margin: 0 auto; max-width: 620px; color: #eef6fb; font-size: 1.06rem; line-height: 1.6; }
-    .hp-body { padding: 30px 0 8px; background: #fff; }
-    .hp-lead p { margin: 0 0 14px; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
-    .hp-lead p.greeting { font-weight: 700; color: var(--navy); }
-    .hp-lead p.greeting[hidden] { display: none; }
-    .hp-h2 { margin: 30px 0 16px; font-size: clamp(1.45rem, 4.6vw, 1.9rem); color: var(--navy); text-align: center; }
-    .hp-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-    .hp-step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 18px; box-shadow: var(--shadow); }
-    .hp-step-head { display: flex; gap: 14px; align-items: center; }
-    .hp-num { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 1.1rem; display: grid; place-items: center; }
-    .hp-step h3 { margin: 0; font-size: 1.18rem; line-height: 1.3; color: var(--navy); }
-    .hp-step p { margin: 12px 0 0; line-height: 1.6; color: var(--ink); }
-    .hp-step figure { margin: 16px -4px 0; }
-    .hp-step figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-    .hp-offer { margin: 26px 0 0; background: var(--navy); color: #fff; border-radius: 20px; padding: 24px 18px 26px; text-align: center; }
-    .hp-anchor { margin: 0 auto 14px; max-width: 480px; color: #fff; font-size: 1.05rem; line-height: 1.5; font-weight: 700; }
-    .hp-zero { margin: 18px auto 0; max-width: 460px; color: #eef6fb; font-size: 1rem; line-height: 1.5; font-weight: 700; }
-    .hp-price { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(2.2rem, 8vw, 2.9rem); line-height: 1.1; color: var(--yellow); }
-    .hp-price-note { margin: 6px 0 0; color: #eef6fb; font-weight: 700; }
-    .hp-offer .btn { margin-top: 20px; font-size: 1.15rem; }
-    .hp-help { margin: 12px auto 0; max-width: 460px; font-size: 0.95rem; line-height: 1.5; color: #d6e6f1; }
-    .hp-call { margin: 18px 0 0; text-align: center; color: var(--muted); }
-    .hp-call a { color: var(--navy); font-weight: 800; }
-    .hp-sign { margin: 26px 0 30px; line-height: 1.5; color: var(--ink); }
-    .hp-sign strong { color: var(--navy); }
-    .hp-footer { padding: 26px 0 40px; text-align: center; }
-    .hp-footer p { margin: 0 0 6px; color: #cfe0ec; }
-    .hp-footer a { color: #cfe0ec; }
-    .hp-credit { font-size: 0.78rem; color: rgba(207, 224, 236, 0.7) !important; margin-top: 10px !important; }
-    @media (min-width: 700px) {
-      .hp-step { padding: 22px 24px; }
-      .hp-offer .btn { width: auto; min-width: 320px; padding-left: 40px; padding-right: 40px; }
+    /* Mirrors the Annual Heat Pump Tune-Up email layout (600px card, Arial, navy #16324A, yellow #FFC107). */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; padding: 0; background: #E8EEF2; color: #142433; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
+    img { border: 0; }
+    .skip { position: absolute; left: -9999px; top: 0; }
+    .skip:focus { left: 8px; background: #fff; padding: 8px; z-index: 10; }
+    .hp-outer { padding: 16px 8px; }
+    .hp-card { width: 600px; max-width: 100%; margin: 0 auto; background: #fff; }
+
+    .hp-logo { background: #fff; padding: 20px 24px 18px; text-align: center; }
+    .hp-logo img { display: block; width: 190px; height: auto; margin: 0 auto; }
+
+    .hp-hero { background: #16324A; color: #fff; padding: 26px 32px 28px; text-align: center; }
+    .hp-eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: #FFC107; color: #0F2A4A; font-size: 12px; line-height: 16px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; }
+    .hp-hero h1 { margin: 0; color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 31px; line-height: 37px; font-weight: bold; letter-spacing: 0; }
+    .hp-hero .hp-sub { margin: 12px 0 0; color: #EEF6FB; font-size: 16px; line-height: 24px; }
+    .hp-stripe { height: 6px; background: #FFC107; }
+
+    .hp-intro { padding: 26px 32px 8px; }
+    .hp-intro p { margin: 0 0 8px; font-size: 16px; line-height: 26px; color: #142433; }
+    .hp-intro p.greeting { margin: 0 0 16px; font-size: 17px; line-height: 26px; }
+    .hp-intro p.greeting[hidden] { display: none; }
+    .hp-h2wrap { padding: 18px 32px 16px; text-align: center; }
+    .hp-h2 { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 23px; line-height: 29px; font-weight: bold; color: #16324A; }
+
+    .hp-steps { list-style: none; margin: 0; padding: 0; }
+    .hp-stepwrap { padding: 0 32px 14px; }
+    .hp-step { background: #fff; border: 1px solid #D7E4EE; border-radius: 14px; padding: 18px; }
+    .hp-step-head { display: flex; align-items: center; }
+    .hp-num { flex: none; width: 36px; height: 36px; margin-right: 8px; border-radius: 50%; background: #FFC107; color: #142433; font-size: 18px; line-height: 36px; font-weight: bold; text-align: center; }
+    .hp-step h3 { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 20px; line-height: 26px; font-weight: bold; color: #16324A; }
+    .hp-step p { margin: 12px 0 0; font-size: 16px; line-height: 25px; color: #142433; }
+    .hp-step figure { margin: 16px 0 0; }
+    .hp-step figure img { display: block; width: 100%; height: auto; border: 1px solid #D7E4EE; border-radius: 10px; }
+
+    .hp-offerwrap { padding: 12px 32px 8px; }
+    .hp-offer { background: #16324A; color: #fff; border-radius: 18px; padding: 26px 20px; text-align: center; }
+    .hp-anchor { margin: 0 0 14px; color: #fff; font-size: 17px; line-height: 25px; font-weight: bold; }
+    .hp-price { margin: 0; color: #FFC107; font-size: 38px; line-height: 44px; font-weight: bold; }
+    .hp-zero { margin: 18px auto 0; max-width: 440px; color: #EEF6FB; font-size: 16px; line-height: 23px; font-weight: bold; }
+    .hp-btn { display: inline-block; min-width: 240px; margin-top: 14px; padding: 17px 34px; background: #FFC107; color: #142433; border-radius: 12px; font-size: 19px; line-height: 22px; font-weight: bold; text-decoration: none; }
+    .hp-btn:hover { background: #F0B400; }
+    .hp-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .hp-help { margin: 14px auto 0; max-width: 440px; color: #D6E6F1; font-size: 15px; line-height: 22px; }
+
+    .hp-sign { padding: 24px 32px 28px; }
+    .hp-sign p { margin: 0; font-size: 16px; line-height: 25px; color: #142433; }
+    .hp-sign p.hp-call { margin: 0 0 16px; line-height: 24px; }
+    .hp-call a { color: #16324A; font-weight: bold; text-decoration: underline; }
+    .hp-sign strong { color: #16324A; }
+
+    .hp-footer { background: #F4F8FB; border-top: 1px solid #D7E4EE; padding: 20px 28px 24px; text-align: center; }
+    .hp-footer p { margin: 0; font-size: 12px; line-height: 18px; color: #5A6B7A; }
+    .hp-footer p.hp-foot-brand { margin: 0 0 6px; font-size: 13px; line-height: 20px; color: #16324A; font-weight: bold; }
+    .hp-footer p.hp-credit { margin: 12px 0 0; font-size: 11px; line-height: 16px; color: #8A98A5; }
+
+    @media (max-width: 620px) {
+      .hp-card { width: 100%; }
+      .hp-logo img { width: 170px; }
+      .hp-hero, .hp-intro, .hp-h2wrap, .hp-stepwrap, .hp-offerwrap, .hp-sign { padding-left: 16px; padding-right: 16px; }
+      .hp-hero h1 { font-size: 27px; line-height: 33px; }
+      .hp-step { padding: 16px 14px; }
+      .hp-btn { display: block; min-width: 0; }
     }
   </style>
 </head>
 
-<body class="page-service page-campaign">
-<div class="page-scroll">
+<body>
 <a class="skip" href="#main">Skip to Main Content</a>
-<header class="site-header cp-min-header"><div class="header-bar"><a class="logo" href="../">
-      <picture class="bo-pic"><source media="(max-width: 768px)" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w" sizes="(max-width: 640px) 130px, 168px"><img src="../assets/logo.png" alt="Blue Operator Pool Service" width="168" height="69"></picture>
-    </a><a class="cp-min-tel" href="tel:3059254491">305-925-4491</a></div></header>
+<div class="hp-outer">
+<div class="hp-card">
+
+<div class="hp-logo"><img src="../assets/img/blue-operator-email-logo.png" alt="Blue Operator Pool Service" width="190" height="66"></div>
 
 <main id="main">
   <section class="hp-hero" aria-labelledby="hero-title">
-    <div class="hp-wrap">
-      <p class="hp-eyebrow">Annual Heat Pump Tune-Up</p>
-      <h1 id="hero-title">Keep your pool heat pump running strong this winter</h1>
-      <p>How to keep your electric bill down and avoid a mid-winter heat pump breakdown.</p>
-    </div>
+    <p class="hp-eyebrow">Annual Heat Pump Tune-Up</p>
+    <h1 id="hero-title">Keep your pool heat pump running strong this winter</h1>
+    <p class="hp-sub">How to keep your electric bill down and avoid a mid-winter heat pump breakdown.</p>
+  </section>
+  <div class="hp-stripe" aria-hidden="true"></div>
+
+  <section class="hp-intro">
+    <p id="client-greeting" class="greeting" hidden></p>
+    <p>Your pool heat pump is already working overtime this winter, and the coldest stretch is still ahead. A clogged coil quietly drives up your electric bill, and worn internal electrical parts can kill a $2,000+ compressor or leave you with a cold pool right before a weekend.</p>
   </section>
 
-  <section class="hp-body">
-    <div class="hp-wrap">
-      <div class="hp-lead">
-        <p id="client-greeting" class="greeting" hidden></p>
-        <p>Your pool heat pump is already working overtime this winter, and the coldest stretch is still ahead. A clogged coil quietly drives up your electric bill, and worn internal electrical parts can kill a $2,000+ compressor or leave you with a cold pool right before a weekend.</p>
+  <div class="hp-h2wrap"><h2 class="hp-h2">What is included</h2></div>
+
+  <ol class="hp-steps">
+    <li class="hp-stepwrap">
+      <div class="hp-step">
+        <div class="hp-step-head"><span class="hp-num" aria-hidden="true">1</span><h3>Evaporator Coil Cleaning</h3></div>
+        <p>We clear out leaves, grass, and buildup packed into the fins so your heat pump can pull heat efficiently without working overtime.</p>
+        <figure><img src="../assets/img/heat-pump-coil-before-after.jpg" alt="Heat pump evaporator coil before and after cleaning: dirty fins packed with leaves and debris on the left, clean fins on the right" width="1200" height="796" fetchpriority="high"></figure>
       </div>
-
-      <h2 class="hp-h2">What is included</h2>
-      <ol class="hp-steps">
-        <li class="hp-step">
-          <div class="hp-step-head"><span class="hp-num" aria-hidden="true">1</span><h3>Evaporator Coil Cleaning</h3></div>
-          <p>We clear out leaves, grass, and buildup packed into the fins so your heat pump can pull heat efficiently without working overtime.</p>
-          <figure><img src="../assets/img/heat-pump-coil-before-after.jpg" alt="Heat pump evaporator coil before and after cleaning: dirty fins packed with leaves and debris on the left, clean fins on the right" width="1200" height="796" fetchpriority="high"></figure>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-head"><span class="hp-num" aria-hidden="true">2</span><h3>Electrical &amp; Contactor Inspection</h3></div>
-          <p>Your heat pump will not warn you when its internal contacts start burning and pitting. We open it up to check the contactor, lugs, and wiring before worn contacts put extra strain on your compressor, melt wiring, or leave you with a cold pool on a weekend.</p>
-          <figure><img src="../assets/img/heat-pump-contactor-burnt.jpg" alt="Opened contactor with good contacts circled in green on top and burnt, pitted contacts circled in red on the bottom" width="980" height="820" loading="lazy"></figure>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-head"><span class="hp-num" aria-hidden="true">3</span><h3>Cabinet &amp; Condensate Drain Cleanout</h3></div>
-          <p>We clear debris out of the cabinet and flush the condensate drain so water drains properly and does not pool around electrical parts.</p>
-        </li>
-        <li class="hp-step">
-          <div class="hp-step-head"><span class="hp-num" aria-hidden="true">4</span><h3>Flow &amp; Performance Test</h3></div>
-          <p>We check water flow and bypass settings, exhaust airflow, and temperature rise to confirm your unit is heating the way it should.</p>
-        </li>
-      </ol>
-
-      <div class="hp-offer" id="quote">
-        <p class="hp-anchor">One emergency repair call can easily run hundreds of dollars. A full annual tune-up right now is just:</p>
-        <p class="hp-price">$149 flat rate</p>
-        <p class="hp-zero">No need to be home. Once you approve, we handle it right at your equipment pad.</p>
-        <a class="btn btn-yellow" id="hp-quote-btn" href="../contact/" data-fallback="../contact/">Review My Quote</a>
-        <p class="hp-help" id="hp-quote-help">Tapping the button opens your personal quote. Just tap Approve on the next page and we will get you on the schedule.</p>
+    </li>
+    <li class="hp-stepwrap">
+      <div class="hp-step">
+        <div class="hp-step-head"><span class="hp-num" aria-hidden="true">2</span><h3>Electrical &amp; Contactor Inspection</h3></div>
+        <p>Your heat pump will not warn you when its internal contacts start burning and pitting. We open it up to check the contactor, lugs, and wiring before worn contacts put extra strain on your compressor, melt wiring, or leave you with a cold pool on a weekend.</p>
+        <figure><img src="../assets/img/heat-pump-contactor-burnt.jpg" alt="Opened contactor with good contacts circled in green on top and burnt, pitted contacts circled in red on the bottom" width="980" height="820" loading="lazy"></figure>
       </div>
+    </li>
+    <li class="hp-stepwrap">
+      <div class="hp-step">
+        <div class="hp-step-head"><span class="hp-num" aria-hidden="true">3</span><h3>Cabinet &amp; Condensate Drain Cleanout</h3></div>
+        <p>We clear debris out of the cabinet and flush the condensate drain so water drains properly and does not pool around electrical parts.</p>
+      </div>
+    </li>
+    <li class="hp-stepwrap">
+      <div class="hp-step">
+        <div class="hp-step-head"><span class="hp-num" aria-hidden="true">4</span><h3>Flow &amp; Performance Test</h3></div>
+        <p>We check water flow and bypass settings, exhaust airflow, and temperature rise to confirm your unit is heating the way it should.</p>
+      </div>
+    </li>
+  </ol>
 
-      <p class="hp-call">Questions? Call or text <a href="tel:3059254491">305-925-4491</a>.</p>
-
-      <p class="hp-sign">Thanks,<br><strong>Manuel</strong><br>Blue Operator Pool Service</p>
+  <div class="hp-offerwrap">
+    <div class="hp-offer" id="quote">
+      <p class="hp-anchor">One emergency repair call can easily run hundreds of dollars. A full annual tune-up right now is just:</p>
+      <p class="hp-price">$149 flat rate</p>
+      <p class="hp-zero">No need to be home. Once you approve, we handle it right at your equipment pad.</p>
+      <a class="hp-btn" id="hp-quote-btn" href="#quote">Review My Quote</a>
+      <p class="hp-help" id="hp-quote-help">Tapping the button opens your personal quote. Just tap Approve on the next page and we will get you on the schedule.</p>
     </div>
-  </section>
+  </div>
+
+  <div class="hp-sign">
+    <p class="hp-call">Questions? Call or text <a href="tel:3059254491">305-925-4491</a>.</p>
+    <p>Thanks,<br><strong>Manuel</strong><br>Blue Operator Pool Service</p>
+  </div>
 </main>
 
-<footer class="site-footer hp-footer"><div class="hp-wrap">
-  <p>Blue Operator Pool Service &middot; Licensed &amp; insured</p>
-  <p><a href="tel:3059254491">305-925-4491</a> &middot; <a href="../privacy-policy/">Privacy Policy</a></p>
-  <p>&copy; 2026 by Blue Operator Inc.</p>
+<footer class="hp-footer">
+  <p class="hp-foot-brand">Blue Operator Pool Service</p>
+  <p>Licensed &amp; Insured &middot; &copy; 2026 Blue Operator Inc.</p>
   <p class="hp-credit">Coil photo credit: vernonairconditioning.com (CC BY 4.0)</p>
-</div></footer>
+</footer>
+
+</div>
 </div>
 
 <script>
