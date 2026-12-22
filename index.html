@@ -66,6 +66,31 @@
     }
 
   </style>
+  <style>
+    /* Homepage Service Area map (preview): same layout as the area pages' Service Area section, map on the left on desktop. */
+    .coverage-home-map .area-map { display: block; position: relative; margin: 28px auto 0; max-width: 980px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: #f6f8fa; }
+    .coverage-home-map .sam-map #home-service-map { width: 100%; aspect-ratio: 1.08 / 1; background: #e9eef1; font-family: var(--sans); }
+    .coverage-home-map .sam-legend { position: absolute; left: 12px; bottom: 26px; z-index: 500; display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 10px; background: rgba(255,255,255,0.94); border: 1px solid var(--line); border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--navy); line-height: 1.2; box-shadow: 0 4px 16px rgba(16, 42, 68, 0.08); pointer-events: none; }
+    .coverage-home-map .sam-legend i { width: 16px; height: 16px; border-radius: 3px; background: rgba(47, 134, 179, 0.3); border: 2px solid #123A5C; display: block; }
+    .coverage-home-map .sam-hint { position: absolute; inset: 0; z-index: 600; display: grid; place-items: center; background: rgba(22, 50, 74, 0.55); color: #fff; font-weight: 800; font-size: 1rem; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+    .coverage-home-map .sam-hint.is-on { opacity: 1; }
+    .coverage-home-map .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,0.85); }
+    .coverage-home-map .leaflet-control-zoom a { color: var(--navy); }
+    .coverage-home-map .leaflet-container:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: -3px; }
+    .coverage-home-map .sam-chips { justify-content: flex-start; margin: 16px 0 0; max-width: none; }
+    .coverage-home-map .sam-cta { margin: 18px 0 0; }
+    .coverage-home-map .sam-cta .btn { width: auto; min-width: 240px; }
+    @media (max-width: 899px) {
+      .coverage-home-map .sam-chips { justify-content: center; }
+      .coverage-home-map .sam-cta .btn { width: 100%; }
+    }
+    @media (min-width: 900px) {
+      .coverage-home-map .coverage-grid { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 18px; align-content: center; }
+      .coverage-home-map .proud { grid-column: 2; grid-row: 1; align-self: end; }
+      .coverage-home-map .coverage-note { grid-column: 2; grid-row: 2; align-self: start; }
+      .coverage-home-map .area-map { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; width: 100%; }
+    }
+  </style>
   <script>document.documentElement.classList.add("js");</script>
   
   <script type="application/ld+json">
@@ -866,13 +891,19 @@
     </div>
   </section>
 
-  <section class="coverage" aria-labelledby="coverage-title" data-reveal>
+  <section class="coverage coverage-map-left coverage-home-map" id="service-area" aria-labelledby="coverage-title" data-reveal>
     <div class="wrap coverage-grid">
       <p class="proud">Proudly Serving Miami-Dade County</p>
       <div class="coverage-note">
         <h2 id="coverage-title">Service Area</h2>
-        <p class="serving-line"><img src="assets/location.png" alt="" width="22" height="22"> Serving Miami-Dade County</p>
-        <p class="coverage-box">We provide professional pool cleaning, repair, and maintenance services throughout Miami-Dade, including <a href="kendall-pool-service/">Kendall</a>, <a href="cutler-bay-pool-service/">Cutler Bay</a>, <a href="coconut-grove-pool-service/">Coconut Grove</a>, <a href="coral-gables-pool-service/">Coral Gables</a>, and <a href="homestead-pool-service/">Homestead</a>.</p>
+        <p class="serving-line"><img src="assets/location.png" alt="" width="22" height="22"> Serving South and Central Miami-Dade</p>
+        <p class="coverage-box">We provide weekly pool cleaning, repairs, and maintenance across south and central Miami-Dade, from Brickell and Key Biscayne south to Homestead and Florida City. Not sure if your home is in our area? Send us your address and we will confirm.</p>
+        <ul class="rp-area-chips sam-chips" aria-label="Areas we serve"><li><a href="coral-gables-pool-service/">Coral Gables</a></li><li><a href="coconut-grove-pool-service/">Coconut Grove</a></li><li><a href="key-biscayne-pool-service/">Key Biscayne</a></li><li><a href="south-miami-pool-service/">South Miami</a></li><li><a href="pinecrest-pool-service/">Pinecrest</a></li><li><a href="palmetto-bay-pool-service/">Palmetto Bay</a></li><li><a href="kendall-pool-service/">Kendall</a></li><li><a href="westchester-pool-service/">Westchester</a></li><li><a href="fontainebleau-pool-service/">Fontainebleau</a></li><li><a href="tamiami-pool-service/">Tamiami</a></li><li><a href="kendall-west-pool-service/">Kendall West</a></li><li><a href="kendale-lakes-pool-service/">Kendale Lakes</a></li><li><a href="the-hammocks-pool-service/">The Hammocks</a></li><li><a href="country-walk-pool-service/">Country Walk</a></li><li><a href="three-lakes-pool-service/">Three Lakes</a></li><li><a href="richmond-heights-pool-service/">Richmond Heights</a></li><li><a href="richmond-west-pool-service/">Richmond West</a></li><li><a href="west-perrine-pool-service/">West Perrine</a></li><li><a href="cutler-bay-pool-service/">Cutler Bay</a></li><li><a href="south-miami-heights-pool-service/">South Miami Heights</a></li><li><a href="princeton-pool-service/">Princeton</a></li><li><a href="redland-pool-service/">Redland</a></li><li><a href="homestead-pool-service/">Homestead</a></li></ul>
+        <p class="sam-cta"><a class="btn btn-yellow" href="contact/">GET A FREE ESTIMATE</a></p>
+      </div>
+      <div class="area-map sam-map">
+        <div id="home-service-map" role="region" aria-label="Map of the Blue Operator service area across south and central Miami-Dade, from Brickell and Key Biscayne south to Homestead and Florida City"></div>
+        <p class="sam-legend"><i aria-hidden="true"></i> Blue Operator service area</p>
       </div>
     </div>
   </section>
@@ -987,6 +1018,7 @@
 </footer>
 <script src="js/site.js?v=1812191800" defer></script>
 <script src="js/jobs.js?v=1797315823" defer></script>
+<script src="js/service-area-map.js?v=1" defer></script>
 
 </div>
 <script src="js/video-tracking.js?v=1812141" defer></script>
