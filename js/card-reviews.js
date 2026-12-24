@@ -32,7 +32,7 @@
     if (count > 5) count = 5;
     var chars = "";
     for (var i = 0; i < 5; i++) chars += i < count ? "\u2605" : "\u2606";
-    return '<span class="card-review-stars" aria-label="' + count + ' out of 5 stars">' + chars + "</span>";
+    return '<span class="card-review-stars" role="img" aria-label="' + count + ' out of 5 stars">' + chars + "</span>";
   }
 
   function reviewMarkup(id, review) {
