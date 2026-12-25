@@ -344,7 +344,6 @@
     '.bo-promo-bar.is-compact .bo-promo-offer{font-size:13.5px;gap:7px}' +
     '.bo-promo-bar.is-compact .bo-promo-badge{font-size:12px;padding:4px 7px}' +
     '.bo-promo-bar.is-compact .bo-promo-claim{display:inline-flex;align-items:center;color:#ffc107;font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:2px;padding:2px 4px;white-space:nowrap}' +
-    '.bo-promo-bar.is-compact .bo-promo-claim::before{content:"\\00b7";color:#9fb6c8;text-decoration:none;display:inline-block;margin-right:8px}' +
     '.bo-promo-bar.is-compact{cursor:pointer}}' +
     /* Keep the sticky site header flush under the pinned bar (0 when there is no bar). */
     '.site-header{top:var(--bo-promo-h,0px)}' +
