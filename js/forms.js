@@ -19,6 +19,7 @@
     postcard:    { promo: 'POSTCARD',    lang: 'en' },
     postal:      { promo: 'POSTCARD',    lang: 'es' },   // live /postal sends POSTCARD
     postcard100: { promo: 'POSTCARD100', lang: 'en' },   // $100 off Skimmer postcard; page 'postcard100' is sent in the payload
+    postal100:   { promo: 'POSTCARD100', lang: 'es' },   // Spanish $100 off Skimmer postcard
     kendall70:   { promo: 'KENDALL70',   lang: 'en', source: 'Facebook Group - Kendall',    coupon_code: 'KENDALL70' },
     cutlerbay70: { promo: 'CUTLERBAY70', lang: 'en', source: 'Facebook Group - Cutler Bay', coupon_code: 'CUTLERBAY70' },
     neighbor:    { promo: 'NEIGHBOR',    lang: 'en' },
