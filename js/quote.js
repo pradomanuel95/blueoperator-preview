@@ -51,6 +51,7 @@
     if (w.brand) s += '<p class="q-brand"><em>' + esc(w.brand) + '</em></p></div>'; else s += '</div>';
     var promo = String(q.promo || '').toUpperCase();
     if (promo === 'STARTUP' || promo === 'ARRANQUE') s += '<p class="q-band">' + esc(L.startup) + '</p>';
+    else if (promo === 'POSTCARD100' && /^(es|spanish)$/i.test(String(q.language || ''))) s += '<p class="q-band"><strong>$100 de descuento en servicio semanal de piscina</strong></p><p class="q-note">Oferta para nuevos clientes de servicio semanal de piscina.</p>';   // Spanish $100 off postcard quote: no first-month price
     else if (promo === 'POSTCARD100') s += '<p class="q-band"><strong>$100 off weekly pool service</strong></p><p class="q-note">Offer is for new weekly pool service clients.</p>';   // $100 off Skimmer postcard: no first-month price
     else if (q.first_month) s += '<p class="q-band">' + esc(w.first_month_label) + ' <strong>' + esc(q.first_month) + '</strong> ' + esc(L.after) + ' ' + esc(q.discount || '$30') + ' ' + esc(L.off) + '</p>';
     return s;
