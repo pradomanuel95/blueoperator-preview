@@ -329,14 +329,25 @@
   if (!active) return;
 
   var css = '' +
-    '.bo-promo-bar{background:#16324a;color:#fff;font-family:inherit;border-bottom:3px solid #ffc107;position:relative;z-index:41}' +
+    '.bo-promo-bar{background:#16324a;color:#fff;font-family:inherit;border-bottom:3px solid #ffc107;position:sticky;top:0;z-index:42}' +
     '.bo-promo-inner{width:min(var(--wrap,1180px),calc(100% - 32px));margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;padding:8px 0;text-align:center;line-height:1.3}' +
     '.bo-promo-offer{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.01em;color:#fff}' +
     '.bo-promo-badge{display:inline-block;background:#ffc107;color:#16324a;font-weight:800;font-size:13px;line-height:1;padding:4px 8px;border-radius:4px;white-space:nowrap}' +
     '.bo-promo-note{font-size:14px;font-weight:500;color:#e7f0f7}' +
     '.bo-promo-note a{color:#ffc107;font-weight:700;text-decoration:underline;text-underline-offset:2px}' +
+    '.bo-promo-claim{display:none}' +
     '.bo-promo-coupon-note{margin:0 0 12px;padding:8px 12px;border-radius:6px;background:#FFF6DC;border:1px solid #FEC02E;color:#1C4967;font-weight:bold;text-align:center}' +
-    '@media (max-width:599px){.bo-promo-inner{padding:7px 0;gap:3px 8px}.bo-promo-offer{font-size:14px}.bo-promo-badge{font-size:12px;padding:4px 7px}.bo-promo-note{font-size:12.5px;flex-basis:100%}}';
+    '@media (max-width:599px){.bo-promo-inner{padding:7px 0;gap:3px 8px}.bo-promo-offer{font-size:14px}.bo-promo-badge{font-size:12px;padding:4px 7px}.bo-promo-note{font-size:12.5px;flex-basis:100%}' +
+    /* Scrolled on a phone: one tight line, $100 OFF badge + weekly pool service + Claim. */
+    '.bo-promo-bar.is-compact .bo-promo-inner{flex-wrap:nowrap;padding:5px 0;gap:0 8px;white-space:nowrap}' +
+    '.bo-promo-bar.is-compact .bo-promo-note{display:none}' +
+    '.bo-promo-bar.is-compact .bo-promo-offer{font-size:13.5px;gap:7px}' +
+    '.bo-promo-bar.is-compact .bo-promo-badge{font-size:12px;padding:4px 7px}' +
+    '.bo-promo-bar.is-compact .bo-promo-claim{display:inline-flex;align-items:center;color:#ffc107;font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:2px;padding:2px 4px;white-space:nowrap}' +
+    '.bo-promo-bar.is-compact{cursor:pointer}}' +
+    /* Keep the sticky site header flush under the pinned bar (0 when there is no bar). */
+    '.site-header{top:var(--bo-promo-h,0px)}' +
+    '.bo-promo-spacer{height:0;margin:0;padding:0;border:0;pointer-events:none}';
 
   function formTarget() {
     var f = document.querySelector('form.estimate:not(.cp-form)') || document.querySelector('form.estimate');
@@ -359,21 +370,99 @@
     var target = formTarget();
     var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request an estimate below</a>.' : 'when you request an estimate below.';
     bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 OFF</span><span>weekly pool service</span></span>' +
-      '<span class="bo-promo-note">Applied automatically ' + tail + '</span></div>';
+      '<span class="bo-promo-note">Applied automatically ' + tail + '</span>' +
+      (target ? '<a href="#bo-quote" class="bo-promo-claim">Claim \u2193</a>' : '') + '</div>';
     header.parentNode.insertBefore(bar, header);
-    var link = bar.querySelector('.bo-promo-link');
-    if (link) link.addEventListener('click', function (e) {
+    // Stop Chrome scroll anchoring from nudging scrollY when the phone bar compacts or the bottom Call/Text bar adds padding.
+    document.documentElement.style.overflowAnchor = 'none';
+    var spacer = document.createElement('div');
+    spacer.className = 'bo-promo-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    header.parentNode.insertBefore(spacer, header);
+    header.parentNode.classList.add('bo-promo-on');
+    function scrollToForm() {
       var t = formTarget(); if (!t) return;
-      e.preventDefault();
       var h = document.querySelector('.site-header');
-      var y = t.getBoundingClientRect().top + (window.scrollY || 0) - (h ? h.getBoundingClientRect().height : 0) - 12;
+      // Land below BOTH pinned bars: the promo bar (its height once scrolled) and the sticky header.
+      var barH = bar.classList.contains('is-compact') ? bar.offsetHeight : landedBarHeight();
+      var y = t.getBoundingClientRect().top + (window.scrollY || 0) - barH - (h ? h.getBoundingClientRect().height : 0) - 12;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
       var first = t.querySelector('input[name="First name"]');
       if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, reduce ? 0 : 600);
+    }
+    function landedBarHeight() {
+      // On phones the bar is compact by the time the form is reached.
+      if (window.matchMedia('(max-width: 599px)').matches && compactHeight) return compactHeight;
+      return bar.offsetHeight;
+    }
+    bar.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a && !bar.classList.contains('is-compact')) return;
+      if (!formTarget()) return;
+      e.preventDefault();
+      scrollToForm();
     });
+    setupSticky(bar, spacer);
   }
 
+  /* Sticky behavior (Dec 25, 2026).
+     The bar is position:sticky at top 0 and stays in normal flow, so the page never shifts when it pins.
+     --bo-promo-h is the bar's current visible height; the sticky .site-header uses it as its top, so the
+     header sits flush right under the bar.
+     Phones (<=599px): full two-line bar at the top. Once the visitor scrolls past the same point that
+     hides the header phone number and brings up the bottom Call/Text bar (scrollY > 40, see the
+     .sticky-contact sync above), the bar becomes one tight line. To keep the document height unchanged
+     (so the scroll position cannot bounce back and forth around the threshold), the space the bar gives
+     up is kept by an empty spacer right after the bar. The header needs no adjustment: once the page has
+     scrolled past 40px it is already stuck at top = compact bar height, so it sits flush under the bar. */
+  var compactHeight = 0, fullHeight = 0;
+  function setupSticky(bar, spacer) {
+    var header = document.querySelector('.site-header');
+    var scroller = document.querySelector('.page-scroll');
+    var phone = window.matchMedia('(max-width: 599px)');
+    var mobile = window.matchMedia('(max-width: 899px)');
+    var root = document.documentElement;
+    function setH() {
+      root.style.setProperty('--bo-promo-h', bar.offsetHeight + 'px');
+    }
+    function measureCompact() {
+      if (!phone.matches) return;
+      var was = bar.classList.contains('is-compact');
+      if (!was) bar.classList.add('is-compact');
+      compactHeight = bar.offsetHeight;
+      if (!was) bar.classList.remove('is-compact');
+    }
+    function apply() {
+      var y = Math.max(window.scrollY || 0, scroller ? scroller.scrollTop : 0);
+      var compact = phone.matches && mobile.matches && y > 40;
+      if (compact && !compactHeight) measureCompact();
+      if (compact) {
+        if (!bar.classList.contains('is-compact')) {
+          fullHeight = bar.offsetHeight;
+          bar.classList.add('is-compact');
+        }
+        var diff = Math.max(0, fullHeight - bar.offsetHeight);
+        // A plain spacer (not margins, which could collapse) keeps the saved space in the flow;
+        // The stuck header overlaps the spacer, so the bar and header still touch.
+        spacer.style.height = diff + 'px';
+      } else {
+        if (bar.classList.contains('is-compact')) bar.classList.remove('is-compact');
+        spacer.style.height = '';
+        if (phone.matches) fullHeight = bar.offsetHeight;
+      }
+      setH();
+    }
+    function onResize() { compactHeight = 0; measureCompact(); apply(); }
+    if (scroller) scroller.addEventListener('scroll', apply, { passive: true });
+    window.addEventListener('scroll', apply, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('pageshow', apply);
+    window.addEventListener('orientationchange', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+    measureCompact();
+    apply();
+  }
   function otherCouponInUrl() {
     if (!fromUrl && !location.search) return false;
     try {
