@@ -268,7 +268,7 @@
 <script>
 /* Equipment check request form: posts to the same Make "Website Form Relay" the rest of the site uses (js/bo-config.js).
    The relay only accepts form_type estimate/offer/postcard/aiper, checks the "phone" field, and treats
-   submissions under 3 seconds as spam, so this sends form_type "estimate", page "equipment-check", and waits
+   submissions under 3 seconds as spam, so this sends form_type "estimate", page "7-point-check", and waits
    out the 3 second window if needed. All details go into fields Manuel's alert email shows:
    Name (first_name), Phone (phone), Address (address), Message (message = all details). */
 (function () {
@@ -321,7 +321,7 @@
     var p = {
       form_type: 'estimate',
       submission_id: uuid(),
-      page: 'equipment-check',
+      page: '7-point-check',
       service: 'Free 7-Point Pre-Spring Pool & Equipment Health Check (February)',
       services: 'Free 7-Point Pre-Spring Pool & Equipment Health Check (February)',
       first_name: name,
@@ -342,7 +342,7 @@
 
   function send(payload) {
     if (CFG.RELAY_LIVE === false) {
-      try { console.info('[BO equipment-check] RELAY_LIVE=false, not sent. Payload:', payload); } catch (e) {}
+      try { console.info('[BO 7-point-check] RELAY_LIVE=false, not sent. Payload:', payload); } catch (e) {}
       window.__boLastPayload = payload;
       return Promise.resolve({ ok: true, mock: true });
     }
@@ -374,7 +374,7 @@
       payload.elapsed_ms = Date.now() - T0;
       send(payload).then(function (r) {
         if (r && r.ok) {
-          if (!r.mock) { try { if (typeof window.boGa === 'function') window.boGa('generate_lead', { transaction_id: payload.submission_id, form_page: 'equipment-check' }); } catch (e) {} }
+          if (!r.mock) { try { if (typeof window.boGa === 'function') window.boGa('generate_lead', { transaction_id: payload.submission_id, form_page: '7-point-check' }); } catch (e) {} }
           succeed(payload);
           return;
         }
