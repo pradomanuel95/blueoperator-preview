@@ -223,16 +223,20 @@
       <div id="ec-form-area">
         <form id="ec-form" novalidate>
           <div class="ec-field">
-            <label for="ec-name">Your Name</label>
+            <label for="ec-name">Your Name <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="ec-name" name="name" type="text" autocomplete="name" required maxlength="120">
           </div>
           <div class="ec-field">
-            <label for="ec-phone">Phone Number</label>
+            <label for="ec-phone">Phone Number <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="ec-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
           </div>
           <div class="ec-field">
-            <label for="ec-address">Neighborhood or Address</label>
-            <input id="ec-address" name="address" type="text" autocomplete="street-address" required maxlength="200">
+            <label for="ec-email">Email <span class="ec-opt">(optional)</span></label>
+            <input id="ec-email" name="email" type="email" autocomplete="email" maxlength="160">
+          </div>
+          <div class="ec-field">
+            <label for="ec-address">Address <span style="color:#C62828;" aria-hidden="true">*</span></label>
+            <input id="ec-address" name="address" type="text" autocomplete="street-address" placeholder="Street address" required maxlength="200">
           </div>
           <div class="ec-field">
             <label for="ec-notes">Anything you have noticed with your pool or equipment? <span class="ec-opt">(optional)</span></label>
@@ -309,12 +313,12 @@
   function showError(html) { err.innerHTML = html; err.hidden = false; }
   var RETRY = 'Sorry, something went wrong. Please try again, or text us at <a href="sms:+13059254491">305-925-4491</a>.';
 
-  ['name', 'phone', 'address', 'notes'].forEach(function (n) {
+  ['name', 'phone', 'email', 'address', 'notes'].forEach(function (n) {
     form.elements[n].addEventListener('input', function () { form.elements[n].setCustomValidity(''); });
   });
 
   function validate() {
-    var order = [['name', 'Enter your name.'], ['phone', 'Enter your phone number.'], ['address', 'Enter your neighborhood or address.']];
+    var order = [['name', 'Enter your name.'], ['phone', 'Enter your phone number.'], ['address', 'Enter your address.']];
     for (var i = 0; i < order.length; i++) {
       var el = form.elements[order[i][0]];
       if (!el.value.trim()) { el.setCustomValidity(order[i][1]); el.reportValidity(); return false; }
@@ -325,7 +329,7 @@
   }
 
   function buildPayload() {
-    var name = v('name'), phone = v('phone'), address = v('address'), notes = v('notes');
+    var name = v('name'), phone = v('phone'), email = v('email'), address = v('address'), notes = v('notes');
     var smsOptIn = !!(form.elements.sms_opt_in && form.elements.sms_opt_in.checked);
     var p = {
       form_type: '7-point-check',
@@ -336,9 +340,9 @@
       first_name: name,
       last_name: '',
       phone: phone,
-      email: '',
+      email: email,
       address: address,
-      message: 'Free 7-Point Equipment Check request (February, limited spots available). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Noticed: ' + (notes || 'Nothing noted') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
+      message: 'Free 7-Point Equipment Check request (February, limited spots available). Name: ' + name + ' | Phone: ' + phone + (email ? ' | Email: ' + email : '') + ' | Address: ' + address + ' | Noticed: ' + (notes || 'Nothing noted') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
       notes: notes,
       sms_opt_in: smsOptIn ? 'yes' : 'no',
       how_heard: 'Equipment check page',
