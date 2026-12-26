@@ -182,6 +182,10 @@
             <input id="gf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
           </div>
           <div class="gf-field">
+            <label for="gf-email">Email <span class="gf-opt">(optional)</span></label>
+            <input id="gf-email" name="email" type="email" autocomplete="email" maxlength="160">
+          </div>
+          <div class="gf-field">
             <label for="gf-address">Address <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-address" name="address" type="text" autocomplete="street-address" placeholder="Street address" required maxlength="200">
           </div>
@@ -325,7 +329,7 @@
   function showError(html) { err.innerHTML = html; err.hidden = false; }
   var RETRY = 'Sorry, something went wrong. Please try again, or text us at <a href="sms:+13059254491">305-925-4491</a>.';
 
-  ['name', 'phone', 'address', 'referred_by'].forEach(function (n) {
+  ['name', 'phone', 'email', 'address', 'referred_by'].forEach(function (n) {
     form.elements[n].addEventListener('input', function () { form.elements[n].setCustomValidity(''); });
   });
 
@@ -341,7 +345,7 @@
   }
 
   function buildPayload() {
-    var name = v('name'), phone = v('phone'), address = v('address'), referredBy = v('referred_by');
+    var name = v('name'), phone = v('phone'), email = v('email'), address = v('address'), referredBy = v('referred_by');
     var smsOptIn = !!(form.elements.sms_opt_in && form.elements.sms_opt_in.checked);
     var referrerId = window.__boGiftReferrerId || '';
     // Show the neighbor only the name, but put the exact referrer ID (e.g. Nicole4821) in the notification.
@@ -356,9 +360,9 @@
       first_name: name,
       last_name: '',
       phone: phone,
-      email: '',
+      email: email,
       address: address,
-      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + ' | Address: ' + address + ' | Referred By: ' + referredLabel + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
+      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + (email ? ' | Email: ' + email : '') + ' | Address: ' + address + ' | Referred By: ' + referredLabel + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
       referred_by: referredBy,
       gift_from: window.__boGiftFrom || '',
       referrer_id: referrerId,
