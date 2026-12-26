@@ -251,7 +251,11 @@
     return s.replace(/\s+/g, '');
   }
   function nameFromId(id) {
+    var hadDigits = /\d+$/.test(id);
     var s = id.replace(/[\s_-]*\d+$/u, '');
+    if (hadDigits && s.length >= 3) {
+      s = s.replace(/(\p{Ll})\p{Lu}$/u, '$1');
+    }
     s = s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (!/\p{L}/u.test(s)) return '';
     return titleCase(s).slice(0, 40).trim();
