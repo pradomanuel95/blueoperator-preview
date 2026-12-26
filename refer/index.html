@@ -251,7 +251,7 @@
     done = true;
     document.getElementById('rf-form-area').hidden = true;
     var t = document.getElementById('rf-thanks');
-    document.getElementById('rf-thanks-text').textContent = 'Thanks! We got your referral for ' + payload.neighbor_name + ' and will reach out soon.';
+    document.getElementById('rf-thanks-text').textContent = 'Thanks! We got your referral for ' + payload.neighbor_name + '. We will contact them soon.';
     t.hidden = false;
     try { t.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
