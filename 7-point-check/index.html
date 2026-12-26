@@ -78,6 +78,10 @@
     .ec-field input:focus, .ec-field textarea:focus { outline: 3px solid #FFC107; outline-offset: 0; border-color: #16324A; }
     .ec-field input::placeholder, .ec-field textarea::placeholder { color: #6B7B89; }
     .ec-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .ec-sms { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 14px; padding: 12px 12px; background: #fff; border: 1px solid #D7E4EE; border-radius: 8px; cursor: pointer; }
+    .ec-sms input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #16324A; cursor: pointer; }
+    .ec-sms span { font-size: 14px; line-height: 20px; color: #142433; font-weight: normal; }
+    .ec-sms input:focus-visible { outline: 3px solid #FFC107; outline-offset: 2px; }
     .ec-submit { display: block; width: 100%; margin: 6px 0 0; padding: 16px 20px; background: #FFC107; color: #0F2A4A; border: 0; border-radius: 12px; font-family: Arial, Helvetica, sans-serif; font-size: 19px; line-height: 22px; font-weight: bold; cursor: pointer; }
     .ec-submit:hover { background: #F0B400; }
     .ec-submit:disabled { opacity: 0.65; cursor: default; }
@@ -235,6 +239,10 @@
             <textarea id="ec-notes" name="notes" maxlength="1000" placeholder="Weak skimmer flow, noisy pump, heater error code, or just a general checkup"></textarea>
           </div>
           <div class="ec-hp" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="ec-sms" for="smsOptIn">
+            <input type="checkbox" id="smsOptIn" name="sms_opt_in" value="yes">
+            <span>Yes, text me occasional Blue Operator specials and seasonal pool tips (1 to 2/mo). Msg &amp; data rates may apply. Reply STOP anytime.</span>
+          </label>
           <button class="ec-submit" id="ec-submit" type="submit">Claim Your Free Check</button>
           <p class="ec-error" id="ec-error" role="alert" hidden></p>
         </form>
@@ -318,6 +326,7 @@
 
   function buildPayload() {
     var name = v('name'), phone = v('phone'), address = v('address'), notes = v('notes');
+    var smsOptIn = !!(form.elements.sms_opt_in && form.elements.sms_opt_in.checked);
     var p = {
       form_type: 'estimate',
       submission_id: uuid(),
@@ -329,8 +338,9 @@
       phone: phone,
       email: '',
       address: address,
-      message: 'Free 7-Point Equipment Check request (February, limited to 10 spots). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Noticed: ' + (notes || 'Nothing noted'),
+      message: 'Free 7-Point Equipment Check request (February, limited to 10 spots). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Noticed: ' + (notes || 'Nothing noted') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
       notes: notes,
+      sms_opt_in: smsOptIn ? 'yes' : 'no',
       how_heard: 'Equipment check page',
       coupon: '',
       company_website: v('company_website'),
