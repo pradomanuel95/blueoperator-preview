@@ -218,7 +218,7 @@
   <section class="ec-formwrap" id="request-form" aria-labelledby="form-title">
     <div class="ec-formbox">
       <h2 id="form-title">Claim Your Free 7-Point Check</h2>
-      <p class="ec-formsub">Limited spots available in February. We will text or call you to pick a quick window when we are in your area.</p>
+      <p class="ec-formsub">Limited spots available in February. We will contact you to pick a quick window when we are in your area.</p>
 
       <div id="ec-form-area">
         <form id="ec-form" novalidate>
@@ -366,7 +366,7 @@
     document.getElementById('ec-form-area').hidden = true;
     var t = document.getElementById('ec-thanks');
     var first = String(payload.first_name || '').split(/\s+/)[0];
-    document.getElementById('ec-thanks-text').textContent = 'Thanks' + (first ? ', ' + first : '') + '! We got your request for the free 7-Point Check. We will text or call you to pick a quick window when we are in your area.';
+    document.getElementById('ec-thanks-text').textContent = 'Thanks' + (first ? ', ' + first : '') + '! We got your request for the free 7-Point Check. We will contact you to pick a quick window when we are in your area.';
     t.hidden = false;
     try { t.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
