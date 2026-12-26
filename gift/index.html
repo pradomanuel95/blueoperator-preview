@@ -174,16 +174,16 @@
       <div id="gf-form-area">
         <form id="gf-form" novalidate>
           <div class="gf-field">
-            <label for="gf-name">Your Name</label>
+            <label for="gf-name">Your Name <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-name" name="name" type="text" autocomplete="name" required maxlength="120">
           </div>
           <div class="gf-field">
-            <label for="gf-phone">Phone Number</label>
+            <label for="gf-phone">Phone Number <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
           </div>
           <div class="gf-field">
-            <label for="gf-address">Neighborhood or Address</label>
-            <input id="gf-address" name="address" type="text" autocomplete="street-address" required maxlength="200">
+            <label for="gf-address">Address <span style="color:#C62828;" aria-hidden="true">*</span></label>
+            <input id="gf-address" name="address" type="text" autocomplete="street-address" placeholder="Street address" required maxlength="200">
           </div>
           <div class="gf-field">
             <label for="gf-referred">Referred By <span class="gf-opt">(optional)</span></label>
@@ -330,7 +330,7 @@
   });
 
   function validate() {
-    var order = [['name', 'Enter your name.'], ['phone', 'Enter your phone number.'], ['address', 'Enter your neighborhood or address.']];
+    var order = [['name', 'Enter your name.'], ['phone', 'Enter your phone number.'], ['address', 'Enter your address.']];
     for (var i = 0; i < order.length; i++) {
       var el = form.elements[order[i][0]];
       if (!el.value.trim()) { el.setCustomValidity(order[i][1]); el.reportValidity(); return false; }
@@ -358,7 +358,7 @@
       phone: phone,
       email: '',
       address: address,
-      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Referred By: ' + referredLabel + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
+      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + ' | Address: ' + address + ' | Referred By: ' + referredLabel + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
       referred_by: referredBy,
       gift_from: window.__boGiftFrom || '',
       referrer_id: referrerId,
