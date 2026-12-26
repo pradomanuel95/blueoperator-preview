@@ -169,10 +169,48 @@
   var H = function (t) { return '<h3 class="bo-result-h">' + t + '</h3>'; };
   var P = function (t, cls) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</p>'; };
 
+
+  // ---------- SMS marketing opt-in (Dec 26, 2026) ----------
+  // Optional, unchecked by default, never required. Added above the submit button on every lead form
+  // (form.estimate). /refer/ (third party phone) and /7-point-check/ (own inline form) are not touched here.
+  var SMS_TEXT = {
+    en: 'Yes, text me occasional Blue Operator specials and seasonal pool tips (1 to 2/mo). Msg & data rates may apply. Reply STOP anytime.',
+    es: 'S\u00ed, env\u00edame por mensaje de texto ofertas ocasionales de Blue Operator y consejos de temporada para la piscina (1 a 2 al mes). Pueden aplicar tarifas de mensajes y datos. Responde STOP en cualquier momento.'
+  };
+  var SMS_CSS = '.estimate-card label.bo-sms-opt{display:flex;align-items:flex-start;gap:10px;margin:4px 0 14px;padding:12px;background:#fff;border:1px solid #D7E4EE;border-radius:8px;cursor:pointer;font-weight:400}' +
+    '.estimate-card label.bo-sms-opt input[type="checkbox"]{flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;accent-color:#16324A;cursor:pointer}' +
+    '.estimate-card label.bo-sms-opt span{font-size:14px;line-height:20px;color:#142433;font-weight:400}' +
+    '.estimate-card label.bo-sms-opt input:focus-visible{outline:3px solid #FFC107;outline-offset:2px}';
+  function addSmsOptIn(form, lang) {
+    if (form.querySelector('input[name="sms_opt_in"]')) return;
+    if (!document.getElementById('bo-sms-opt-style')) {
+      var st = document.createElement('style'); st.id = 'bo-sms-opt-style'; st.textContent = SMS_CSS; document.head.appendChild(st);
+    }
+    var submit = form.querySelector('button[type="submit"]');
+    var anchor = submit ? (submit.closest('.step-nav') || submit) : null;
+    var lab = document.createElement('label');
+    lab.className = 'bo-sms-opt'; lab.htmlFor = 'smsOptIn';
+    var inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.id = 'smsOptIn'; inp.name = 'sms_opt_in'; inp.value = 'yes'; inp.defaultChecked = false;
+    var span = document.createElement('span');
+    span.textContent = SMS_TEXT[lang === 'es' ? 'es' : 'en'];
+    lab.appendChild(inp); lab.appendChild(span);
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(lab, anchor);
+    else (form.querySelector('.estimate-card') || form).appendChild(lab);
+  }
+  function smsOptIn(form, payload) {
+    var el = form.querySelector('input[name="sms_opt_in"]');
+    var on = !!(el && el.checked);
+    payload.sms_opt_in = on ? 'yes' : 'no';
+    var line = 'SMS Marketing Opt-In: ' + (on ? 'Yes' : 'No');
+    payload.message = payload.message ? payload.message + ' | ' + line : line;
+    return payload;
+  }
+
   // ---------- A/B: Free Estimate + Claim Offer (2-step) ----------
   function wireEstimate(form) {
     var L = STR.en, offer = OFFER[S];
-    addHoneypot(form); phoneGuard(form, L); leadSourceFields(form);
+    addHoneypot(form); phoneGuard(form, L); leadSourceFields(form); addSmsOptIn(form, 'en');
     form.setAttribute('novalidate', '');   // we validate per step ourselves (hidden step fields can't show native bubbles)
     var step1 = form.querySelector('.step-1'), step2 = form.querySelector('.step-2');
     function invalidIn(box) {
@@ -229,6 +267,7 @@
         coupon: val(form, 'Coupon Code'), company_website: val(form, 'company_website'), elapsed_ms: Date.now() - T0
       };
       if (offer) payload.offer = offer;
+      smsOptIn(form, payload);
       var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (r) {
@@ -250,6 +289,7 @@
     var L = STR[lang];
     addHoneypot(form); phoneGuard(form, L);
     if (!aiperPv) leadSourceFields(form);
+    addSmsOptIn(form, lang);
     var zip = form.elements['Zip code'];
     if (zip) { zip.setAttribute('inputmode', 'numeric'); zip.setAttribute('pattern', '[0-9]{5}'); zip.setAttribute('maxlength', '5'); }
 
@@ -301,6 +341,7 @@
         payload.entry_src = entrySrc(); payload.promo_code = camp.promo; payload.source = camp.source || ''; payload.coupon_code = camp.coupon_code || '';
         var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];   // campaign quote forms: send attribution keys (how_heard stays empty, no dropdown here)
       }
+      smsOptIn(form, payload);
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
       send(payload).then(function (res) {
         if (!res || !res.ok) { sending = false; busy(form, false, L); msgEl(form).innerHTML = L.retry; return; }
