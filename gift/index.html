@@ -260,13 +260,23 @@
     if (!/\p{L}/u.test(s)) return '';
     return titleCase(s).slice(0, 40).trim();
   }
+  function cleanName(raw) {
+    var s = String(raw || '');
+    s = s.replace(/<[^>]*>/g, ' ');
+    s = s.replace(/[^\p{L}\p{M} .'’\-]/gu, ' ');
+    s = s.replace(/\s+/g, ' ').trim().slice(0, 40).trim();
+    if (!/\p{L}/u.test(s)) return '';
+    return titleCase(s);
+  }
   var referrerId = '', displayName = '';
   try {
     var P = new URLSearchParams(location.search);
-    referrerId = cleanId(P.get('ref') || P.get('from') || '');
-    displayName = nameFromId(referrerId);
+    var rawRef = P.get('ref') || '';
+    var rawFrom = P.get('from') || '';
+    referrerId = cleanId(rawRef || rawFrom);
+    displayName = rawFrom ? cleanName(rawFrom) : nameFromId(referrerId);
   } catch (e) { referrerId = ''; displayName = ''; }
-  if (!displayName) referrerId = '';
+  if (!displayName && !referrerId) { referrerId = ''; displayName = ''; }
   window.__boGiftReferrerId = referrerId;
   window.__boGiftFrom = displayName;
   if (displayName) {
