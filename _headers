@@ -100,7 +100,7 @@ https://:version.:project.pages.dev/*
 /refer/*
   X-Robots-Tag: noindex, nofollow
 
-/equipment-check
+/7-point-check
   X-Robots-Tag: noindex, nofollow
-/equipment-check/*
+/7-point-check/*
   X-Robots-Tag: noindex, nofollow
