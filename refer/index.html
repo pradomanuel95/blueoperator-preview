@@ -158,8 +158,8 @@
 
 <script>
 /* Referral form: posts to the same Make "Website Form Relay" the rest of the site uses (js/bo-config.js).
-   The relay only accepts form_type estimate/offer/postcard/aiper, checks the "phone" field, and treats
-   submissions under 3 seconds as spam, so this sends form_type "estimate", phone = Your Phone, and waits
+   The relay accepts form_type referral alongside estimate/offer/postcard/aiper, checks the "phone" field, and treats
+   submissions under 3 seconds as spam, so this sends form_type "referral", phone = Your Phone, and waits
    out the 3 second window if needed. All 4 values go into fields Manuel's alert email shows:
    Name (first_name), Phone (phone), Address (address = neighbor), Message (message = all 4 values). */
 (function () {
@@ -212,7 +212,7 @@
   function buildPayload() {
     var yourName = v('your_name'), yourPhone = v('your_phone'), nbName = v('neighbor_name'), nbPhone = v('neighbor_phone');
     var p = {
-      form_type: 'estimate',
+      form_type: 'referral',
       submission_id: uuid(),
       page: 'refer',
       service: 'Neighbor Referral ($100 Off)',
