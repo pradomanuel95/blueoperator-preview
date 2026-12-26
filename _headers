@@ -104,3 +104,8 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 /7-point-check/*
   X-Robots-Tag: noindex, nofollow
+
+/gift
+  X-Robots-Tag: noindex, nofollow
+/gift/*
+  X-Robots-Tag: noindex, nofollow
