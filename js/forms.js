@@ -20,13 +20,13 @@
     postal:      { promo: 'POSTCARD',    lang: 'es' },   // live /postal sends POSTCARD
     postcard100: { promo: 'POSTCARD100', lang: 'en' },   // $100 off Skimmer postcard; page 'postcard100' is sent in the payload
     postal100:   { promo: 'POSTCARD100', lang: 'es' },   // Spanish $100 off Skimmer postcard
-    kendall70:   { promo: 'KENDALL70',   lang: 'en', source: 'Facebook Group - Kendall',    coupon_code: 'KENDALL70' },
-    cutlerbay70: { promo: 'CUTLERBAY70', lang: 'en', source: 'Facebook Group - Cutler Bay', coupon_code: 'CUTLERBAY70' },
-    neighbor:    { promo: 'NEIGHBOR',    lang: 'en' },
-    vecino:      { promo: 'VECINO',      lang: 'es' },
-    nextdoor:    { promo: 'NEXTDOOR',    lang: 'en' },
-    startup:     { promo: 'STARTUP',     lang: 'en' },
-    arranque:    { promo: 'STARTUP',     lang: 'es' }    // Manuel: STARTUP on both sides
+    kendall70:   { promo: 'KENDALL70',   lang: 'en', source: 'Facebook Group - Kendall',    coupon_code: 'KENDALL70', form_type: 'facebook', lead_source: 'Facebook-EN' },
+    cutlerbay70: { promo: 'CUTLERBAY70', lang: 'en', source: 'Facebook Group - Cutler Bay', coupon_code: 'CUTLERBAY70', form_type: 'facebook', lead_source: 'Facebook-EN' },
+    neighbor:    { promo: 'NEIGHBOR',    lang: 'en', form_type: 'neighbor', lead_source: 'Neighbor-EN' },
+    vecino:      { promo: 'VECINO',      lang: 'es', form_type: 'neighbor', lead_source: 'Neighbor-ES' },
+    nextdoor:    { promo: 'NEXTDOOR',    lang: 'en', form_type: 'nextdoor', lead_source: 'Nextdoor-EN' },
+    startup:     { promo: 'STARTUP',     lang: 'en', form_type: 'startup', lead_source: 'Startup-EN' },
+    arranque:    { promo: 'STARTUP',     lang: 'es', form_type: 'startup', lead_source: 'Startup-ES' }    // Manuel: STARTUP on both sides
   };
   var AIPER = { 'aiper-signup-a': 'a', 'aiper-signup-c': 'c' };
   var OFFER = { 'contact-us-aiper': 'aiper', 'contact-us-30-off': '30-off', '2-contact-us-30-off': '30-off-2' };
@@ -326,7 +326,7 @@
       else { v.pool_shallow_depth_ft = val(form, 'pool_shallow_depth_ft'); v.pool_deep_depth_ft = val(form, 'pool_deep_depth_ft'); }
       var r = BQ.evaluate(v), ref = uuid();
       var payload = {
-        form_type: aiperPv ? 'aiper' : 'postcard', submission_id: ref,
+        form_type: aiperPv ? 'aiper' : (camp.form_type || 'postcard'), submission_id: ref,
         first_name: v.first_name, last_name: v.last_name, phone: v.phone, email: v.email, address: v.service_address, zip: r.zip || v.zip,
         gallons: blank(r.gallons), length_ft: blank(r.lengthFt), width_ft: blank(r.widthFt), avg_depth_ft: blank(r.depthFt),
         calc_gallons: blank(r.calcGallons), pool_size_unknown: r.poolSizeUnknown,
@@ -337,7 +337,7 @@
         var es = camp.lang === 'es';
         payload.page = S;
         payload.shallow_depth_ft = blank(r.shallowFt); payload.deep_depth_ft = blank(r.deepFt); payload.depth_too_shallow = !!r.depthTooShallow;
-        payload.page_version = es ? 'postcard-es' : 'postcard-en'; payload.language = es ? 'Spanish' : 'English'; payload.lead_source = es ? 'Postcard-ES' : 'Postcard-EN';
+        payload.page_version = es ? 'postcard-es' : 'postcard-en'; payload.language = es ? 'Spanish' : 'English'; payload.lead_source = camp.lead_source || (es ? 'Postcard-ES' : 'Postcard-EN');
         payload.entry_src = entrySrc(); payload.promo_code = camp.promo; payload.source = camp.source || ''; payload.coupon_code = camp.coupon_code || '';
         var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];   // campaign quote forms: send attribution keys (how_heard stays empty, no dropdown here)
       }
