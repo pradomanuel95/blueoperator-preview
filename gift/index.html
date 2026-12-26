@@ -225,18 +225,15 @@
 </div>
 
 <script>
-/* Neighbor gift personalization: ?from=Nicole or ?ref=Nicole.
-   The name is sanitized (letters, spaces, apostrophes, periods, hyphens only, max 40 chars),
-   cleaned up, and inserted with textContent only, then used to prefill "Referred By". */
+/* Neighbor gift personalization: ?ref=Nicole4821 (or ?from=Nicole4821), where the ID is the client's
+   first name plus the last 4 digits of their phone. Older plain-name links (?from=Nicole) still work.
+   referrerId keeps the sanitized ID (Nicole4821) for the form payload and the share link.
+   displayName strips the trailing digits (and any dash, underscore, or space before them) so the page
+   only ever shows the client's first name (Nicole). Inserted with textContent only. */
 (function () {
   'use strict';
-  function cleanName(raw) {
-    var s = String(raw || '');
-    s = s.replace(/<[^>]*>/g, ' ');
-    s = s.replace(/[^\p{L}\p{M} .'’-]/gu, ' ');
-    s = s.replace(/\s+/g, ' ').trim().slice(0, 40).trim();
-    if (!s) return '';
-    // Title case words that are all lower or all upper; keep mixed case as typed (e.g. McKenna).
+  function titleCase(s) {
+    // Title case words that are all lower or all upper; keep mixed case as typed (e.g. McKenna, JoseLuis).
     return s.split(' ').map(function (w) {
       var lower = w.toLocaleLowerCase(), upper = w.toLocaleUpperCase();
       if (w === lower || w === upper) {
@@ -245,19 +242,36 @@
       return w;
     }).join(' ');
   }
-  var name = '';
+  function cleanId(raw) {
+    var s = String(raw || '');
+    s = s.replace(/<[^>]*>/g, ' ');
+    s = s.replace(/[^\p{L}\p{M}\p{N} .'’_-]/gu, ' ');
+    s = s.replace(/\s+/g, ' ').trim().slice(0, 40).trim();
+    // Drop spaces inside the ID ("Nicole 4821" -> "Nicole4821").
+    return s.replace(/\s+/g, '');
+  }
+  function nameFromId(id) {
+    var s = id.replace(/[\s_-]*\d+$/u, '');
+    s = s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!/\p{L}/u.test(s)) return '';
+    return titleCase(s).slice(0, 40).trim();
+  }
+  var referrerId = '', displayName = '';
   try {
     var P = new URLSearchParams(location.search);
-    name = cleanName(P.get('from') || P.get('ref') || '');
-  } catch (e) { name = ''; }
-  window.__boGiftFrom = name;
-  if (name) {
-    document.getElementById('gf-badge').textContent = 'A $100 Gift From ' + name;
-    document.getElementById('gf-from-name').textContent = name;
-    document.getElementById('gf-sub-who').textContent = name;
+    referrerId = cleanId(P.get('ref') || P.get('from') || '');
+    displayName = nameFromId(referrerId);
+  } catch (e) { referrerId = ''; displayName = ''; }
+  if (!displayName) referrerId = '';
+  window.__boGiftReferrerId = referrerId;
+  window.__boGiftFrom = displayName;
+  if (displayName) {
+    document.getElementById('gf-badge').textContent = 'A $100 Gift From ' + displayName;
+    document.getElementById('gf-from-name').textContent = displayName;
+    document.getElementById('gf-sub-who').textContent = displayName;
     var rb = document.getElementById('gf-referred');
-    if (rb && !rb.value) rb.value = name;
-    document.title = name + ' Sent You $100 Off Weekly Pool Service | Blue Operator Pool Service';
+    if (rb && !rb.value) rb.value = displayName;
+    document.title = displayName + ' Sent You $100 Off Weekly Pool Service | Blue Operator Pool Service';
   }
 })();
 </script>
@@ -315,6 +329,10 @@
   function buildPayload() {
     var name = v('name'), phone = v('phone'), address = v('address'), referredBy = v('referred_by');
     var smsOptIn = !!(form.elements.sms_opt_in && form.elements.sms_opt_in.checked);
+    var referrerId = window.__boGiftReferrerId || '';
+    // Show the neighbor only the name, but put the exact referrer ID (e.g. Nicole4821) in the notification.
+    var referredLabel = referredBy || (referrerId ? (window.__boGiftFrom || '') : '') || 'Not given';
+    if (referrerId && referredLabel.indexOf(referrerId) === -1) referredLabel += ' (ID: ' + referrerId + ')';
     var p = {
       form_type: 'gift-referral',
       submission_id: uuid(),
@@ -326,9 +344,10 @@
       phone: phone,
       email: '',
       address: address,
-      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Referred By: ' + (referredBy || 'Not given') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
+      message: 'Neighbor gift link claim ($100 off weekly pool service). Name: ' + name + ' | Phone: ' + phone + ' | Neighborhood or Address: ' + address + ' | Referred By: ' + referredLabel + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
       referred_by: referredBy,
       gift_from: window.__boGiftFrom || '',
+      referrer_id: referrerId,
       sms_opt_in: smsOptIn ? 'yes' : 'no',
       how_heard: 'Neighbor gift link',
       coupon: '',
@@ -392,8 +411,10 @@
   var b = document.getElementById('gf-share-btn');
   var st = document.getElementById('gf-share-status');
   function shareUrl() {
-    var from = window.__boGiftFrom || '';
-    return location.origin + '/gift/' + (from ? '?from=' + encodeURIComponent(from) : '');
+    var id = window.__boGiftReferrerId || '';
+    var h = location.hostname;
+    var base = (h === 'www.blueoperatorpool.com' || h === 'blueoperatorpool.com') ? 'https://www.blueoperatorpool.com' : location.origin;
+    return base + '/gift/' + (id ? '?ref=' + encodeURIComponent(id) : '');
   }
   function shareText() {
     var from = window.__boGiftFrom || '';
