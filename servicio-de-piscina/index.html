@@ -301,8 +301,16 @@
   form.addEventListener('submit', function () {
     var addr = form.elements['Service address'], zip = form.elements['Zip code'];
     if (!zip) return;
-    var m = String(addr && addr.value || '').match(/\b\d{5}\b(?!.*\b\d{5}\b)/);
-    zip.value = m ? m[0] : '33186';
+    var a = String(addr && addr.value || '').trim(), z = '';
+    var fl = a.match(/\b(?:FL|Fla\.?|Florida)\b[\s,]*(\d{5})(?:-\d{4})?\b/i);
+    if (fl) z = fl[1];
+    else {
+      var all = a.match(/\b\d{5}\b(?!-\d)/g) || [];
+      var last = all.length ? all[all.length - 1] : '';
+      // A single 5-digit number at the very start is the house number, not a ZIP.
+      if (last && !(all.length === 1 && a.indexOf(last) === 0)) z = last;
+    }
+    zip.value = z || '33186';
   }, true);
 })();
 /* 2) The shared Google Ads ?promo=100 top bar is English; show it in Spanish on this page. */
