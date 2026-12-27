@@ -31,6 +31,7 @@
   };
   var AIPER = { 'aiper-signup-a': 'a', 'aiper-signup-c': 'c' };
   var OFFER = { 'contact-us-aiper': 'aiper', 'contact-us-30-off': '30-off', '2-contact-us-30-off': '30-off-2' };
+  var ESTIMATE_META = { es: { form_type: 'google-es', language: 'Spanish', lead_source: 'Google-ES' } };
 
   var STR = {
     en: {
@@ -49,7 +50,7 @@
     },
     es: {
       thanks: function (f) { return '¡Gracias' + (f ? ', ' + esc(f) : '') + '!'; },
-      received: 'Gracias, recibimos su información.',
+      received: 'Gracias, recibimos su información. Nos pondremos en contacto con usted pronto.',
       preparing: 'Preparando su cotización', preparingSub: 'Esto toma unos segundos. Por favor no cierre esta página.',
       onItsWay: 'Le contactaremos con su cotización.', quoteReady: 'Su cotización está lista.', viewQuote: 'Ver su cotización',
       shallowContact: '¡Gracias! Le contactaremos en breve sobre su cotización.',
@@ -210,8 +211,9 @@
 
   // ---------- A/B: Free Estimate + Claim Offer (2-step) ----------
   function wireEstimate(form) {
-    var L = STR.en, offer = OFFER[S];
-    addHoneypot(form); phoneGuard(form, L); leadSourceFields(form); addSmsOptIn(form, 'en');
+    var lang = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    var L = STR[lang], offer = OFFER[S], meta = ESTIMATE_META[S];
+    addHoneypot(form); phoneGuard(form, L); leadSourceFields(form); addSmsOptIn(form, lang);
     form.setAttribute('novalidate', '');   // we validate per step ourselves (hidden step fields can't show native bubbles)
     var step1 = form.querySelector('.step-1'), step2 = form.querySelector('.step-2');
     function invalidIn(box) {
@@ -262,12 +264,14 @@
       var bad2 = invalidIn(step2 || form);
       if (bad2) { bad2.reportValidity(); return; }
       var payload = {
-        form_type: offer ? 'offer' : 'estimate', submission_id: uuid(), page: S,
+        form_type: (meta && meta.form_type) || (offer ? 'offer' : 'estimate'), submission_id: uuid(), page: S,
         first_name: val(form, 'First name'), last_name: val(form, 'Last name'), phone: val(form, 'Phone'),
         email: val(form, 'Email').toLowerCase(), address: val(form, 'Address'), services: services.join(', '),
         coupon: val(form, 'Coupon Code'), company_website: val(form, 'company_website'), elapsed_ms: Date.now() - T0
       };
       if (offer) payload.offer = offer;
+      if (meta && meta.language) payload.language = meta.language;
+      if (meta && meta.lead_source) payload.lead_source = meta.lead_source;
       smsOptIn(form, payload);
       var ls = leadSourceFields(form); for (var k in ls) payload[k] = ls[k];
       sending = true; busy(form, true, L); msgEl(form).textContent = '';
