@@ -26,7 +26,8 @@
     vecino:      { promo: 'VECINO',      lang: 'es', form_type: 'neighbor', lead_source: 'Neighbor-ES' },
     nextdoor:    { promo: 'NEXTDOOR',    lang: 'en', form_type: 'nextdoor', lead_source: 'Nextdoor-EN' },
     startup:     { promo: 'STARTUP',     lang: 'en', form_type: 'startup', lead_source: 'Startup-EN' },
-    arranque:    { promo: 'STARTUP',     lang: 'es', form_type: 'startup', lead_source: 'Startup-ES' }    // Manuel: STARTUP on both sides
+    arranque:    { promo: 'STARTUP',     lang: 'es', form_type: 'startup', lead_source: 'Startup-ES' },   // Manuel: STARTUP on both sides
+    'servicio-de-piscina': { promo: 'POSTCARD100', lang: 'es', form_type: 'google-es', lead_source: 'Google-ES' }   // Spanish Google Search landing page, $100 off (preview)
   };
   var AIPER = { 'aiper-signup-a': 'a', 'aiper-signup-c': 'c' };
   var OFFER = { 'contact-us-aiper': 'aiper', 'contact-us-30-off': '30-off', '2-contact-us-30-off': '30-off-2' };
