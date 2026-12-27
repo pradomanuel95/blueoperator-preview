@@ -35,6 +35,22 @@
   }
   function setLang(lang) { L = T[lang === 'es' ? 'es' : 'en']; document.documentElement.lang = lang === 'es' ? 'es' : 'en'; }
 
+  // $100 off (POSTCARD100 / POOL100 / repair-weekly): bold banner at the top of the pricing block. $100 applies on the second month.
+  function banner100(q) {
+    var es = /^(es|spanish)$/i.test(String(q.language || ''));
+    function num(v) { if (v == null || v === '') return NaN; var n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return n; }
+    var amt = num(q.first_month);
+    if (!(amt >= 0)) { var p = num(q.monthly_price != null && q.monthly_price !== '' ? q.monthly_price : q.price); if (p >= 0) amt = Math.max(0, p - 100); }
+    var txt;
+    if (amt >= 0) {
+      var a = '$' + (Math.round(amt * 100) / 100);
+      txt = es ? '$100 de descuento en su segundo mes: <span class="q-100-amt">solo ' + a + '</span>'
+               : '$100 off your second month: <span class="q-100-amt">only ' + a + '</span>';
+    } else {
+      txt = es ? '$100 de descuento en su segundo mes de servicio semanal de piscina' : '$100 off your second month of weekly pool service';
+    }
+    return '<p class="q-100" role="note">' + txt + '</p>';
+  }
   function cardHtml(q) {
     var w = (q.display && q.display.line_items) ? q.display : WORDING[q.language === 'es' ? 'es' : 'en'];
     var m = String(w.includes_title || '').match(/^(BlueProtect\S*)\s*(.*)$/);
@@ -46,13 +62,14 @@
       s += '<h3 class="q-sec">' + esc(sec.title) + '</h3><ul class="q-list">' + items.join('') + '</ul>';
     });
     if (w.filter_note) s += '<p class="q-note"><em>' + esc(w.filter_note) + '</em></p>';
-    s += '<div class="q-price"><p class="q-price-label">' + esc(w.price_label) + '</p><p class="q-price-num">' + esc(q.price) + ' <span>' + esc(w.per_month) + '</span></p>';
+    var promo = String(q.promo || q.promo_code || '').toUpperCase().replace(/_/g, '-');
+    var is100 = promo === 'POSTCARD100' || promo === 'POOL100' || promo === 'REPAIR-WEEKLY';
+    s += '<div class="q-price">' + (is100 ? banner100(q) : '') + '<p class="q-price-label">' + esc(w.price_label) + '</p><p class="q-price-num">' + esc(q.price) + ' <span>' + esc(w.per_month) + '</span></p>';
     s += '<p class="q-valid">' + esc(L.valid) + '</p>';
     if (w.brand) s += '<p class="q-brand"><em>' + esc(w.brand) + '</em></p></div>'; else s += '</div>';
-    var promo = String(q.promo || '').toUpperCase();
     if (promo === 'STARTUP' || promo === 'ARRANQUE') s += '<p class="q-band">' + esc(L.startup) + '</p>';
-    else if (promo === 'POSTCARD100' && /^(es|spanish)$/i.test(String(q.language || ''))) s += '<p class="q-band"><strong>$100 de descuento en servicio semanal de piscina</strong></p><p class="q-note">Oferta para nuevos clientes de servicio semanal de piscina.</p>';   // Spanish $100 off postcard quote: no first-month price
-    else if (promo === 'POSTCARD100') s += '<p class="q-band"><strong>$100 off weekly pool service</strong></p><p class="q-note">Offer is for new weekly pool service clients.</p>';   // $100 off Skimmer postcard: no first-month price
+    else if (is100 && /^(es|spanish)$/i.test(String(q.language || ''))) s += '<p class="q-note">Oferta para nuevos clientes de servicio semanal de piscina.</p>';
+    else if (is100) s += '<p class="q-note">Offer is for new weekly pool service clients.</p>';
     else if (q.first_month) s += '<p class="q-band">' + esc(w.first_month_label) + ' <strong>' + esc(q.first_month) + '</strong> ' + esc(L.after) + ' ' + esc(q.discount || '$30') + ' ' + esc(L.off) + '</p>';
     return s;
   }
