@@ -234,12 +234,13 @@
     btn.className = "t-read-more";
     btn.hidden = true;
     btn.setAttribute("aria-expanded", "false");
-    btn.textContent = "Read more";
+    var isEs = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
+    btn.textContent = isEs ? "Leer m\u00e1s" : "Read more";
     quote.insertAdjacentElement("afterend", btn);
     btn.addEventListener("click", function () {
       var open = card.classList.toggle("is-expanded");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Read less" : "Read more";
+      btn.textContent = open ? (isEs ? "Leer menos" : "Read less") : (isEs ? "Leer m\u00e1s" : "Read more");
       equalize();
     });
     return btn;
@@ -302,7 +303,7 @@
   if (!document.querySelector("form.estimate")) return;
   var me = document.querySelector('script[src*="js/site.js"]');
   var base = me ? me.src.replace(/js\/site\.js.*$/, "") : "";
-  var V = "2612261345";
+  var V = "2612271850";
   function add(src, cb) { var s = document.createElement("script"); s.src = base + src + "?v=" + V; s.onload = cb || null; document.head.appendChild(s); }
   add("js/bo-config.js", function () { add("js/bo-quote.js", function () { add("js/forms.js"); }); });
 })();
@@ -335,12 +336,12 @@
     '.bo-promo-badge{display:inline-block;background:#ffc107;color:#16324a;font-weight:800;font-size:13px;line-height:1;padding:4px 8px;border-radius:4px;white-space:nowrap}' +
     '.bo-promo-note{font-size:14px;font-weight:500;color:#e7f0f7}' +
     '.bo-promo-note a{color:#ffc107;font-weight:700;text-decoration:underline;text-underline-offset:2px}' +
-    '.bo-promo-claim{display:none}' +
+    '.bo-promo-claim{display:none}.bo-promo-short{display:none}' +
     '.bo-promo-coupon-note{margin:0 0 12px;padding:8px 12px;border-radius:6px;background:#FFF6DC;border:1px solid #FEC02E;color:#1C4967;font-weight:bold;text-align:center}' +
-    '@media (max-width:599px){.bo-promo-inner{padding:7px 0;gap:3px 8px}.bo-promo-offer{font-size:14px}.bo-promo-badge{font-size:12px;padding:4px 7px}.bo-promo-note{font-size:12.5px;flex-basis:100%}' +
+    '@media (max-width:599px){.bo-promo-inner{padding:7px 0;gap:3px 8px}.bo-promo-offer{font-size:13.5px;flex-wrap:wrap;justify-content:center;gap:4px 7px}.bo-promo-badge{font-size:12px;padding:4px 7px}.bo-promo-note{font-size:12.5px;flex-basis:100%}' +
     /* Scrolled on a phone: one tight line, $100 OFF badge + weekly pool service + Claim. */
     '.bo-promo-bar.is-compact .bo-promo-inner{flex-wrap:nowrap;padding:5px 0;gap:0 8px;white-space:nowrap}' +
-    '.bo-promo-bar.is-compact .bo-promo-note{display:none}' +
+    '.bo-promo-bar.is-compact .bo-promo-note{display:none}.bo-promo-bar.is-compact .bo-promo-full{display:none}.bo-promo-bar.is-compact .bo-promo-short{display:inline}' +
     '.bo-promo-bar.is-compact .bo-promo-offer{font-size:13.5px;gap:7px}' +
     '.bo-promo-bar.is-compact .bo-promo-badge{font-size:12px;padding:4px 7px}' +
     '.bo-promo-bar.is-compact .bo-promo-claim{display:inline-flex;align-items:center;color:#ffc107;font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:2px;padding:2px 4px;white-space:nowrap}' +
@@ -366,12 +367,20 @@
     var bar = document.createElement('div');
     bar.className = 'bo-promo-bar';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Google Ads offer');
+    var isEs = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+    bar.setAttribute('aria-label', isEs ? 'Oferta de Google Ads' : 'Google Ads offer');
     var target = formTarget();
-    var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request an estimate below</a>.' : 'when you request an estimate below.';
-    bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 OFF</span><span>weekly pool service</span></span>' +
-      '<span class="bo-promo-note">Applied automatically ' + tail + '</span>' +
-      (target ? '<a href="#bo-quote" class="bo-promo-claim">Claim \u2193</a>' : '') + '</div>';
+    if (isEs) {
+      var tailEs = target ? '<a href="#bo-quote" class="bo-promo-link">al pedir su estimado abajo</a>.' : 'al pedir su estimado abajo.';
+      bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 DE DESCUENTO</span><span class="bo-promo-full">en servicio semanal de piscina</span><span class="bo-promo-short">servicio semanal</span></span>' +
+        '<span class="bo-promo-note">Se aplica autom\u00e1ticamente ' + tailEs + '</span>' +
+        (target ? '<a href="#bo-quote" class="bo-promo-claim">Reclamar \u2193</a>' : '') + '</div>';
+    } else {
+      var tail = target ? '<a href="#bo-quote" class="bo-promo-link">when you request an estimate below</a>.' : 'when you request an estimate below.';
+      bar.innerHTML = '<div class="bo-promo-inner"><span class="bo-promo-offer"><span class="bo-promo-badge">$100 OFF</span><span class="bo-promo-full">weekly pool service</span><span class="bo-promo-short">weekly pool service</span></span>' +
+        '<span class="bo-promo-note">Applied automatically ' + tail + '</span>' +
+        (target ? '<a href="#bo-quote" class="bo-promo-claim">Claim \u2193</a>' : '') + '</div>';
+    }
     header.parentNode.insertBefore(bar, header);
     // Stop Chrome scroll anchoring from nudging scrollY when the phone bar compacts or the bottom Call/Text bar adds padding.
     document.documentElement.style.overflowAnchor = 'none';
@@ -489,7 +498,8 @@
       var note = document.createElement('p');
       note.className = 'bo-promo-coupon-note';
       note.setAttribute('role', 'status');
-      note.textContent = 'Coupon code ' + CODE + ' applied';
+      var isEsNote = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+      note.textContent = isEsNote ? ('C\u00f3digo de cup\u00f3n ' + CODE + ' aplicado') : ('Coupon code ' + CODE + ' applied');
       var title = card && card.querySelector('.rp-form-title');
       var h3 = form.querySelector('.step-1 h3');
       if (title) title.insertAdjacentElement('afterend', note);

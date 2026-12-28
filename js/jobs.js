@@ -1,6 +1,30 @@
 (function () {
-  var DATA_URL = "assets/jobs/jobs.json?v=1811290755";
-  var IMG_DIR = "assets/jobs/";
+  var me = document.querySelector('script[src*="js/jobs.js"]');
+  var ROOT = me ? me.src.replace(/js\/jobs\.js.*$/, "") : "";
+  var DATA_URL = ROOT + "assets/jobs/jobs.json?v=1811290755";
+  var IMG_DIR = ROOT + "assets/jobs/";
+  var IS_ES = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
+  var ES_NOTES = {
+    "kendall-33173-green-to-clean": "El agua se hab\u00eda puesto verde. La cepillamos, balanceamos y filtramos hasta dejarla cristalina.",
+    "kendall-33176-green-to-clean": "Estaba verde cuando nos llamaron. Ahora est\u00e1 lista para nadar.",
+    "hammocks-33193-green-to-clean": "La piscina se hab\u00eda puesto verde oscuro. Ahora el agua est\u00e1 cristalina."
+  };
+  function trSpec(s) {
+    if (!IS_ES || !s) return s;
+    return String(s)
+      .replace(/^Saltwater$/i, "Agua salada")
+      .replace(/^Chlorine$/i, "Cloro")
+      .replace(/^About ([0-9,]+) gallons$/i, "Aprox. $1 galones")
+      .replace(/^Cartridge filter$/i, "Filtro de cartucho")
+      .replace(/^Sand filter$/i, "Filtro de arena")
+      .replace(/^DE filter$/i, "Filtro DE")
+      .replace(/^Variable-speed pump$/i, "Bomba de velocidad variable")
+      .replace(/^Single-speed pump$/i, "Bomba de una velocidad")
+      .replace(/^(.+) automation system$/i, "Sistema de automatizaci\u00f3n $1")
+      .replace(/^Automation system$/i, "Sistema de automatizaci\u00f3n")
+      .replace(/^Heated \(heat pump\)$/i, "Climatizada (bomba de calor)")
+      .replace(/^Heated \(gas heater\)$/i, "Climatizada (calentador de gas)");
+  }
   var FALLBACK = [
     {
       id: "kendall-33173-green-to-clean",
@@ -338,15 +362,16 @@
     var facts = [];
     if (place) facts.push(place);
     facts = facts.concat(collectSpecs(job));
-    var note = job.note
-      ? '<p class="recent-work-note">' + escapeHtml(job.note) + "</p>"
+    var noteText = (IS_ES && job.id && ES_NOTES[job.id]) ? ES_NOTES[job.id] : job.note;
+    var note = noteText
+      ? '<p class="recent-work-note">' + escapeHtml(noteText) + "</p>"
       : "";
     var list = facts.length
       ? '<ul class="recent-work-facts">' +
-        facts.map(function (s) { return "<li>" + escapeHtml(s) + "</li>"; }).join("") +
+        facts.map(function (s) { return "<li>" + escapeHtml(trSpec(s)) + "</li>"; }).join("") +
         "</ul>"
       : "";
-    var aria = "Before and after comparison" +
+    var aria = (IS_ES ? "Comparaci\u00f3n de antes y despu\u00e9s" : "Before and after comparison") +
       (place ? ": " + place : "") +
       (job.service ? ", " + job.service : "");
 

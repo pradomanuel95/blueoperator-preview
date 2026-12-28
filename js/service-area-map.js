@@ -3,6 +3,9 @@
   var el = document.getElementById("home-service-map");
   if (!el) return;
   var started = false;
+  var me = document.querySelector('script[src*="js/service-area-map.js"]');
+  var ROOT = me ? me.src.replace(/js\/service-area-map\.js.*$/, "") : "";
+  var isEs = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
 
   function loadCss(href) {
     var l = document.createElement("link");
@@ -24,10 +27,10 @@
   function init() {
     if (started) return;
     started = true;
-    loadCss("assets/vendor/leaflet/leaflet.css");
+    loadCss(ROOT + "assets/vendor/leaflet/leaflet.css");
     Promise.all([
-      window.L ? Promise.resolve() : loadJs("assets/vendor/leaflet/leaflet.js"),
-      fetch("assets/maps/service-area-outline.geojson").then(function (r) { return r.json(); })
+      window.L ? Promise.resolve() : loadJs(ROOT + "assets/vendor/leaflet/leaflet.js"),
+      fetch(ROOT + "assets/maps/service-area-outline.geojson").then(function (r) { return r.json(); })
     ]).then(function (res) {
       var outline = res[1];
       var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -82,7 +85,7 @@
         var hint = document.createElement("div");
         hint.className = "sam-hint";
         hint.setAttribute("aria-hidden", "true");
-        hint.textContent = "Use two fingers to move the map";
+        hint.textContent = isEs ? "Use dos dedos para mover el mapa" : "Use two fingers to move the map";
         el.parentNode.appendChild(hint);
         var timer;
         el.addEventListener("touchstart", function (e) {
