@@ -30,7 +30,12 @@
     .gf-outer { padding: 16px 8px; }
     .gf-card { width: 600px; max-width: 100%; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px rgba(20, 36, 51, 0.10); }
 
-    .gf-logo { background: #fff; padding: 18px 24px 16px; text-align: center; }
+    .gf-logo { position: relative; background: #fff; padding: 18px 24px 16px; text-align: center; }
+    .cg-lang { position: absolute; top: 10px; right: 12px; display: inline-flex; border: 1.5px solid #16324A; border-radius: 999px; overflow: hidden; background: #fff; }
+    .cg-lang button { appearance: none; border: 0; margin: 0; padding: 5px 11px; background: #fff; color: #16324A; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 16px; font-weight: bold; cursor: pointer; }
+    .cg-lang button + button { border-left: 1.5px solid #16324A; }
+    .cg-lang button[aria-pressed="true"] { background: #16324A; color: #fff; }
+    .cg-lang button:focus-visible { outline: 3px solid #FFC107; outline-offset: -3px; }
     .gf-logo img { display: block; width: 180px; height: auto; margin: 0 auto; }
 
     .gf-hero { background: #16324A; color: #fff; padding: 24px 32px 26px; text-align: center; }
@@ -102,8 +107,9 @@
 
     @media (max-width: 620px) {
       .gf-outer { padding: 0; }
-      .gf-logo { padding: 14px 16px 12px; }
+      .gf-logo { padding: 46px 16px 12px; }
       .gf-logo img { width: 150px; }
+      .cg-lang { top: 8px; right: 10px; }
       .gf-hero { padding: 20px 16px 22px; }
       .gf-hero h1 { font-size: 26px; line-height: 32px; }
       .gf-btn { display: block; min-width: 0; }
@@ -117,84 +123,84 @@
 </head>
 
 <body>
-<a class="skip" href="#main">Skip to Main Content</a>
+<a class="skip" href="#main" id="cg-skip">Skip to Main Content</a>
 <div class="gf-outer">
 <div class="gf-card">
 
-<header class="gf-logo"><img src="../assets/img/blue-operator-email-logo.png" alt="Blue Operator Pool Service" width="180" height="62"></header>
+<header class="gf-logo"><img src="../assets/img/blue-operator-email-logo.png" alt="Blue Operator Pool Service" width="180" height="62"><div class="cg-lang" id="cg-lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div></header>
 
 <main id="main">
   <section class="gf-hero" aria-labelledby="hero-title">
     <p class="gf-badge" id="cg-badge">Realtor Closing Gift</p>
     <h1 id="hero-title">Welcome to your new home! <span id="cg-headline-rest">Claim your first month of weekly pool service free.</span></h1>
-    <p class="gf-sub" id="cg-sub">Enjoy your pool from day one. Blue Operator Pool Service takes care of the weekly cleaning, water balancing, and chemicals, and emails you a photo report after every visit.</p>
-    <div class="gf-cta"><a class="gf-btn" href="#claim-form">Claim My Free First Month</a></div>
+    <p class="gf-sub" id="cg-sub" data-i18n="sub">Enjoy your pool from day one. Blue Operator Pool Service takes care of the weekly cleaning, water balancing, and chemicals, and emails you a photo report after every visit.</p>
+    <div class="gf-cta"><a class="gf-btn" href="#claim-form" id="cg-hero-btn">Claim My Free First Month</a></div>
   </section>
   <div class="gf-stripe" aria-hidden="true"></div>
 
   <figure class="gf-photo">
-    <img src="../assets/story.jpg" alt="A sparkling clean backyard pool serviced by Blue Operator Pool Service" width="1600" height="1130" fetchpriority="high">
+    <img src="../assets/story.jpg" id="cg-photo" alt="A sparkling clean backyard pool serviced by Blue Operator Pool Service" width="1600" height="1130" fetchpriority="high">
   </figure>
 
   <section aria-labelledby="incl-title">
     <div class="gf-h2wrap">
-      <h2 class="gf-h2" id="incl-title">What&#8217;s Included in Your Free First Month</h2>
-      <p class="gf-h2sub">The same weekly service our clients across south and central Miami-Dade count on.</p>
+      <h2 class="gf-h2" id="incl-title" data-i18n="inclTitle">What&#8217;s Included in Your Free First Month</h2>
+      <p class="gf-h2sub" id="cg-incl-sub">The same weekly service our clients across south and central Miami-Dade count on.</p>
     </div>
     <ul class="gf-incl">
-      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Full weekly cleaning: skimming, brushing, vacuuming, and emptying the baskets</span></li>
-      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Water testing and balancing every visit</span></li>
-      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Standard chemicals included</span></li>
-      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Photo service report emailed to you after every visit</span></li>
-      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>No long-term contracts</span></li>
+      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="cg-b1">Full weekly cleaning: skimming, brushing, vacuuming, and emptying the baskets</span></li>
+      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="cg-b2">Water testing and balancing every visit</span></li>
+      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="cg-b3">Standard chemicals included</span></li>
+      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="cg-b4">Photo service report emailed to you after every visit</span></li>
+      <li><span class="gf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#142433" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="cg-b5">No long-term contracts</span></li>
     </ul>
   </section>
 
   <section class="gf-reviews" aria-labelledby="rev-title">
-    <p class="gf-revhead" id="rev-title"><img src="../assets/google-wordmark.png" alt="Google" width="56" height="20"> <span><strong>5-star</strong> reviews from our clients</span></p>
+    <p class="gf-revhead" id="rev-title"><img src="../assets/google-wordmark.png" alt="Google" width="56" height="20"> <span id="cg-rev-label"><strong>5-star</strong> reviews from our clients</span></p>
     <figure class="gf-review">
-      <p class="gf-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-      <blockquote><p style="margin:0">&#8220;Extraordinary service; we were changing pool companies like crazy until we found this one, it&#8217;s been 3 years and quality has only gotten better.&#8221;</p></blockquote>
-      <figcaption>Darlenes Melo, Google review</figcaption>
+      <p class="gf-stars cg-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote><p style="margin:0" id="cg-rev1">&#8220;Extraordinary service; we were changing pool companies like crazy until we found this one, it&#8217;s been 3 years and quality has only gotten better.&#8221;</p></blockquote>
+      <figcaption id="cg-cap1">Darlenes Melo, Google review</figcaption>
     </figure>
     <figure class="gf-review">
-      <p class="gf-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-      <blockquote><p style="margin:0">&#8220;Consistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.&#8221;</p></blockquote>
-      <figcaption>Dikka A., Google review</figcaption>
+      <p class="gf-stars cg-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote><p style="margin:0" id="cg-rev2">&#8220;Consistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.&#8221;</p></blockquote>
+      <figcaption id="cg-cap2">Dikka A., Google review</figcaption>
     </figure>
   </section>
 
   <section class="gf-formwrap" id="claim-form" aria-labelledby="form-title">
     <div class="gf-formbox">
       <h2 id="form-title">Claim Your Free First Month</h2>
-      <p class="gf-formsub">Tell us a bit about your new home and we will contact you to schedule your first visit.</p>
+      <p class="gf-formsub" id="cg-formsub">Tell us a bit about your new home and we will contact you to schedule your first visit.</p>
 
       <div id="gf-form-area">
         <form id="gf-form" novalidate>
           <div class="gf-field">
-            <label for="gf-name">Your Name <span style="color:#C62828;" aria-hidden="true">*</span></label>
+            <label for="gf-name"><span id="cg-l-name">Your Name</span> <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-name" name="name" type="text" autocomplete="name" required aria-required="true" maxlength="120">
           </div>
           <div class="gf-field">
-            <label for="gf-phone">Phone Number <span style="color:#C62828;" aria-hidden="true">*</span></label>
+            <label for="gf-phone"><span id="cg-l-phone">Phone Number</span> <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" maxlength="30">
           </div>
           <div class="gf-field">
-            <label for="gf-address">Address <span style="color:#C62828;" aria-hidden="true">*</span></label>
+            <label for="gf-address"><span id="cg-l-address">Address</span> <span style="color:#C62828;" aria-hidden="true">*</span></label>
             <input id="gf-address" name="address" type="text" autocomplete="street-address" placeholder="Street address" required aria-required="true" maxlength="200">
           </div>
           <div class="gf-field">
-            <label for="gf-email">Email <span class="gf-opt">(optional)</span></label>
+            <label for="gf-email"><span id="cg-l-email">Email</span> <span class="gf-opt" id="cg-o-email">(optional)</span></label>
             <input id="gf-email" name="email" type="email" autocomplete="email" maxlength="160">
           </div>
           <div class="gf-field">
-            <label for="gf-realtor">Realtor / Agent Name <span class="gf-opt">(optional)</span></label>
+            <label for="gf-realtor"><span id="cg-l-realtor">Realtor / Agent Name</span> <span class="gf-opt" id="cg-o-realtor">(optional)</span></label>
             <input id="gf-realtor" name="realtor_name" type="text" autocomplete="off" maxlength="120">
           </div>
           <div class="gf-hp" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
           <label class="gf-sms" for="smsOptIn">
             <input type="checkbox" id="smsOptIn" name="sms_opt_in" value="yes">
-            <span>Yes, text me occasional Blue Operator specials and seasonal pool tips (1 to 2/mo). Msg &amp; data rates may apply. Reply STOP anytime.</span>
+            <span id="cg-sms-text">Yes, text me occasional Blue Operator specials and seasonal pool tips (1 to 2/mo). Msg &amp; data rates may apply. Reply STOP anytime.</span>
           </label>
           <button class="gf-submit" id="gf-submit" type="submit">Claim My Free First Month</button>
           <p class="gf-error" id="gf-error" role="alert" hidden></p>
@@ -206,28 +212,30 @@
         <p id="gf-thanks-text"></p>
       </div>
 
-      <p class="gf-terms">Valid for swim-ready residential pools in south and central Miami-Dade. Green-to-clean recovery is quoted separately. One closing gift per home. No long-term contract.</p>
+      <p class="gf-terms" id="cg-terms">Valid for swim-ready residential pools in south and central Miami-Dade. Green-to-clean recovery is quoted separately. One closing gift per home. No long-term contract.</p>
     </div>
   </section>
 
-  <section class="gf-call" aria-label="Questions">
-    <p>Questions about your closing gift? Call us at <a href="tel:+13059254491">(305) 925-4491</a>.</p>
+  <section class="gf-call" id="cg-call" aria-label="Questions">
+    <p><span id="cg-q1">Questions about your closing gift? Call us at</span> <a href="tel:+13059254491">(305) 925-4491</a>.</p>
   </section>
 </main>
 
 <footer class="gf-footer">
-  <p class="gf-foot-brand">Blue Operator Pool Service &middot; South &amp; Central Miami-Dade &middot; <a href="tel:+13059254491">(305) 925-4491</a></p>
-  <p>Licensed &amp; Insured &middot; &copy; 2026 Blue Operator Inc.</p>
-  <p style="margin-top: 6px;"><a href="/accessibility/">Accessibility</a></p>
+  <p class="gf-foot-brand">Blue Operator Pool Service &middot; <span id="cg-foot-area">South &amp; Central Miami-Dade</span> &middot; <a href="tel:+13059254491">(305) 925-4491</a></p>
+  <p><span id="cg-foot-lic">Licensed &amp; Insured</span> &middot; &copy; 2026 Blue Operator Inc.</p>
+  <p style="margin-top: 6px;"><a href="/accessibility/" id="cg-a11y">Accessibility</a></p>
 </footer>
 
 </div>
 </div>
 
 <script>
-/* Realtor closing gift personalization:
+/* Realtor closing gift personalization and language:
    ?agent=Maria+Lopez (or ?realtor=Maria+Lopez) shows the realtor's name in the headline and badge,
    and prefills the optional Realtor / Agent Name field. Optional &brokerage=Compass is shown in the badge.
+   ?lang=es opens the page in Spanish. The English / Español toggle switches language in place and keeps
+   ?agent=, &brokerage=, and every other query parameter in the URL.
    Names are sanitized and inserted with textContent only. Dashes typed in a link are turned into spaces. */
 (function () {
   'use strict';
@@ -249,22 +257,173 @@
     if (!/\p{L}/u.test(s)) return '';
     return titleCase(s);
   }
-  var agent = '', brokerage = '';
+  var agent = '', brokerage = '', lang = 'en';
   try {
     var P = new URLSearchParams(location.search);
     agent = clean(P.get('agent') || P.get('realtor') || '', 60);
     brokerage = clean(P.get('brokerage') || '', 60);
+    if (String(P.get('lang') || '').toLowerCase().slice(0, 2) === 'es') lang = 'es';
   } catch (e) { agent = ''; brokerage = ''; }
   window.__boClosingAgent = agent;
   window.__boClosingBrokerage = brokerage;
-  if (agent) {
-    document.getElementById('cg-headline-rest').textContent = agent + ' gifted you your first month of weekly pool service free.';
-    document.getElementById('cg-badge').textContent = 'A Closing Gift From ' + agent + (brokerage ? ', ' + brokerage : '');
-    var rf = document.getElementById('gf-realtor');
-    if (rf && !rf.value) rf.value = agent;
-    document.title = 'Your Closing Gift From ' + agent + ': First Month of Weekly Pool Service Free | Blue Operator Pool Service';
-  } else if (brokerage) {
-    document.getElementById('cg-badge').textContent = 'A Closing Gift From ' + brokerage;
+
+  var T = {
+    en: {
+      skip: 'Skip to Main Content',
+      badge: 'Realtor Closing Gift',
+      badgeFrom: 'A Closing Gift From ',
+      welcome: 'Welcome to your new home! ',
+      gifted: ' gifted you your first month of weekly pool service free.',
+      claim: 'Claim your first month of weekly pool service free.',
+      title: 'Your Closing Gift: First Month of Weekly Pool Service Free | Blue Operator Pool Service',
+      titleFrom: 'Your Closing Gift From ',
+      titleRest: ': First Month of Weekly Pool Service Free | Blue Operator Pool Service',
+      desc: 'A closing gift from your realtor: your first month of weekly pool service free from Blue Operator Pool Service, serving south and central Miami-Dade.',
+      sub: 'Enjoy your pool from day one. Blue Operator Pool Service takes care of the weekly cleaning, water balancing, and chemicals, and emails you a photo report after every visit.',
+      heroBtn: 'Claim My Free First Month',
+      photoAlt: 'A sparkling clean backyard pool serviced by Blue Operator Pool Service',
+      inclTitle: 'What\u2019s Included in Your Free First Month',
+      inclSub: 'The same weekly service our clients across south and central Miami-Dade count on.',
+      b: ['Full weekly cleaning: skimming, brushing, vacuuming, and emptying the baskets', 'Water testing and balancing every visit', 'Standard chemicals included', 'Photo service report emailed to you after every visit', 'No long-term contracts'],
+      revLabel: '<strong>5-star</strong> reviews from our clients',
+      stars: '5 out of 5 stars',
+      rev1: '\u201cExtraordinary service; we were changing pool companies like crazy until we found this one, it\u2019s been 3 years and quality has only gotten better.\u201d',
+      rev2: '\u201cConsistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.\u201d',
+      cap1: 'Darlenes Melo, Google review',
+      cap2: 'Dikka A., Google review',
+      formTitle: 'Claim Your Free First Month',
+      formSub: 'Tell us a bit about your new home and we will contact you to schedule your first visit.',
+      lName: 'Your Name', lPhone: 'Phone Number', lAddress: 'Address', lEmail: 'Email', lRealtor: 'Realtor / Agent Name', opt: '(optional)',
+      addrPh: 'Street address',
+      sms: 'Yes, text me occasional Blue Operator specials and seasonal pool tips (1 to 2/mo). Msg & data rates may apply. Reply STOP anytime.',
+      submit: 'Claim My Free First Month',
+      sending: 'Sending...',
+      terms: 'Valid for swim-ready residential pools in south and central Miami-Dade. Green-to-clean recovery is quoted separately. One closing gift per home. No long-term contract.',
+      q: 'Questions about your closing gift? Call us at',
+      qLabel: 'Questions',
+      footArea: 'South & Central Miami-Dade',
+      footLic: 'Licensed & Insured',
+      a11y: 'Accessibility',
+      vName: 'Enter your name.', vPhone: 'Enter your phone number.', vAddress: 'Enter your address.',
+      vPhone10: 'Enter a 10 digit phone number.', vAddressFull: 'Enter your full street address.', vEmail: 'Enter a valid email address, or leave it blank.',
+      retry: 'Sorry, something went wrong. Please try again, or call us at <a href="tel:+13059254491">305-925-4491</a>.',
+      thanks: function (first) { return 'Thanks' + (first ? ', ' + first : '') + '! We got your closing gift claim. We will contact you to schedule your first visit.'; }
+    },
+    es: {
+      skip: 'Saltar al contenido principal',
+      badge: 'Regalo de Cierre de su Agente de Bienes Raíces',
+      badgeFrom: 'Un Regalo de Cierre de ',
+      welcome: '¡Bienvenido a su nuevo hogar! ',
+      gifted: ' le regala su primer mes de servicio semanal de piscina gratis.',
+      claim: 'Reclame su primer mes de servicio semanal de piscina gratis.',
+      title: 'Su Regalo de Cierre: Primer Mes de Servicio Semanal de Piscina Gratis | Blue Operator Pool Service',
+      titleFrom: 'Su Regalo de Cierre de ',
+      titleRest: ': Primer Mes de Servicio Semanal de Piscina Gratis | Blue Operator Pool Service',
+      desc: 'Un regalo de cierre de su agente de bienes raíces: su primer mes de servicio semanal de piscina gratis con Blue Operator Pool Service, en el sur y centro de Miami-Dade.',
+      sub: 'Disfrute de su piscina desde el primer día. Blue Operator Pool Service se encarga de la limpieza semanal, el balance del agua y los químicos, y le envía por correo un reporte con fotos después de cada visita.',
+      heroBtn: 'Reclamar Mi Primer Mes Gratis',
+      photoAlt: 'Una piscina de patio impecable y cristalina con servicio de Blue Operator Pool Service',
+      inclTitle: 'Qué Incluye su Primer Mes Gratis',
+      inclSub: 'El mismo servicio semanal en el que confían nuestros clientes en el sur y centro de Miami-Dade.',
+      b: ['Limpieza semanal completa: pasar la malla, cepillar, aspirar y vaciar las canastas', 'Prueba y balance del agua en cada visita', 'Químicos estándar incluidos', 'Reporte de servicio con fotos enviado por correo después de cada visita', 'Sin contratos a largo plazo'],
+      revLabel: 'Reseñas de <strong>5 estrellas</strong> de nuestros clientes',
+      stars: '5 de 5 estrellas',
+      rev1: '\u201cServicio extraordinario; estuvimos cambiando de compañía de piscina una y otra vez hasta que encontramos esta. Ya son 3 años y la calidad solo ha mejorado.\u201d',
+      rev2: '\u201c¡Servicio constante con excelente comunicación! Nuestra piscina nunca se había visto mejor. Son los mejores. Muy buen precio, especialmente por la calidad y el servicio confiable.\u201d',
+      cap1: 'Darlenes Melo, reseña de Google',
+      cap2: 'Dikka A., reseña de Google',
+      formTitle: 'Reclame su Primer Mes Gratis',
+      formSub: 'Cuéntenos un poco sobre su nuevo hogar y nos pondremos en contacto con usted para programar su primera visita.',
+      lName: 'Nombre', lPhone: 'Teléfono', lAddress: 'Dirección', lEmail: 'Correo electrónico', lRealtor: 'Agente de bienes raíces', opt: '(opcional)',
+      addrPh: 'Dirección de la propiedad',
+      sms: 'Sí, envíenme por mensaje de texto ofertas ocasionales de Blue Operator y consejos de temporada para la piscina (1 a 2 al mes). Pueden aplicar tarifas de mensajes y datos. Responda STOP en cualquier momento.',
+      submit: 'Reclamar Mi Primer Mes Gratis',
+      sending: 'Enviando...',
+      terms: 'Válido para piscinas residenciales listas para nadar en el sur y centro de Miami-Dade. La recuperación de piscinas verdes se cotiza por separado. Un regalo de cierre por vivienda. Sin contrato a largo plazo.',
+      q: '¿Tiene preguntas sobre su regalo de cierre? Llámenos al',
+      qLabel: 'Preguntas',
+      footArea: 'Sur y Centro de Miami-Dade',
+      footLic: 'Licenciados y Asegurados',
+      a11y: 'Accesibilidad',
+      vName: 'Escriba su nombre.', vPhone: 'Escriba su número de teléfono.', vAddress: 'Escriba su dirección.',
+      vPhone10: 'Escriba un número de teléfono de 10 dígitos.', vAddressFull: 'Escriba la dirección completa de la propiedad.', vEmail: 'Escriba un correo electrónico válido o déjelo en blanco.',
+      retry: 'Lo sentimos, algo salió mal. Inténtelo de nuevo o llámenos al <a href="tel:+13059254491">305-925-4491</a>.',
+      thanks: function (first) { return '¡Gracias' + (first ? ', ' + first : '') + '! Recibimos su solicitud del regalo de cierre. Nos pondremos en contacto con usted pronto.'; }
+    }
+  };
+
+  function setText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+  function apply(next) {
+    lang = next === 'es' ? 'es' : 'en';
+    var t = T[lang];
+    window.__boClosingLang = lang;
+    document.documentElement.lang = lang;
+    setText('cg-skip', t.skip);
+    setText('cg-headline-rest', agent ? agent + t.gifted : t.claim);
+    document.getElementById('hero-title').firstChild.nodeValue = t.welcome;
+    if (agent) document.getElementById('cg-badge').textContent = t.badgeFrom + agent + (brokerage ? ', ' + brokerage : '');
+    else if (brokerage) document.getElementById('cg-badge').textContent = t.badgeFrom + brokerage;
+    else document.getElementById('cg-badge').textContent = t.badge;
+    document.title = agent ? t.titleFrom + agent + t.titleRest : t.title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t.desc);
+    setText('cg-sub', t.sub);
+    setText('cg-hero-btn', t.heroBtn);
+    document.getElementById('cg-photo').setAttribute('alt', t.photoAlt);
+    setText('incl-title', t.inclTitle);
+    setText('cg-incl-sub', t.inclSub);
+    for (var i = 0; i < 5; i++) setText('cg-b' + (i + 1), t.b[i]);
+    document.getElementById('cg-rev-label').innerHTML = t.revLabel;
+    var stars = document.querySelectorAll('.cg-stars');
+    for (var j = 0; j < stars.length; j++) stars[j].setAttribute('aria-label', t.stars);
+    setText('cg-rev1', t.rev1);
+    setText('cg-rev2', t.rev2);
+    setText('cg-cap1', t.cap1);
+    setText('cg-cap2', t.cap2);
+    setText('form-title', t.formTitle);
+    setText('cg-formsub', t.formSub);
+    setText('cg-l-name', t.lName);
+    setText('cg-l-phone', t.lPhone);
+    setText('cg-l-address', t.lAddress);
+    setText('cg-l-email', t.lEmail);
+    setText('cg-o-email', t.opt);
+    setText('cg-l-realtor', t.lRealtor);
+    setText('cg-o-realtor', t.opt);
+    document.getElementById('gf-address').setAttribute('placeholder', t.addrPh);
+    setText('cg-sms-text', t.sms);
+    var btn = document.getElementById('gf-submit');
+    if (!btn.disabled) btn.textContent = t.submit;
+    setText('cg-terms', t.terms);
+    setText('cg-q1', t.q);
+    document.getElementById('cg-call').setAttribute('aria-label', t.qLabel);
+    setText('cg-foot-area', t.footArea);
+    setText('cg-foot-lic', t.footLic);
+    setText('cg-a11y', t.a11y);
+    var err = document.getElementById('gf-error');
+    if (err && !err.hidden) err.innerHTML = t.retry;
+    var toggle = document.querySelectorAll('#cg-lang button');
+    for (var k = 0; k < toggle.length; k++) toggle[k].setAttribute('aria-pressed', toggle[k].getAttribute('data-lang') === lang ? 'true' : 'false');
+    try { window.dispatchEvent(new CustomEvent('bo-closing-lang', { detail: { lang: lang } })); } catch (e) {}
+  }
+  window.__boClosingText = function () { return T[lang]; };
+
+  var rf = document.getElementById('gf-realtor');
+  if (agent && rf && !rf.value) rf.value = agent;
+  apply(lang);
+
+  var buttons = document.querySelectorAll('#cg-lang button');
+  for (var n = 0; n < buttons.length; n++) {
+    buttons[n].addEventListener('click', function () {
+      var next = this.getAttribute('data-lang') === 'es' ? 'es' : 'en';
+      if (next === lang) return;
+      apply(next);
+      try {
+        var Q = new URLSearchParams(location.search);
+        if (next === 'es') Q.set('lang', 'es'); else Q.delete('lang');
+        var qs = Q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) {}
+    });
   }
 })();
 </script>
@@ -281,7 +440,9 @@
   var form = document.getElementById('gf-form');
   var btn = document.getElementById('gf-submit');
   var err = document.getElementById('gf-error');
-  var BTN_LABEL = 'Claim My Free First Month';
+  function txt() { return window.__boClosingText ? window.__boClosingText() : null; }
+  function isEs() { return window.__boClosingLang === 'es'; }
+  function btnLabel() { var t = txt(); return t ? t.submit : 'Claim My Free First Month'; }
   var sending = false, done = false;
 
   function v(name) { var el = form.elements[name]; return el ? String(el.value || '').trim().slice(0, 1000) : ''; }
@@ -303,25 +464,26 @@
     return { utm_source: a.utm_source || '', utm_medium: a.utm_medium || '', utm_campaign: a.utm_campaign || '', gclid: a.gclid || '', landing_page: landing || location.pathname, referrer: ref };
   }
   function showError(html) { err.innerHTML = html; err.hidden = false; }
-  var RETRY = 'Sorry, something went wrong. Please try again, or call us at <a href="tel:+13059254491">305-925-4491</a>.';
+  function retryMsg() { var t = txt(); return t ? t.retry : 'Sorry, something went wrong. Please try again, or call us at <a href="tel:+13059254491">305-925-4491</a>.'; }
 
   ['name', 'phone', 'email', 'address', 'realtor_name'].forEach(function (n) {
     form.elements[n].addEventListener('input', function () { form.elements[n].setCustomValidity(''); });
   });
 
   function validate() {
-    var order = [['name', 'Enter your name.'], ['phone', 'Enter your phone number.'], ['address', 'Enter your address.']];
+    var t = txt() || {};
+    var order = [['name', t.vName || 'Enter your name.'], ['phone', t.vPhone || 'Enter your phone number.'], ['address', t.vAddress || 'Enter your address.']];
     for (var i = 0; i < order.length; i++) {
       var el = form.elements[order[i][0]];
       if (!el.value.trim()) { el.setCustomValidity(order[i][1]); el.reportValidity(); return false; }
     }
-    if (!/\p{L}/u.test(form.elements.name.value)) { form.elements.name.setCustomValidity('Enter your name.'); form.elements.name.reportValidity(); return false; }
+    if (!/\p{L}/u.test(form.elements.name.value)) { form.elements.name.setCustomValidity(t.vName || 'Enter your name.'); form.elements.name.reportValidity(); return false; }
     var ph = form.elements.phone;
-    if (!phoneOk(ph.value)) { ph.setCustomValidity('Enter a 10 digit phone number.'); ph.reportValidity(); return false; }
+    if (!phoneOk(ph.value)) { ph.setCustomValidity(t.vPhone10 || 'Enter a 10 digit phone number.'); ph.reportValidity(); return false; }
     var ad = form.elements.address;
-    if (ad.value.trim().length < 5 || !/\d/.test(ad.value)) { ad.setCustomValidity('Enter your full street address.'); ad.reportValidity(); return false; }
+    if (ad.value.trim().length < 5 || !/\d/.test(ad.value)) { ad.setCustomValidity(t.vAddressFull || 'Enter your full street address.'); ad.reportValidity(); return false; }
     var em = form.elements.email;
-    if (em.value.trim() && !emailOk(em.value.trim())) { em.setCustomValidity('Enter a valid email address, or leave it blank.'); em.reportValidity(); return false; }
+    if (em.value.trim() && !emailOk(em.value.trim())) { em.setCustomValidity(t.vEmail || 'Enter a valid email address, or leave it blank.'); em.reportValidity(); return false; }
     return true;
   }
 
@@ -336,6 +498,7 @@
       submission_id: uuid(),
       page: 'closing-gift',
       lead_source: 'Realtor-Gift',
+      language: isEs() ? 'Spanish' : 'English',
       service: 'Realtor Closing Gift (First Month of Weekly Pool Service Free)',
       services: 'Realtor Closing Gift (First Month of Weekly Pool Service Free)',
       first_name: name,
@@ -343,7 +506,7 @@
       phone: phone,
       email: email,
       address: address,
-      message: 'Realtor closing gift claim (first month of weekly pool service free). Name: ' + name + ' | Phone: ' + phone + (email ? ' | Email: ' + email : '') + ' | Address: ' + address + ' | Realtor / Agent: ' + (agentName || 'Not given') + (brokerage ? ' | Brokerage: ' + brokerage : '') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No'),
+      message: 'Realtor closing gift claim (first month of weekly pool service free). Name: ' + name + ' | Phone: ' + phone + (email ? ' | Email: ' + email : '') + ' | Address: ' + address + ' | Realtor / Agent: ' + (agentName || 'Not given') + (brokerage ? ' | Brokerage: ' + brokerage : '') + ' | SMS Marketing Opt-In: ' + (smsOptIn ? 'Yes' : 'No') + ' | Language: ' + (isEs() ? 'Spanish' : 'English'),
       realtor_name: agentName,
       agent_name: agentName,
       realtor_from_link: linkAgent,
@@ -375,10 +538,19 @@
     document.getElementById('gf-form-area').hidden = true;
     var t = document.getElementById('gf-thanks');
     var first = String(payload.first_name || '').split(/\s+/)[0];
-    document.getElementById('gf-thanks-text').textContent = 'Thanks' + (first ? ', ' + first : '') + '! We got your closing gift claim. We will contact you to schedule your first visit.';
+    var tt = txt();
+    window.__boClosingThanksFirst = first;
+    document.getElementById('gf-thanks-text').textContent = tt ? tt.thanks(first) : 'Thanks' + (first ? ', ' + first : '') + '! We got your closing gift claim. We will contact you to schedule your first visit.';
     t.hidden = false;
     try { t.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
+
+  window.addEventListener('bo-closing-lang', function () {
+    if (!done) return;
+    var tt = txt();
+    var first = window.__boClosingThanksFirst || '';
+    if (tt) document.getElementById('gf-thanks-text').textContent = tt.thanks(first);
+  });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -386,7 +558,7 @@
     err.hidden = true;
     if (!validate()) return;
     var payload = buildPayload();
-    sending = true; btn.disabled = true; btn.textContent = 'Sending...';
+    sending = true; btn.disabled = true; btn.textContent = (txt() && txt().sending) || 'Sending...';
     // The relay rejects posts made less than 3 seconds after the page loaded as spam.
     var wait = Math.max(0, 3300 - (Date.now() - T0));
     setTimeout(function () {
@@ -397,8 +569,8 @@
           succeed(payload);
           return;
         }
-        sending = false; btn.disabled = false; btn.textContent = BTN_LABEL;
-        showError(RETRY);
+        sending = false; btn.disabled = false; btn.textContent = btnLabel();
+        showError(retryMsg());
       });
     }, wait);
   });
