@@ -87,10 +87,20 @@
       var s2 = form.querySelector('#form-step-2');
       if (s2) s2.checked = true;
       else if (form.querySelector('[data-step-next]')) form.classList.add('is-step-2');   // Dec 19, 2026: button-based steps
-      if (location.hash === '#estimate') {
-        var wrap = document.getElementById('estimate');
-        setTimeout(function () { try { (wrap || form).scrollIntoView({ block: 'start' }); } catch (e) {} }, 50);
-      }
+    }
+
+    // Jan 1, 2027: email and campaign links always land on the form, not the top of the page,
+    // even when step 1 is incomplete or an email click tracker drops the #estimate hash.
+    if (location.hash === '#estimate' || qs.has('coupon') || qs.has('promo') || qs.has('how_heard')) {
+      var wrap = document.getElementById('estimate') || form;
+      var toForm = function () { try { wrap.scrollIntoView({ block: 'start' }); } catch (e) {} };
+      var userMoved = false;
+      ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+      });
+      setTimeout(toForm, 50);
+      window.addEventListener('load', function () { if (!userMoved) setTimeout(toForm, 60); });
+      setTimeout(function () { if (!userMoved) toForm(); }, 900);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
