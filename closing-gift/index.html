@@ -119,7 +119,34 @@
       .gf-call { margin-left: 16px; margin-right: 16px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Wider layout for the reused homepage sections. */
+    .gf-card { width: 100%; max-width: none; }
+    main > section:not(.gf-hero):not(.gf-call):not(.gf-formwrap) { max-width: 760px; margin-left: auto; margin-right: auto; }
+    main > section[aria-labelledby="incl-title"] { margin: 0 auto; }
+    .gf-formwrap { max-width: 700px; margin: 0 auto; }
+    .gf-call { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .gf-hero .gf-sub { max-width: 640px; }
+    .cg-home .bo-video.cg-top-video { padding: 16px 0 48px; }
+    .cg-home .cg-top-video #video-title { margin-top: 24px; }
+    .cg-home .cg-top-video .bo-video-sub { margin-bottom: 0; }
+    .cg-home .serviced-pools.cg-matched { padding: 64px 0; }
+    .gf-claim-more { background: #16324A; padding: 40px 32px; text-align: center; max-width: none !important; }
+    .cg-home .gf-claim-more h2 { margin: 0; color: #fff; font-family: "Plus Jakarta Sans", Manrope, "Segoe UI", sans-serif; font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -0.025em; }
+    .cg-home .gf-claim-more p { margin: 12px auto 22px; max-width: 560px; color: #EEF6FB; }
+    .gf-claim-more .gf-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-width: 620px) {
+      .gf-call { margin-left: 16px; margin-right: 16px; }
+      .cg-home .bo-video.cg-top-video { padding: 12px 0 36px; }
+      .cg-home .serviced-pools.cg-matched { padding: 40px 0; }
+      .gf-claim-more { padding: 32px 16px; }
+      .cg-home .gf-claim-more h2 { font-size: 26px; }
+    }
   </style>
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/closing-gift-home.css?v=270101">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
@@ -138,9 +165,98 @@
   </section>
   <div class="gf-stripe" aria-hidden="true"></div>
 
-  <figure class="gf-photo">
-    <img src="../assets/story.jpg" id="cg-photo" alt="A sparkling clean backyard pool serviced by Blue Operator Pool Service" width="1600" height="1130" fetchpriority="high">
-  </figure>
+<div class="cg-home">
+  <section aria-labelledby="video-title" class="bo-video bo-video-alt cg-top-video">
+<div class="wrap">
+<figure class="bo-video-frame">
+<video aria-label="Video: Manny from Blue Operator walks through a weekly pool service visit" controls="" data-poster-mobile="../assets/video/weekly-visit-poster-mobile-jpg-912.webp?v=2" height="720" playsinline="" poster="../assets/video/weekly-visit-poster.jpg?v=2" preload="none" width="1280">
+<source media="(max-width: 640px)" src="../assets/video/weekly-visit-mobile.mp4" type="video/mp4"/>
+<source src="../assets/video/weekly-visit-1280.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="../assets/video/weekly-visit.en.vtt" srclang="en"/>
+</video>
+<button aria-label="Play the weekly visit video" class="bo-video-play" type="button"></button>
+</figure>
+<h2 id="video-title">See a weekly visit, start to finish</h2>
+<p class="bo-video-sub">Here's what happens at your pool every week, from the equipment check to brushing the walls, plus the photos we send you after each visit.</p>
+<a class="sr-teaser" href="../sample-service-report/">
+<div aria-hidden="true" class="sr-teaser-preview">
+<div class="sr-teaser-preview-top">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 130px, 168px" srcset="../assets/logo-png-168.webp 168w, ../assets/logo-png-336.webp 336w, ../assets/logo-png-640.webp 640w"/><img alt="" height="69" src="../assets/logo.png" width="168"/></picture>
+</div>
+<div class="sr-teaser-preview-body">
+<p class="sr-teaser-hi">Hi <span class="sr-teaser-blur">Jordan</span>,</p>
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 117px, 182px" srcset="../assets/sample-service-report/pool-480.webp 480w, ../assets/sample-service-report/pool-640.webp 640w, ../assets/sample-service-report/pool-800.webp 800w, ../assets/sample-service-report/pool-1200.webp 1200w"/><img alt="Clear pool with a tiled step and white fence, shown as the photo in a sample weekly service report" class="sr-teaser-photo" decoding="async" height="1600" loading="lazy" src="../assets/sample-service-report/pool.webp" width="1463"/></picture>
+<ul class="sr-teaser-checks">
+<li><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 25px, 22px" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w"/><img alt="" height="20" src="../assets/check.png" width="20"/></picture>Water level good</li>
+<li><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 25px, 22px" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w"/><img alt="" height="20" src="../assets/check.png" width="20"/></picture>Skimmer basket emptied</li>
+<li><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 25px, 22px" srcset="../assets/check-png-22.webp 22w, ../assets/check-png-44.webp 44w, ../assets/check-png-512.webp 512w"/><img alt="" height="20" src="../assets/check.png" width="20"/></picture>Vacuumed</li>
+</ul>
+</div>
+</div>
+<div class="sr-teaser-copy">
+<p>After every visit, you get a report like this by email</p>
+<span class="sr-teaser-cta">See a sample service report</span>
+</div>
+</a>
+<p class="bo-video-link"><a href="../services/#choose-your-plan">Compare our weekly plans</a></p>
+</div>
+<script>(function(){var f=document.currentScript.parentNode.querySelector(".bo-video-frame"),v=f.querySelector("video"),b=f.querySelector(".bo-video-play");var pu=v.getAttribute("data-poster-mobile");if(window.matchMedia&&matchMedia("(max-width: 768px)").matches&&pu){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){v.poster=pu;io.disconnect();}},{rootMargin:"600px 0px"});io.observe(f);}else{v.poster=pu;}}b.addEventListener("click",function(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});v.addEventListener("play",function(){f.classList.add("is-playing");});})();</script>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-labelledby="stats-title" class="stats" data-reveal="">
+<div class="wrap">
+<h2 id="stats-title">EXPERIENCE YOU CAN TRUST</h2>
+<div class="stat-grid">
+<div><p class="stat-num">500+</p><p class="stat-label">Happy Clients</p></div>
+<div class="stat-rating"><a aria-label="5 ★ Average Rating, read our Google reviews" class="stat-rating-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><p class="stat-num">5 ★</p><p class="stat-label">Average Rating</p></a></div>
+<div><p class="stat-num">9+</p><p class="stat-label">Years Experience</p></div>
+<div><p class="stat-num">36</p><p class="stat-label">Zip Codes Serviced</p></div>
+</div>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-label="Blue Operator on review sites" class="partners">
+<div class="marquee">
+<div class="marquee-track">
+<ul class="partner-set">
+<li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 66px, 87px" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w"/><img alt="Angi" height="185" src="../assets/partner-angi.png" width="308"/></picture></a></li>
+<li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 77px, 99px" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w"/><img alt="Yelp" height="225" src="../assets/partner-yelp.png" width="460"/></picture></a></li>
+<li><a href="https://nextdoor.com/pages/blue-operator-pool-service/"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 165px, 190px" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w"/><img alt="Nextdoor" height="62" src="../assets/partner-nextdoor.png" width="444"/></picture></a></li>
+<li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 125px, 157px" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w"/><img alt="Yellow Pages" height="104" src="../assets/partner-yellowpages.png" width="453"/></picture></a></li>
+<li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 104px, 137px" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w"/><img alt="BBB" height="172" src="../assets/partner-bbb.png" width="451"/></picture></a></li>
+<li><span class="partner-static"><img alt="Thumbtack" height="20" src="../assets/partner-thumbtack.svg" width="140"/></span></li>
+</ul>
+<ul aria-hidden="true" class="partner-set">
+<li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 66px, 87px" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w"/><img alt="" height="185" src="../assets/partner-angi.png" width="308"/></picture></a></li>
+<li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 77px, 99px" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w"/><img alt="" height="225" src="../assets/partner-yelp.png" width="460"/></picture></a></li>
+<li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 165px, 190px" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w"/><img alt="" height="62" src="../assets/partner-nextdoor.png" width="444"/></picture></a></li>
+<li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 125px, 157px" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w"/><img alt="" height="104" src="../assets/partner-yellowpages.png" width="453"/></picture></a></li>
+<li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 104px, 137px" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w"/><img alt="" height="172" src="../assets/partner-bbb.png" width="451"/></picture></a></li>
+<li><span class="partner-static"><img alt="" height="20" src="../assets/partner-thumbtack.svg" width="140"/></span></li>
+</ul>
+<ul aria-hidden="true" class="partner-set">
+<li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 66px, 87px" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w"/><img alt="" height="185" src="../assets/partner-angi.png" width="308"/></picture></a></li>
+<li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 77px, 99px" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w"/><img alt="" height="225" src="../assets/partner-yelp.png" width="460"/></picture></a></li>
+<li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 165px, 190px" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w"/><img alt="" height="62" src="../assets/partner-nextdoor.png" width="444"/></picture></a></li>
+<li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 125px, 157px" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w"/><img alt="" height="104" src="../assets/partner-yellowpages.png" width="453"/></picture></a></li>
+<li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 104px, 137px" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w"/><img alt="" height="172" src="../assets/partner-bbb.png" width="451"/></picture></a></li>
+<li><span class="partner-static"><img alt="" height="20" src="../assets/partner-thumbtack.svg" width="140"/></span></li>
+</ul>
+<ul aria-hidden="true" class="partner-set">
+<li><a href="https://www.angi.com/companylist/us/fl/crossings/blue-operator-pool-service-reviews-160867598.htm" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 66px, 87px" srcset="../assets/partner-angi-png-87.webp 87w, ../assets/partner-angi-png-174.webp 174w, ../assets/partner-angi-png-308.webp 308w"/><img alt="" height="185" src="../assets/partner-angi.png" width="308"/></picture></a></li>
+<li><a href="https://www.yelp.com/biz/blue-operator-pool-service-miami" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 77px, 99px" srcset="../assets/partner-yelp-png-99.webp 99w, ../assets/partner-yelp-png-197.webp 197w, ../assets/partner-yelp-png-460.webp 460w"/><img alt="" height="225" src="../assets/partner-yelp.png" width="460"/></picture></a></li>
+<li><a href="https://nextdoor.com/pages/blue-operator-pool-service/" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 165px, 190px" srcset="../assets/partner-nextdoor-png-190.webp 190w, ../assets/partner-nextdoor-png-380.webp 380w, ../assets/partner-nextdoor-png-444.webp 444w"/><img alt="" height="62" src="../assets/partner-nextdoor.png" width="444"/></picture></a></li>
+<li><a href="https://www.yellowpages.com/miami-fl/mip/blue-operator-pool-service-581882115?lid=581882115" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 125px, 157px" srcset="../assets/partner-yellowpages-png-157.webp 157w, ../assets/partner-yellowpages-png-314.webp 314w, ../assets/partner-yellowpages-png-453.webp 453w"/><img alt="" height="104" src="../assets/partner-yellowpages.png" width="453"/></picture></a></li>
+<li><a href="https://www.bbb.org/us/fl/coral-gables/profile/pool-cleaning/blue-operator-pool-service-0633-92078704" tabindex="-1"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 104px, 137px" srcset="../assets/partner-bbb-png-137.webp 137w, ../assets/partner-bbb-png-273.webp 273w, ../assets/partner-bbb-png-451.webp 451w"/><img alt="" height="172" src="../assets/partner-bbb.png" width="451"/></picture></a></li>
+<li><span class="partner-static"><img alt="" height="20" src="../assets/partner-thumbtack.svg" width="140"/></span></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+
 
   <section aria-labelledby="incl-title">
     <div class="gf-h2wrap">
@@ -156,19 +272,45 @@
     </ul>
   </section>
 
-  <section class="gf-reviews" aria-labelledby="rev-title">
-    <p class="gf-revhead" id="rev-title"><img src="../assets/google-wordmark.png" alt="Google" width="56" height="20"> <span id="cg-rev-label"><strong>5-star</strong> reviews from our clients</span></p>
-    <figure class="gf-review">
-      <p class="gf-stars cg-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-      <blockquote><p style="margin:0" id="cg-rev1">&#8220;Extraordinary service; we were changing pool companies like crazy until we found this one, it&#8217;s been 3 years and quality has only gotten better.&#8221;</p></blockquote>
-      <figcaption id="cg-cap1">Darlenes Melo, Google review</figcaption>
-    </figure>
-    <figure class="gf-review">
-      <p class="gf-stars cg-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-      <blockquote><p style="margin:0" id="cg-rev2">&#8220;Consistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.&#8221;</p></blockquote>
-      <figcaption id="cg-cap2">Dikka A., Google review</figcaption>
-    </figure>
-  </section>
+<div class="cg-home">
+  <section aria-labelledby="cg-matched-title" class="serviced-pools weekly-featured cg-matched" data-reveal="" data-reviews-open="" data-skip-review-note="" id="cg-matched">
+<div class="wrap">
+<h2 id="cg-matched-title">Pools we clean every week</h2>
+<p class="weekly-featured-sub">A few of the residential pools on our weekly routes, each with a Google review from that client.</p>
+<div class="serviced-pools-grid">
+<figure class="recent-work-job serviced-pools-card is-review-open" data-pool-id="coral-gables-33134-weekly">
+<div class="serviced-pools-photo">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 341px" srcset="../assets/weekly/weekly-pool-coral-gables-33134-480.webp 480w, ../assets/weekly/weekly-pool-coral-gables-33134-800.webp 800w, ../assets/weekly/weekly-pool-coral-gables-33134-1200.webp 1200w, ../assets/weekly/weekly-pool-coral-gables-33134.webp 1600w"/><img alt="Clear large rectangular saltwater pool with bright blue water and tree shadows in Coral Gables." decoding="async" height="1600" loading="lazy" src="../assets/weekly/weekly-pool-coral-gables-33134.webp" width="1600"/></picture>
+</div>
+<figcaption class="recent-work-caption">
+<h3 class="serviced-pools-place">Coral Gables, FL 33134</h3>
+<div class="card-review-specs"><ul class="recent-work-facts"><li>Saltwater</li><li>About 33,000 gallons</li><li>Cartridge filter</li><li>Variable-speed pump</li></ul><p class="card-review-matched"><svg aria-hidden="true" class="card-review-matched-icon" focusable="false" height="14" viewbox="0 0 16 16" width="14"><circle cx="8" cy="8" fill="#1f7a4d" r="8"></circle><path d="M4.4 8.2l2.3 2.3 5-5.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg><span>Matched review</span></p></div>
+<div class="card-review"><div class="card-review-bar"><span aria-label="5 out of 5 stars" class="card-review-stars" role="img">★★★★★</span></div><div class="card-review-panel" id="card-review-panel-coral-gables-33134-weekly"><blockquote class="card-review-quote"><p>“Consistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.”</p></blockquote><p class="card-review-by"><span>Dikka A., Google review</span><img alt="" class="card-review-google" decoding="async" height="16" src="../assets/google-wordmark.png" width="74"/></p><p class="card-review-link"><a href="https://maps.app.goo.gl/8qR1dyynZf8e1dXp6" rel="noopener noreferrer" target="_blank">View on Google</a></p></div></div></figcaption>
+</figure>
+<figure class="recent-work-job serviced-pools-card is-review-open" data-pool-id="cutler-bay-33189-weekly">
+<div class="serviced-pools-photo">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 341px" srcset="../assets/weekly/weekly-pool-cutler-bay-33189-480.webp 480w, ../assets/weekly/weekly-pool-cutler-bay-33189-800.webp 800w, ../assets/weekly/weekly-pool-cutler-bay-33189-1200.webp 1200w, ../assets/weekly/weekly-pool-cutler-bay-33189.webp 1600w"/><img alt="Clear freeform saltwater pool with a sun shelf and screen enclosure in Cutler Bay." decoding="async" height="1600" loading="lazy" src="../assets/weekly/weekly-pool-cutler-bay-33189.webp" width="1600"/></picture>
+</div>
+<figcaption class="recent-work-caption">
+<h3 class="serviced-pools-place">Cutler Bay, FL 33189</h3>
+<div class="card-review-specs"><ul class="recent-work-facts"><li>Saltwater</li><li>About 9,000 gallons</li><li>Cartridge filter</li><li>Single-speed pump</li></ul><p class="card-review-matched"><svg aria-hidden="true" class="card-review-matched-icon" focusable="false" height="14" viewbox="0 0 16 16" width="14"><circle cx="8" cy="8" fill="#1f7a4d" r="8"></circle><path d="M4.4 8.2l2.3 2.3 5-5.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg><span>Matched review</span></p></div>
+<div class="card-review"><div class="card-review-bar"><span aria-label="5 out of 5 stars" class="card-review-stars" role="img">★★★★★</span></div><div class="card-review-panel" id="card-review-panel-cutler-bay-33189-weekly"><blockquote class="card-review-quote"><p>“Couldn’t ask for better service. I get an email with every visit that details exactly what has been done.”</p></blockquote><p class="card-review-by"><span>Rolando L., Google review</span><img alt="" class="card-review-google" decoding="async" height="16" src="../assets/google-wordmark.png" width="74"/></p><p class="card-review-link"><a href="https://maps.app.goo.gl/cGF836SBm51pMWPLA" rel="noopener noreferrer" target="_blank">View on Google</a></p></div></div></figcaption>
+</figure>
+<figure class="recent-work-job serviced-pools-card is-review-open" data-pool-id="coconut-grove-33133-b-weekly">
+<div class="serviced-pools-photo">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 341px" srcset="../assets/weekly/weekly-pool-coconut-grove-33133-b-480.webp 480w, ../assets/weekly/weekly-pool-coconut-grove-33133-b-800.webp 800w, ../assets/weekly/weekly-pool-coconut-grove-33133-b-1200.webp 1200w, ../assets/weekly/weekly-pool-coconut-grove-33133-b.webp 1600w"/><img alt="Clear rectangular chlorine pool with tiled steps and white lounge chairs in Coconut Grove." decoding="async" height="1600" loading="lazy" src="../assets/weekly/weekly-pool-coconut-grove-33133-b.webp" width="1600"/></picture>
+</div>
+<figcaption class="recent-work-caption">
+<h3 class="serviced-pools-place">Coconut Grove, FL 33133</h3>
+<div class="card-review-specs"><ul class="recent-work-facts"><li>Chlorine</li><li>About 3,000 gallons</li><li>Cartridge filter</li><li>Single-speed pump</li><li>Heated (heat pump)</li></ul><p class="card-review-matched"><svg aria-hidden="true" class="card-review-matched-icon" focusable="false" height="14" viewbox="0 0 16 16" width="14"><circle cx="8" cy="8" fill="#1f7a4d" r="8"></circle><path d="M4.4 8.2l2.3 2.3 5-5.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg><span>Matched review</span></p></div>
+<div class="card-review"><div class="card-review-bar"><span aria-label="5 out of 5 stars" class="card-review-stars" role="img">★★★★★</span></div><div class="card-review-panel" id="card-review-panel-coconut-grove-33133-b-weekly"><blockquote class="card-review-quote"><p>“I have been using this company for 5 months and I am very happy. Great service and great price!”</p></blockquote><p class="card-review-by"><span>Adam K., Google review</span><img alt="" class="card-review-google" decoding="async" height="16" src="../assets/google-wordmark.png" width="74"/></p><p class="card-review-link"><a href="https://maps.app.goo.gl/hepamekBjg9hPueV6" rel="noopener noreferrer" target="_blank">View on Google</a></p></div></div></figcaption>
+</figure>
+</div>
+<p class="recent-work-more"><a href="../our-work/#serviced-pools">See more of our work</a></p>
+</div>
+</section>
+</div>
+
 
   <section class="gf-formwrap" id="claim-form" aria-labelledby="form-title">
     <div class="gf-formbox">
@@ -216,6 +358,386 @@
     </div>
   </section>
 
+<div class="cg-home">
+  <section aria-labelledby="why-title" class="why" data-reveal="">
+<div class="wrap">
+<h2 id="why-title">Why Switch to Blue Operator Pool Service?</h2>
+<div class="why-grid">
+<article>
+<img alt="" height="88" src="../assets/icon-show-up.png" width="88"/>
+<h3>We show up Every Time</h3>
+<p>Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came, and what we did. Plus, you get a detailed service report with photos after each visit.</p>
+</article>
+<article>
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 80px, 72px" srcset="../assets/icon-water-png-72.webp 72w, ../assets/icon-water-png-144.webp 144w, ../assets/icon-water-png-289.webp 289w"/><img alt="" height="88" src="../assets/icon-water.png" width="88"/></picture>
+<h3>No Green Guarantee</h3>
+<p>If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.</p>
+</article>
+<article>
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 80px, 72px" srcset="../assets/icon-pricing-png-72.webp 72w, ../assets/icon-pricing-png-144.webp 144w, ../assets/icon-pricing-png-282.webp 282w"/><img alt="" height="88" src="../assets/icon-pricing.png" width="88"/></picture>
+<h3>No Surprise Charges. Ever.</h3>
+<p>You’ll always know what you’re paying for. No hidden fees, no nonsense, just honest, upfront pricing.</p>
+</article>
+</div>
+<p class="cta-line"><a class="btn btn-yellow" href="#claim-form">Claim My Free First Month</a></p>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-labelledby="recent-work-title" class="recent-work recent-work-home" data-reveal="" id="recent-work">
+<div class="wrap">
+<h2 id="recent-work-title">Our work</h2>
+<p class="recent-work-sub">Real pools we’ve brought back, photographed by our team.</p>
+<div class="recent-work-grid" id="recent-work-grid"><figure class="recent-work-job" data-job-id="kendall-33173-green-to-clean"><div aria-label="Before and after comparison: Kendall, FL 33173, Green-to-clean recovery" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-valuetext="50 percent before" class="ba-slider" role="slider" style="--pos:50%;--ba-w:1600;--ba-h:1699;" tabindex="0"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-to-clean-after-kendall-480.webp 480w, ../assets/jobs/green-to-clean-after-kendall-640.webp 640w, ../assets/jobs/green-to-clean-after-kendall-800.webp 800w, ../assets/jobs/green-to-clean-after-kendall-1200.webp 1200w, ../assets/jobs/green-to-clean-after-kendall.webp 1600w"/><img alt="After: The same Kendall pool after recovery, with clear water and a mosaic tile sun shelf." class="ba-after" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-to-clean-after-kendall.webp" width="1600"/></picture><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-pool-before-kendall-480.webp 480w, ../assets/jobs/green-pool-before-kendall-640.webp 640w, ../assets/jobs/green-pool-before-kendall-800.webp 800w, ../assets/jobs/green-pool-before-kendall-1200.webp 1200w, ../assets/jobs/green-pool-before-kendall.webp 1600w"/><img alt="Before: Green rectangular pool in Kendall before recovery, with cloudy green water and a mosaic tile sun shelf." class="ba-before" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-pool-before-kendall.webp" width="1600"/></picture><div aria-hidden="true" class="ba-handle"><span class="ba-line"></span><span class="ba-knob"><svg fill="none" height="18" viewbox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M7 4L3 9l4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path><path d="M11 4l4 5-4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg></span></div></div><figcaption class="recent-work-caption"><p class="recent-work-note">The water had turned green. We brushed, balanced and filtered it back to clear.</p><ul class="recent-work-facts"><li>Kendall, FL 33173</li><li>Saltwater</li><li>About 15,000 gallons</li><li>Cartridge filter</li><li>Variable-speed pump</li></ul></figcaption></figure><figure class="recent-work-job" data-job-id="kendall-33176-green-to-clean"><div aria-label="Before and after comparison: Kendall, FL 33176, Green-to-clean recovery" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-valuetext="50 percent before" class="ba-slider" role="slider" style="--pos:50%;--ba-w:1600;--ba-h:1699;" tabindex="0"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-to-clean-after-kendall-33176-480.webp 480w, ../assets/jobs/green-to-clean-after-kendall-33176-640.webp 640w, ../assets/jobs/green-to-clean-after-kendall-33176-800.webp 800w, ../assets/jobs/green-to-clean-after-kendall-33176-1200.webp 1200w, ../assets/jobs/green-to-clean-after-kendall-33176.webp 1600w"/><img alt="After: The same Kendall kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water." class="ba-after" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-to-clean-after-kendall-33176.webp" width="1600"/></picture><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-pool-before-kendall-33176-480.webp 480w, ../assets/jobs/green-pool-before-kendall-33176-640.webp 640w, ../assets/jobs/green-pool-before-kendall-33176-800.webp 800w, ../assets/jobs/green-pool-before-kendall-33176-1200.webp 1200w, ../assets/jobs/green-pool-before-kendall-33176.webp 1600w"/><img alt="Before: Green kidney-shaped pool with a spa, pink deck, and shed in Kendall, before recovery." class="ba-before" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-pool-before-kendall-33176.webp" width="1600"/></picture><div aria-hidden="true" class="ba-handle"><span class="ba-line"></span><span class="ba-knob"><svg fill="none" height="18" viewbox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M7 4L3 9l4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path><path d="M11 4l4 5-4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg></span></div></div><figcaption class="recent-work-caption"><p class="recent-work-note">This one was green when we got the call. Now it's ready to swim.</p><ul class="recent-work-facts"><li>Kendall, FL 33176</li><li>Chlorine</li><li>About 11,000 gallons</li><li>Cartridge filter</li><li>Single-speed pump</li><li>Jandy automation system</li><li>Spa</li></ul></figcaption></figure><figure class="recent-work-job" data-job-id="hammocks-33193-green-to-clean"><div aria-label="Before and after comparison: The Hammocks, FL 33193, Green-to-clean recovery" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-valuetext="50 percent before" class="ba-slider" role="slider" style="--pos:50%;--ba-w:1600;--ba-h:1699;" tabindex="0"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-to-clean-after-hammocks-33193-480.webp 480w, ../assets/jobs/green-to-clean-after-hammocks-33193-640.webp 640w, ../assets/jobs/green-to-clean-after-hammocks-33193-800.webp 800w, ../assets/jobs/green-to-clean-after-hammocks-33193-1200.webp 1200w, ../assets/jobs/green-to-clean-after-hammocks-33193.webp 1600w"/><img alt="After: The same Hammocks pool after recovery, with clear water, a sun shelf, and screen enclosure." class="ba-after" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-to-clean-after-hammocks-33193.webp" width="1600"/></picture><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 351px, 640px" srcset="../assets/jobs/green-pool-before-hammocks-33193-480.webp 480w, ../assets/jobs/green-pool-before-hammocks-33193-640.webp 640w, ../assets/jobs/green-pool-before-hammocks-33193-800.webp 800w, ../assets/jobs/green-pool-before-hammocks-33193-1200.webp 1200w, ../assets/jobs/green-pool-before-hammocks-33193.webp 1600w"/><img alt="Before: Green rectangular pool with a sun shelf and screen enclosure in The Hammocks, before recovery." class="ba-before" decoding="async" height="1699" loading="lazy" src="../assets/jobs/green-pool-before-hammocks-33193.webp" width="1600"/></picture><div aria-hidden="true" class="ba-handle"><span class="ba-line"></span><span class="ba-knob"><svg fill="none" height="18" viewbox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M7 4L3 9l4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path><path d="M11 4l4 5-4 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg></span></div></div><figcaption class="recent-work-caption"><p class="recent-work-note">The pool had gone a heavy green. The water is clear now.</p><ul class="recent-work-facts"><li>The Hammocks, FL 33193</li><li>Chlorine</li><li>About 5,000 gallons</li><li>Cartridge filter</li><li>Variable-speed pump</li></ul></figcaption></figure></div>
+<figure class="recent-work-quote">
+<p aria-label="5 out of 5 stars" class="recent-work-quote-stars" role="img">★★★★★</p>
+<blockquote>
+<p>My pool service had abandoned me… he got my pool from a swampy green to blue and clear… my pool has not turned green since I hired him to clean my pool. 10 out of 10 would recommend.</p>
+</blockquote>
+<figcaption class="recent-work-quote-by"><span>Aaron S., Google review</span> <picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="" class="card-review-google" decoding="async" height="16" src="../assets/google-wordmark.png" width="74"/></picture></figcaption>
+<p class="recent-work-quote-link"><a href="https://maps.app.goo.gl/hcK2qFYKvXmwzQP3A" rel="noopener noreferrer" target="_blank">View on Google</a></p>
+</figure>
+<p class="recent-work-more"><a href="../our-work/">See more of our work</a></p>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-label="Claim your free first month" class="gf-claim-more">
+<div>
+<h2>Claim Your Free First Month</h2>
+<p>Your first month of weekly pool service is free. No long-term contract.</p>
+<a class="gf-btn cg-claim-lower" href="#claim-form">Claim My Free First Month</a>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-labelledby="reviews-title" class="testimonials" data-carousel="" data-reveal="" data-review-clamp="">
+<div class="wrap">
+<div class="section-heading">
+<h2 id="reviews-title">Testimonials</h2>
+<div class="carousel-nav">
+<button aria-label="Previous reviews" class="carousel-btn" data-carousel-prev="" type="button">
+<svg aria-hidden="true" focusable="false" height="18" viewbox="0 0 20 20" width="18"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+</button>
+<button aria-label="Next reviews" class="carousel-btn" data-carousel-next="" type="button">
+<svg aria-hidden="true" focusable="false" height="18" viewbox="0 0 20 20" width="18"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+</button>
+</div>
+</div>
+<p class="t-reviews-link"><a href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank">See more reviews on Google</a></p>
+<div aria-label="Customer reviews" class="review-grid" data-carousel-track="" role="region" tabindex="0">
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#e65100">J</span>
+<div>
+<p class="t-name">Jessie H</p>
+</div>
+<a aria-label="Read Jessie H’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Great customer service! Treat and clean the pool even when I'm on vacation - one less thing to worry about, and they always do it right!</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#c2185b">S</span>
+<div>
+<p class="t-name">Saray S.</p>
+<p class="t-date">2026-10-21</p>
+</div>
+<a aria-label="Read Saray S.’s review on Yelp" class="t-google-link t-source-link" href="https://www.yelp.com/biz/blue-operator-pool-service-miami?hrid=ZNg-uDfsYekQ28pd4wQ4yw" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 73px, 66px" srcset="../assets/yelp-wordmark-png-66.webp 66w, ../assets/yelp-wordmark-png-132.webp 132w, ../assets/yelp-wordmark-png-445.webp 445w"/><img alt="Yelp" class="t-yelp" height="31" src="../assets/yelp-wordmark.png" width="66"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars t-yelp-stars" role="img"><svg aria-hidden="true" focusable="false" height="17" viewbox="0 0 93 17" width="93">
+<rect fill="#FB433C" height="17" rx="3.2" width="17" x="0" y="0"></rect>
+<path d="M8.50,3.10 L9.82,6.83 L13.78,6.93 L10.64,9.35 L11.76,13.14 L8.50,10.90 L5.24,13.14 L6.36,9.35 L3.22,6.93 L7.18,6.83 Z" fill="#fff"></path>
+<rect fill="#FB433C" height="17" rx="3.2" width="17" x="19" y="0"></rect>
+<path d="M27.50,3.10 L28.82,6.83 L32.78,6.93 L29.64,9.35 L30.76,13.14 L27.50,10.90 L24.24,13.14 L25.36,9.35 L22.22,6.93 L26.18,6.83 Z" fill="#fff"></path>
+<rect fill="#FB433C" height="17" rx="3.2" width="17" x="38" y="0"></rect>
+<path d="M46.50,3.10 L47.82,6.83 L51.78,6.93 L48.64,9.35 L49.76,13.14 L46.50,10.90 L43.24,13.14 L44.36,9.35 L41.22,6.93 L45.18,6.83 Z" fill="#fff"></path>
+<rect fill="#FB433C" height="17" rx="3.2" width="17" x="57" y="0"></rect>
+<path d="M65.50,3.10 L66.82,6.83 L70.78,6.93 L67.64,9.35 L68.76,13.14 L65.50,10.90 L62.24,13.14 L63.36,9.35 L60.22,6.93 L64.18,6.83 Z" fill="#fff"></path>
+<rect fill="#FB433C" height="17" rx="3.2" width="17" x="76" y="0"></rect>
+<path d="M84.50,3.10 L85.82,6.83 L89.78,6.93 L86.64,9.35 L87.76,13.14 L84.50,10.90 L81.24,13.14 L82.36,9.35 L79.22,6.93 L83.18,6.83 Z" fill="#fff"></path>
+</svg></p>
+<p class="t-quote">I've been using Blue Operator Pool Service for weekly pool cleaning in Coral Gables and they've been excellent. The team is consistent, the water stays crystal clear, and the chemicals are always balanced properly. They show up when they say they will and actually take care of the pool instead of just rushing through it. If you're looking for reliable pool maintenance in Miami or Coral Gables, I highly recommend them.</p>
+<a class="t-review-link" href="https://www.yelp.com/biz/blue-operator-pool-service-miami?hrid=ZNg-uDfsYekQ28pd4wQ4yw" rel="noopener" target="_blank">View on Yelp</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#5e35b1">R</span>
+<div>
+<p class="t-name">Ramon Pereira</p>
+<p class="t-loc">Eldorado Heights</p>
+<p class="t-date">2026-05-29</p>
+</div>
+<a aria-label="Read Ramon Pereira’s recommendation on Nextdoor" class="t-google-link t-source-link" href="https://nextdoor.com/p/DfsBgscRKDgP" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 77px, 70px" srcset="../assets/nextdoor-wordmark-png-70.webp 70w, ../assets/nextdoor-wordmark-png-140.webp 140w, ../assets/nextdoor-wordmark-png-444.webp 444w"/><img alt="Nextdoor" class="t-nextdoor" height="10" src="../assets/nextdoor-wordmark.png" width="70"/></picture></a>
+</header>
+<p aria-label="Recommended on Nextdoor" class="t-recommend" role="img"><svg aria-hidden="true" class="t-fave-icon" focusable="false" height="20" viewbox="0 0 20 20" width="20"><path d="M5.15.85h9.7c2.85 0 4.45 1.7 4.45 4.45v5.55c0 2.75-1.6 4.45-4.45 4.45H8.2L3.15 19.15c-.25.18-.62-.02-.54-.32l.92-3.53h-.38C1.75 15.3.7 13.6.7 10.85V5.3C.7 2.55 2.3.85 5.15.85z" fill="#3E8E5A"></path><path d="M10 12.15s-3.9-2.48-3.9-4.55c0-1.3 1-2.22 2.22-2.22.74 0 1.4.36 1.68.98.28-.62.94-.98 1.68-.98 1.22 0 2.22.92 2.22 2.22 0 2.07-3.9 4.55-3.9 4.55z" fill="#fff"></path></svg> Recommends Blue Operator</p>
+<p class="t-quote">Very responsive gentlemen who helps those in an excellent matter.</p>
+<a class="t-review-link" href="https://nextdoor.com/p/DfsBgscRKDgP" rel="noopener" target="_blank">View on Nextdoor</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#e85d4c">A</span>
+<div>
+<p class="t-name">Adam Kinkler</p>
+<p class="t-date">2026-08-23</p>
+</div>
+<a aria-label="Read Adam Kinkler’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/g6ke465DcqzRKcjw7" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">I have been using this company for 5 months and I am very happy. Great service and great price!</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/g6ke465DcqzRKcjw7" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#188038">D</span>
+<div>
+<p class="t-name">Dikka Amuchastegui</p>
+<p class="t-date">2026-08-17</p>
+</div>
+<a aria-label="Read Dikka Amuchastegui’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/LxvMh2UPoH7RpUDv9" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Consistent service with great communication! Our pool has never looked better. They are the best! Great price, especially for the quality and reliable service.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/LxvMh2UPoH7RpUDv9" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#3949ab">N</span>
+<div>
+<p class="t-name">Nicholas Cooper</p>
+</div>
+<a aria-label="Read Nicholas Cooper’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">honestly, i used to struggle with keeping my pool clean, but blue operator pool service is a total game changer. they show up right on schedule every time and the water is always crystal clear. such a relief to not have to worry about it anymore lol.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#d84315">E</span>
+<div>
+<p class="t-name">Eduardo Chang</p>
+</div>
+<a aria-label="Read Eduardo Chang’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">They have been extremely reliable and professional. The pool is always crystal clear, and they keep me informed after every visit with detailed reports. You can tell they really care about maintaining the pool properly, not just doing a quick job. Highly recommend if you want peace of mind.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#6a1b9a">J</span>
+<div>
+<p class="t-name">JD_musicDrummer</p>
+</div>
+<a aria-label="Read JD_musicDrummer’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">The best pool cleaning service company in Kendall!</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#0277bd">C</span>
+<div>
+<p class="t-name">Carlos Gonzalez</p>
+</div>
+<a aria-label="Read Carlos Gonzalez’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Best pool service we have ever had. Detail oriented and reliable. Highly recommended.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#ad1457">A</span>
+<div>
+<p class="t-name">Ana Leon</p>
+</div>
+<a aria-label="Read Ana Leon’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Great service, very professional, and wonderful customer service. Highly recommended.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#00838f">E</span>
+<div>
+<p class="t-name">Elliot Blanco</p>
+</div>
+<a aria-label="Read Elliot Blanco’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Very professional,timely and friendly service.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#6d4c41">R</span>
+<div>
+<p class="t-name">Ray Z</p>
+</div>
+<a aria-label="Read Ray Z’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Excellent service…my pool always looks anazing. He is reliable, polite, and trustworthy</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#33691e">R</span>
+<div>
+<p class="t-name">Rolando Lopez</p>
+</div>
+<a aria-label="Read Rolando Lopez’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Couldn't ask for better service. I get an email with every visit that details exactly what has been done.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#c62828">D</span>
+<div>
+<p class="t-name">Darlenes Melo</p>
+</div>
+<a aria-label="Read Darlenes Melo’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Extraordinary service; we were changing pool companies like crazy until we found this one, it's been 3 years and quality has only gotten better.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<article class="t-card" data-review-linked="">
+<header>
+<span aria-hidden="true" class="t-avatar" style="background:#0d47a1">L</span>
+<div>
+<p class="t-name">Lorena Medina</p>
+</div>
+<a aria-label="Read Lorena Medina’s review on Google" class="t-google-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank"><picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-google" height="22" src="../assets/google-wordmark.png" width="62"/></picture></a>
+</header>
+<p aria-label="5 out of 5 stars" class="t-stars" role="img">★★★★★</p>
+<p class="t-quote">Amazing company super professional great service! Always on time, he explains everything super well amazing service.</p>
+<a class="t-review-link" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener" target="_blank">View on Google</a>
+</article>
+<a class="t-card t-card-more" href="https://maps.app.goo.gl/84y3sJHJwKHSXsrZ8" rel="noopener noreferrer" target="_blank">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 93px, 84px" srcset="../assets/google-wordmark-png-124.webp 124w, ../assets/google-wordmark-png-225.webp 225w"/><img alt="Google" class="t-more-google" height="30" src="../assets/google-wordmark.png" width="84"/></picture>
+<p aria-label="5 out of 5 stars" class="t-stars t-more-stars" role="img">★★★★★</p>
+<p class="t-more-title">5.0 Stars on Google</p>
+<p class="t-more-copy">Want to see more? Read all of our homeowner reviews on our Google profile.</p>
+<span class="btn btn-navy t-more-btn">See more reviews on Google <svg aria-hidden="true" focusable="false" height="16" viewbox="0 0 20 20" width="16"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-labelledby="services-title" class="services" data-reveal="">
+<div class="wrap">
+<h2 id="services-title">Our Services</h2>
+<div class="service-grid">
+<article class="service-card">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 102px, 92px" srcset="../assets/service-weekly-png-92.webp 92w, ../assets/service-weekly-png-184.webp 184w, ../assets/service-weekly-png-557.webp 557w"/><img alt="" height="220" src="../assets/service-weekly.png" width="220"/></picture>
+<div>
+<h3>Weekly Cleaning Services</h3>
+<p>Keep water crystal-clear and surfaces protected with two service plans.</p>
+<a class="btn btn-blue" href="../services/">Compare Plans</a>
+</div>
+</article>
+<article class="service-card">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 102px, 92px" srcset="../assets/service-repairs-png-92.webp 92w, ../assets/service-repairs-png-184.webp 184w, ../assets/service-repairs-png-329.webp 329w"/><img alt="" height="220" src="../assets/service-repairs.png" width="220"/></picture>
+<div>
+<h3>Repairs</h3>
+<p>Reliable solutions for pumps, filters, salt systems, and more.</p>
+<a class="btn btn-blue" href="../repairs/">Get Help</a>
+</div>
+</article>
+<article class="service-card">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 102px, 92px" srcset="../assets/service-acid-png-92.webp 92w, ../assets/service-acid-png-184.webp 184w, ../assets/service-acid-png-378.webp 378w"/><img alt="" height="220" src="../assets/service-acid.png" width="220"/></picture>
+<div>
+<h3>Acid/Chlorine Wash</h3>
+<p>Deep surface clean to remove stains, algae, and discoloration.</p>
+<a class="btn btn-blue" href="../acid-wash/">Deep Clean</a>
+</div>
+</article>
+<article class="service-card">
+<picture class="bo-pic"><source media="(max-width: 768px)" sizes="(max-width: 640px) 102px, 92px" srcset="../assets/service-leak-png-92.webp 92w, ../assets/service-leak-png-184.webp 184w, ../assets/service-leak-png-387.webp 387w"/><img alt="" height="220" src="../assets/service-leak.png" width="220"/></picture>
+<div>
+<h3>Leak Detection</h3>
+<p>Pool losing water? You’re in the right place.</p>
+<a class="btn btn-blue" href="../leak-detection/">Get Help</a>
+</div>
+</article>
+</div>
+<p class="financing"><a href="../repairs/">Financing available on repairs</a></p>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-labelledby="faq-title" class="faq" data-reveal="">
+<div class="wrap narrow">
+<h2 id="faq-title">Frequently asked questions</h2>
+<p class="faq-group">General</p>
+<div class="faq-list">
+<details>
+<summary>Are chemicals included?</summary>
+<p>Yes, all <strong>standard chemicals</strong> (chlorine, acid, stabilizer, etc.) are included with every plan. Specialty chemicals (phosphate removers, enzymes, clarifiers) are billed separately.</p>
+</details>
+<details>
+<summary>Do you still service my pool when it rains?</summary>
+<p>Yes. Rain doesn't cancel your service, so we still come on your regular day. Rain waters down your chemicals and washes in dirt and leaves, so that visit is when your pool needs us most.</p>
+</details>
+<details>
+<summary>How often do you service my pool?</summary>
+<p>Pools are serviced <strong>once a week</strong> on a consistent schedule. If you need a special visit (party, guests, photo shoot, etc.), we do our best to fit you in.</p>
+</details>
+<details>
+<summary>What’s the difference between BlueProtect and BlueProtect Plus?</summary>
+<p><strong>BlueProtect</strong> includes weekly cleaning, water balancing, and equipment checks. <strong>BlueProtect Plus</strong> adds premium benefits:</p>
+<ul>
+<li>Extended plaster protection (enhanced calcium balance)</li>
+<li>Priority response for repairs and storms</li>
+</ul>
+</details>
+<details>
+<summary>Do I need to sign a contract?</summary>
+<p>No long-term contracts. We work month-to-month. You’ll simply sign a short terms-of-service form so expectations are clear and transparent.</p>
+</details>
+<details>
+<summary>Are there extra costs not included in monthly service?</summary>
+<p>Most maintenance is included. Extras apply only to:</p>
+<ul>
+<li>Specialty chemicals</li>
+<li>Salt cell cleanings</li>
+<li>Major storm cleanups</li>
+<li>Repairs or installations</li>
+</ul>
+<p>You always receive an estimate before any additional work is done.</p>
+</details>
+<details>
+<summary>How quickly can you start?</summary>
+<p>Most clients can get started within 48 hours or the same week, depending on the route day for their area. During peak season, timing may vary slightly. Call or text us and we'll tell you the earliest opening.</p>
+</details>
+<details>
+<summary>Are you insured?</summary>
+<p>Yes, we’re insured.</p>
+</details>
+</div>
+<p class="faq-more"><a class="btn btn-outline" href="../faqs/">See more FAQs</a></p>
+</div>
+</section>
+</div>
+<div class="cg-home">
+  <section aria-label="Claim your free first month" class="gf-claim-more">
+<div>
+<h2>Enjoy Your New Pool</h2>
+<p>Tell us about your new home and we will contact you to schedule your first visit.</p>
+<a class="gf-btn cg-claim-lower" href="#claim-form">Claim My Free First Month</a>
+</div>
+</section>
+</div>
   <section class="gf-call" id="cg-call" aria-label="Questions">
     <p><span id="cg-q1">Questions about your closing gift? Call us at</span> <a href="tel:+13059254491">(305) 925-4491</a>.</p>
   </section>
@@ -369,17 +891,10 @@
     if (md) md.setAttribute('content', t.desc);
     setText('cg-sub', t.sub);
     setText('cg-hero-btn', t.heroBtn);
-    document.getElementById('cg-photo').setAttribute('alt', t.photoAlt);
+    document.querySelectorAll('.cg-claim-lower').forEach(function (el) { el.textContent = t.heroBtn; });
     setText('incl-title', t.inclTitle);
     setText('cg-incl-sub', t.inclSub);
     for (var i = 0; i < 5; i++) setText('cg-b' + (i + 1), t.b[i]);
-    document.getElementById('cg-rev-label').innerHTML = t.revLabel;
-    var stars = document.querySelectorAll('.cg-stars');
-    for (var j = 0; j < stars.length; j++) stars[j].setAttribute('aria-label', t.stars);
-    setText('cg-rev1', t.rev1);
-    setText('cg-rev2', t.rev2);
-    setText('cg-cap1', t.cap1);
-    setText('cg-cap2', t.cap2);
     setText('form-title', t.formTitle);
     setText('cg-formsub', t.formSub);
     setText('cg-l-name', t.lName);
@@ -576,5 +1091,565 @@
   });
 })();
 </script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("is-stuck", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  var nodes = document.querySelectorAll("[data-reveal]");
+  if (nodes.length) {
+    if (reduce || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("is-in"); });
+    } else {
+      // threshold 0: reveal as soon as any part of a section is visible. A percentage threshold (formerly 0.12)
+      // can never be reached by a very tall section on a short phone screen, which left it blank.
+      var reveal = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          reveal.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      nodes.forEach(function (node) { reveal.observe(node); });
+    }
+  }
+
+  document.querySelectorAll("[data-carousel]").forEach(function (root) {
+    var scroller = root.querySelector("[data-carousel-track]");
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    if (!scroller || !prev || !next) return;
+
+    var amount = function () {
+      var card = scroller.querySelector(".t-card");
+      if (!card) return Math.max(240, scroller.clientWidth * 0.8);
+      var styles = window.getComputedStyle(scroller);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 16;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    var update = function () {
+      var max = scroller.scrollWidth - scroller.clientWidth;
+      prev.disabled = scroller.scrollLeft <= 2;
+      next.disabled = scroller.scrollLeft >= max - 2;
+    };
+
+    var step = function (dir) {
+      scroller.scrollBy({
+        left: dir * amount(),
+        behavior: reduce ? "auto" : "smooth"
+      });
+    };
+
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    scroller.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  var bar = document.querySelector(".sticky-contact");
+  var photo = document.querySelector(".hero-photo");
+  var inline = document.querySelector(".mobile-contact");
+  var scroller = document.querySelector(".page-scroll");
+  if (bar) {
+    var dock = 68;
+    var popped = false;
+    try { popped = sessionStorage.getItem("boCallPop") === "1"; } catch (e) {}
+    var sync = function () {
+      var mobile = window.matchMedia("(max-width: 899px)").matches;
+      if (!mobile) {
+        bar.classList.remove("is-visible");
+        if (header) header.classList.remove("is-scrolled");
+        document.body.classList.remove("has-sticky");
+        return;
+      }
+      var y = Math.max(window.scrollY || 0, scroller ? scroller.scrollTop : 0);
+      var show = y > 40;
+      if (header) header.classList.toggle("is-scrolled", show);
+      var was = bar.classList.contains("is-visible");
+      bar.classList.toggle("is-visible", show);
+      if (show && !was && !reduce && !popped) {
+        popped = true;
+        try { sessionStorage.setItem("boCallPop", "1"); } catch (e) {}
+        bar.classList.remove("is-popping");
+        void bar.offsetWidth;
+        bar.classList.add("is-popping");
+      }
+      document.body.classList.toggle("has-sticky", show);
+    };
+    if (scroller) scroller.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("pageshow", sync);
+    window.addEventListener("orientationchange", sync);
+    bar.addEventListener("animationend", function (e) { if (e.target === bar) bar.classList.remove("is-popping"); });
+    sync();
+  }
+})();
+</script>
+<script>
+/* Homepage testimonials: clamp long quotes and keep card heights even. */
+(function () {
+  var root = document.querySelector("[data-review-clamp]");
+  if (!root) return;
+  var grid = root.querySelector("[data-carousel-track]");
+  if (!grid) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function cards() {
+    return Array.prototype.slice.call(grid.querySelectorAll(".t-card"));
+  }
+
+  function quoteOf(card) {
+    return card.querySelector(".t-quote");
+  }
+
+  function ensureToggle(card) {
+    var quote = quoteOf(card);
+    if (!quote) return null;
+    var btn = card.querySelector(".t-read-more");
+    if (btn) return btn;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "t-read-more";
+    btn.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    var isEs = (document.documentElement.lang || "").toLowerCase().indexOf("es") === 0;
+    btn.textContent = isEs ? "Leer m\u00e1s" : "Read more";
+    quote.insertAdjacentElement("afterend", btn);
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? (isEs ? "Leer menos" : "Read less") : (isEs ? "Leer m\u00e1s" : "Read more");
+      equalize();
+    });
+    return btn;
+  }
+
+  function overflows(quote) {
+    return quote.scrollHeight - quote.clientHeight > 1;
+  }
+
+  function syncToggles() {
+    cards().forEach(function (card) {
+      var quote = quoteOf(card);
+      if (!quote) return;
+      var btn = ensureToggle(card);
+      var expanded = card.classList.contains("is-expanded");
+      if (expanded) {
+        btn.hidden = false;
+        return;
+      }
+      btn.hidden = !overflows(quote);
+    });
+  }
+
+  function equalize() {
+    var list = cards();
+    grid.style.alignItems = "flex-start";
+    list.forEach(function (card) {
+      card.style.minHeight = "";
+    });
+    var expanded = list.map(function (card) { return card.classList.contains("is-expanded"); });
+    list.forEach(function (card) { card.classList.remove("is-expanded"); });
+    syncToggles();
+    var max = 0;
+    list.forEach(function (card) {
+      max = Math.max(max, card.getBoundingClientRect().height);
+    });
+    expanded.forEach(function (on, i) { if (on) list[i].classList.add("is-expanded"); });
+    if (max > 0) {
+      list.forEach(function (card) { card.style.minHeight = Math.round(max) + "px"; });
+    }
+    syncToggles();
+  }
+
+  var timer;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(equalize, 50);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(equalize).catch(equalize);
+  }
+  window.addEventListener("load", equalize);
+  window.addEventListener("resize", schedule);
+  equalize();
+})();
+</script>
+<script>
+(function () {
+  function setPos(slider, pct) {
+    pct = Math.max(0, Math.min(100, Number(pct)));
+    slider.style.setProperty("--pos", pct + "%");
+    slider.setAttribute("aria-valuenow", String(Math.round(pct)));
+    slider.setAttribute("aria-valuetext", Math.round(pct) + " percent before");
+  }
+
+  function initSlider(slider) {
+    if (slider.getAttribute("data-ba-ready")) return;
+    slider.setAttribute("data-ba-ready", "1");
+
+    var dragging = false;
+    var pending = null;
+    var moveOpts = { passive: false };
+
+    function point(e) {
+      if (e.touches && e.touches.length) return e.touches[0];
+      return e;
+    }
+
+    function pctFromEvent(e) {
+      var pt = point(e);
+      var rect = slider.getBoundingClientRect();
+      if (!rect.width) return 50;
+      return ((pt.clientX - rect.left) / rect.width) * 100;
+    }
+
+    function isHandleEvent(e) {
+      var t = e.target;
+      return !!(t && t.closest && t.closest(".ba-handle"));
+    }
+
+    function unbind() {
+      window.removeEventListener("pointermove", onMove, moveOpts);
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+    }
+
+    function stop() {
+      dragging = false;
+      pending = null;
+      slider.classList.remove("is-dragging");
+      unbind();
+    }
+
+    function onMove(e) {
+      var pt = point(e);
+      if (pending && !dragging) {
+        var dx = pt.clientX - pending.startX;
+        var dy = pt.clientY - pending.startY;
+        var ax = Math.abs(dx);
+        var ay = Math.abs(dy);
+        if (ax < 8 && ay < 8) return;
+        if (ax > ay && ax > 8) {
+          dragging = true;
+          pending = null;
+          slider.classList.add("is-dragging");
+          try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+        } else {
+          stop();
+          return;
+        }
+      }
+      if (!dragging) return;
+      if (e.cancelable) e.preventDefault();
+      setPos(slider, pctFromEvent(e));
+    }
+
+    slider.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var fromHandle = isHandleEvent(e);
+      var isTouch = e.pointerType === "touch";
+      if (fromHandle || !isTouch) {
+        dragging = true;
+        pending = null;
+        slider.classList.add("is-dragging");
+        try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+        setPos(slider, pctFromEvent(e));
+      } else {
+        dragging = false;
+        pending = { startX: e.clientX, startY: e.clientY };
+      }
+      window.addEventListener("pointermove", onMove, moveOpts);
+      window.addEventListener("pointerup", stop);
+      window.addEventListener("pointercancel", stop);
+    });
+
+    slider.addEventListener("keydown", function (e) {
+      var cur = parseFloat(getComputedStyle(slider).getPropertyValue("--pos")) || 50;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setPos(slider, cur - 5); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setPos(slider, cur + 5); }
+      else if (e.key === "Home") { e.preventDefault(); setPos(slider, 0); }
+      else if (e.key === "End") { e.preventDefault(); setPos(slider, 100); }
+    });
+  }
+
+  function start() {
+    document.querySelectorAll(".ba-slider").forEach(initSlider);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var ES = {
+ "Video: Manny from Blue Operator walks through a weekly pool service visit": "Video: recorrido de una visita semanal de servicio de piscina con Blue Operator",
+ "English": "English",
+ "Play the weekly visit video": "Reproducir video de visita semanal",
+ "See a weekly visit, start to finish": "Vea una visita semanal, de principio a fin",
+ "Here's what happens at your pool every week, from the equipment check to brushing the walls, plus the photos we send you after each visit.": "Esto es lo que hacemos en su piscina cada semana, desde revisar el equipo hasta cepillar las paredes, más las fotos que le enviamos después de cada visita.",
+ "Hi": "Hola",
+ "Jordan": "Jordan",
+ ",": ",",
+ "Clear pool with a tiled step and white fence, shown as the photo in a sample weekly service report": "Clear pool with a tiled step and white fence, shown as the photo in a sample weekly service report",
+ "Water level good": "Nivel de agua correcto",
+ "Skimmer basket emptied": "Canasta del skimmer vacía",
+ "Vacuumed": "Aspirado completo",
+ "After every visit, you get a report like this by email": "Después de cada visita, recibe un reporte como este por correo electrónico",
+ "See a sample service report": "Ver un ejemplo de reporte de servicio",
+ "Compare our weekly plans": "Compare nuestros planes semanales",
+ "EXPERIENCE YOU CAN TRUST": "EXPERIENCIA EN LA QUE PUEDE CONFIAR",
+ "500+": "500+",
+ "Happy Clients": "Clientes Satisfechos",
+ "5 ★ Average Rating, read our Google reviews": "5 ★ Calificación promedio, lea nuestras reseñas de Google",
+ "5 ★": "5 ★",
+ "Average Rating": "Calificación Promedio",
+ "9+": "9+",
+ "Years Experience": "Años de Experiencia",
+ "36": "36",
+ "Zip Codes Serviced": "Códigos Postales",
+ "Angi": "Angi",
+ "Yelp": "Yelp",
+ "Nextdoor": "Nextdoor",
+ "Yellow Pages": "Yellow Pages",
+ "BBB": "BBB",
+ "Thumbtack": "Thumbtack",
+ "Pools we clean every week": "Piscinas que limpiamos cada semana",
+ "A few of the residential pools on our weekly routes, each with a Google review from that client.": "Algunas de las piscinas residenciales de nuestras rutas semanales, cada una con una reseña de Google de ese cliente.",
+ "Clear large rectangular saltwater pool with bright blue water and tree shadows in Coral Gables.": "Piscina rectangular grande de agua salada, con agua azul brillante y sombras de árboles, en Coral Gables.",
+ "Coral Gables, FL 33134": "Coral Gables, FL 33134",
+ "Saltwater": "Agua salada",
+ "About 33,000 gallons": "Aprox. 33,000 galones",
+ "Cartridge filter": "Filtro de cartucho",
+ "Variable-speed pump": "Bomba de velocidad variable",
+ "Matched review": "Reseña vinculada",
+ "5 out of 5 stars": "5 de 5 estrellas",
+ "★★★★★": "★★★★★",
+ "Dikka A., Google review": "Dikka A., reseña de Google",
+ "View on Google": "Ver en Google",
+ "Clear freeform saltwater pool with a sun shelf and screen enclosure in Cutler Bay.": "Piscina de agua salada de forma libre, con agua cristalina, zona poco profunda y estructura cerrada con mosquitero, en Cutler Bay.",
+ "Cutler Bay, FL 33189": "Cutler Bay, FL 33189",
+ "About 9,000 gallons": "Aprox. 9,000 galones",
+ "Single-speed pump": "Bomba de una velocidad",
+ "Rolando L., Google review": "Rolando L., reseña de Google",
+ "Clear rectangular chlorine pool with tiled steps and white lounge chairs in Coconut Grove.": "Piscina rectangular de cloro con agua cristalina, escalones de azulejos y tumbonas blancas en Coconut Grove.",
+ "Coconut Grove, FL 33133": "Coconut Grove, FL 33133",
+ "Chlorine": "Cloro",
+ "About 3,000 gallons": "Aprox. 3,000 galones",
+ "Heated (heat pump)": "Calefacción (bomba de calor)",
+ "Adam K., Google review": "Adam K., reseña de Google",
+ "See more of our work": "Vea más de nuestro trabajo",
+ "Why Switch to Blue Operator Pool Service?": "¿Por Qué Cambiarse a Blue Operator Pool Service?",
+ "We show up Every Time": "Cumplimos Cada Visita",
+ "Your pool guy disappearing? Not here. Our GPS-tracked visits and No Missed Stop Guarantee mean you’ll always know we came, and what we did. Plus, you get a detailed service report with photos after each visit.": "¿Su técnico desaparece sin avisar? Aquí no. Nuestras visitas con registro GPS y nuestra Garantía de Visitas Cumplidas le aseguran que siempre sabrá cuándo fuimos y qué hicimos. Además, recibe un reporte detallado con fotos después de cada visita.",
+ "No Green Guarantee": "Garantía de Piscina Sin Verde",
+ "If your pool turns green under our watch, we fix it for free. No exceptions, no excuses.": "Si su piscina se pone verde bajo nuestro cuidado, la arreglamos gratis. Sin excepciones y sin excusas.",
+ "No Surprise Charges. Ever.": "Sin Cobros Sorpresa. Nunca.",
+ "You’ll always know what you’re paying for. No hidden fees, no nonsense, just honest, upfront pricing.": "Siempre sabrá exactamente por qué está pagando. Sin cargos ocultos ni rodeos, solo precios honestos y claros desde el inicio.",
+ "Claim My Free First Month": "Reclamar Mi Primer Mes Gratis",
+ "Our work": "Nuestro trabajo",
+ "Real pools we’ve brought back, photographed by our team.": "Piscinas reales que recuperamos, fotografiadas por nuestro equipo.",
+ "Before and after comparison: Kendall, FL 33173, Green-to-clean recovery": "Comparación de antes y después: Kendall, FL 33173, Green-to-clean recovery",
+ "50 percent before": "50 percent before",
+ "After: The same Kendall pool after recovery, with clear water and a mosaic tile sun shelf.": "Después: La misma piscina de Kendall después de la recuperación, con agua cristalina y una zona poco profunda con mosaicos.",
+ "Before: Green rectangular pool in Kendall before recovery, with cloudy green water and a mosaic tile sun shelf.": "Antes: Piscina rectangular de Kendall antes de la recuperación, con agua verde y turbia y una zona poco profunda con mosaicos.",
+ "The water had turned green. We brushed, balanced and filtered it back to clear.": "El agua se había puesto verde. La cepillamos, balanceamos y filtramos hasta dejarla cristalina.",
+ "Kendall, FL 33173": "Kendall, FL 33173",
+ "About 15,000 gallons": "Aprox. 15,000 galones",
+ "Before and after comparison: Kendall, FL 33176, Green-to-clean recovery": "Comparación de antes y después: Kendall, FL 33176, Green-to-clean recovery",
+ "After: The same Kendall kidney-shaped pool with a spa, pink deck, and shed, after recovery, with clear water.": "Después: La misma piscina de Kendall en forma de riñón, con jacuzzi, terraza rosada y cobertizo, después de la recuperación, con agua cristalina.",
+ "Before: Green kidney-shaped pool with a spa, pink deck, and shed in Kendall, before recovery.": "Antes: Piscina verde de Kendall en forma de riñón, con jacuzzi, terraza rosada y cobertizo, antes de la recuperación.",
+ "This one was green when we got the call. Now it's ready to swim.": "Estaba verde cuando nos llamaron. Ahora está lista para nadar.",
+ "Kendall, FL 33176": "Kendall, FL 33176",
+ "About 11,000 gallons": "Aprox. 11,000 galones",
+ "Jandy automation system": "Sistema de automatización Jandy",
+ "Spa": "Spa",
+ "Before and after comparison: The Hammocks, FL 33193, Green-to-clean recovery": "Comparación de antes y después: The Hammocks, FL 33193, Green-to-clean recovery",
+ "After: The same Hammocks pool after recovery, with clear water, a sun shelf, and screen enclosure.": "Después: La misma piscina de The Hammocks después de la recuperación, con agua cristalina, una zona poco profunda y una estructura cerrada con mosquitero.",
+ "Before: Green rectangular pool with a sun shelf and screen enclosure in The Hammocks, before recovery.": "Antes: Piscina verde rectangular de The Hammocks, con zona poco profunda y estructura cerrada con mosquitero, antes de la recuperación.",
+ "The pool had gone a heavy green. The water is clear now.": "La piscina se había puesto verde oscuro. Ahora el agua está cristalina.",
+ "The Hammocks, FL 33193": "The Hammocks, FL 33193",
+ "About 5,000 gallons": "Aprox. 5,000 galones",
+ "Aaron S., Google review": "Aaron S., reseña de Google",
+ "Claim your free first month": "Solicite su primer mes gratis",
+ "Claim Your Free First Month": "Reclame su Primer Mes Gratis",
+ "Your first month of weekly pool service is free. No long-term contract.": "Su primer mes de servicio semanal de piscina es gratis. Sin contrato a largo plazo.",
+ "Testimonials": "Testimonios",
+ "Previous reviews": "Reseñas anteriores",
+ "Next reviews": "Siguientes reseñas",
+ "See more reviews on Google": "Vea más reseñas en Google",
+ "Customer reviews": "Reseñas de clientes",
+ "J": "J",
+ "Jessie H": "Jessie H",
+ "Read Jessie H’s review on Google": "Read Jessie H’s review on Google",
+ "Google": "Google",
+ "S": "S",
+ "Saray S.": "Saray S.",
+ "2026-10-21": "2026-10-21",
+ "Read Saray S.’s review on Yelp": "Read Saray S.’s review on Yelp",
+ "View on Yelp": "Ver en Yelp",
+ "R": "R",
+ "Ramon Pereira": "Ramon Pereira",
+ "Eldorado Heights": "Eldorado Heights",
+ "2026-05-29": "2026-05-29",
+ "Read Ramon Pereira’s recommendation on Nextdoor": "Read Ramon Pereira’s recommendation on Nextdoor",
+ "Recommended on Nextdoor": "Recomendado en Nextdoor",
+ "Recommends Blue Operator": "Recomienda a Blue Operator",
+ "View on Nextdoor": "Ver en Nextdoor",
+ "A": "A",
+ "Adam Kinkler": "Adam Kinkler",
+ "2026-08-23": "2026-08-23",
+ "Read Adam Kinkler’s review on Google": "Read Adam Kinkler’s review on Google",
+ "D": "D",
+ "Dikka Amuchastegui": "Dikka Amuchastegui",
+ "2026-08-17": "2026-08-17",
+ "Read Dikka Amuchastegui’s review on Google": "Read Dikka Amuchastegui’s review on Google",
+ "N": "N",
+ "Nicholas Cooper": "Nicholas Cooper",
+ "Read Nicholas Cooper’s review on Google": "Read Nicholas Cooper’s review on Google",
+ "E": "E",
+ "Eduardo Chang": "Eduardo Chang",
+ "Read Eduardo Chang’s review on Google": "Read Eduardo Chang’s review on Google",
+ "JD_musicDrummer": "JD_musicDrummer",
+ "Read JD_musicDrummer’s review on Google": "Read JD_musicDrummer’s review on Google",
+ "C": "C",
+ "Carlos Gonzalez": "Carlos Gonzalez",
+ "Read Carlos Gonzalez’s review on Google": "Read Carlos Gonzalez’s review on Google",
+ "Ana Leon": "Ana Leon",
+ "Read Ana Leon’s review on Google": "Read Ana Leon’s review on Google",
+ "Elliot Blanco": "Elliot Blanco",
+ "Read Elliot Blanco’s review on Google": "Read Elliot Blanco’s review on Google",
+ "Ray Z": "Ray Z",
+ "Read Ray Z’s review on Google": "Read Ray Z’s review on Google",
+ "Rolando Lopez": "Rolando Lopez",
+ "Read Rolando Lopez’s review on Google": "Read Rolando Lopez’s review on Google",
+ "Darlenes Melo": "Darlenes Melo",
+ "Read Darlenes Melo’s review on Google": "Read Darlenes Melo’s review on Google",
+ "L": "L",
+ "Lorena Medina": "Lorena Medina",
+ "Read Lorena Medina’s review on Google": "Read Lorena Medina’s review on Google",
+ "5.0 Stars on Google": "5.0 Estrellas en Google",
+ "Want to see more? Read all of our homeowner reviews on our Google profile.": "¿Quiere ver más? Lea las reseñas de nuestros clientes en nuestro perfil de Google.",
+ "Our Services": "Nuestros Servicios",
+ "Weekly Cleaning Services": "Limpieza Semanal de Piscina",
+ "Keep water crystal-clear and surfaces protected with two service plans.": "Mantenga el agua cristalina y las superficies protegidas con dos planes de servicio.",
+ "Compare Plans": "Comparar Planes",
+ "Repairs": "Reparaciones",
+ "Reliable solutions for pumps, filters, salt systems, and more.": "Soluciones confiables para bombas, filtros, sistemas de sal y más.",
+ "Get Help": "Solicitar Ayuda",
+ "Acid/Chlorine Wash": "Lavado con Ácido o Cloro",
+ "Deep surface clean to remove stains, algae, and discoloration.": "Limpieza profunda de superficies para eliminar manchas, algas y decoloración.",
+ "Deep Clean": "Limpieza Profunda",
+ "Leak Detection": "Detección de Fugas",
+ "Pool losing water? You’re in the right place.": "¿Su piscina pierde agua? Está en el lugar indicado.",
+ "Financing available on repairs": "Financiamiento disponible en reparaciones",
+ "Frequently asked questions": "Preguntas frecuentes",
+ "General": "General",
+ "Are chemicals included?": "¿Están incluidos los químicos?",
+ "Yes, all": "Sí, todos los",
+ "standard chemicals": "químicos estándar",
+ "(chlorine, acid, stabilizer, etc.) are included with every plan. Specialty chemicals (phosphate removers, enzymes, clarifiers) are billed separately.": "(cloro, ácido, estabilizador, etc.) están incluidos en cada plan. Los químicos especiales (removedores de fosfatos, enzimas, clarificadores) se facturan por separado.",
+ "Do you still service my pool when it rains?": "¿Igual dan servicio a mi piscina cuando llueve?",
+ "Yes. Rain doesn't cancel your service, so we still come on your regular day. Rain waters down your chemicals and washes in dirt and leaves, so that visit is when your pool needs us most.": "Sí. La lluvia no cancela su servicio, así que vamos en su día habitual. La lluvia diluye los químicos y arrastra suciedad y hojas, por lo que esa visita es cuando su piscina más nos necesita.",
+ "How often do you service my pool?": "¿Con qué frecuencia dan servicio a mi piscina?",
+ "Pools are serviced": "Las piscinas se atienden",
+ "once a week": "una vez por semana",
+ "on a consistent schedule. If you need a special visit (party, guests, photo shoot, etc.), we do our best to fit you in.": "en un horario constante, con limpieza de filtro mensual (o según sea necesario). Si necesita una visita especial (fiesta, invitados, sesión de fotos, etc.), hacemos lo posible por acomodarlo.",
+ "What’s the difference between BlueProtect and BlueProtect Plus?": "¿Cuál es la diferencia entre BlueProtect y BlueProtect Plus?",
+ "BlueProtect": "BlueProtect",
+ "includes weekly cleaning, water balancing, and equipment checks.": "incluye limpieza semanal, balance de agua y revisión de equipo.",
+ "BlueProtect Plus": "BlueProtect Plus",
+ "adds premium benefits:": "agrega beneficios adicionales:",
+ "Extended plaster protection (enhanced calcium balance)": "Protección extendida del revestimiento (balance avanzado de calcio)",
+ "Priority response for repairs and storms": "Respuesta prioritaria para reparaciones y tormentas",
+ "Do I need to sign a contract?": "¿Tengo que firmar un contrato?",
+ "No long-term contracts. We work month-to-month. You’ll simply sign a short terms-of-service form so expectations are clear and transparent.": "Sin contratos a largo plazo. Trabajamos mes a mes. Solo firma un breve formulario de términos de servicio para que todo quede claro y transparente.",
+ "Are there extra costs not included in monthly service?": "¿Hay costos adicionales no incluidos en el servicio mensual?",
+ "Most maintenance is included. Extras apply only to:": "La mayor parte del mantenimiento está incluida. Los cargos adicionales solo aplican a:",
+ "Specialty chemicals": "Químicos especiales",
+ "Salt cell cleanings": "Limpieza de celdas de sal",
+ "Major storm cleanups": "Limpiezas mayores tras tormentas",
+ "Repairs or installations": "Reparaciones o instalaciones",
+ "You always receive an estimate before any additional work is done.": "Siempre recibe un estimado antes de realizar cualquier trabajo adicional.",
+ "How quickly can you start?": "¿Qué tan rápido pueden empezar?",
+ "Most clients can get started within 48 hours or the same week, depending on the route day for their area. During peak season, timing may vary slightly. Call or text us and we'll tell you the earliest opening.": "La mayoría de los clientes pueden comenzar en 48 horas o la misma semana, según el día de ruta en su zona. En temporada alta el tiempo puede variar un poco. Contáctenos y le diremos el espacio más cercano disponible.",
+ "Are you insured?": "¿Tienen seguro?",
+ "Yes, we’re insured.": "Sí, estamos asegurados.",
+ "See more FAQs": "Vea más preguntas frecuentes",
+ "Enjoy Your New Pool": "Disfrute de Su Nueva Piscina",
+ "Tell us about your new home and we will contact you to schedule your first visit.": "Cuéntenos sobre su nuevo hogar y nos pondremos en contacto con usted para programar su primera visita.",
+ "Blue Operator on review sites": "Blue Operator en sitios de reseñas"
+};
+  var texts = [], attrs = [];
+  var attributes = ['alt','aria-label','title','placeholder','label','aria-valuetext'];
+  function key(s) { return String(s).replace(/\s+/g,' ').trim(); }
+  document.querySelectorAll('.cg-home').forEach(function (root) {
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walk.nextNode())) {
+      var p = n.parentElement;
+      if (!p || p.closest('script, style, .card-review-quote, .t-quote, .recent-work-quote blockquote')) continue;
+      var k = key(n.nodeValue);
+      if (Object.prototype.hasOwnProperty.call(ES,k)) {
+        var original = n.nodeValue;
+        var m = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        texts.push({node:n,en:original,es:m[1]+ES[k]+m[3]});
+      }
+    }
+    root.querySelectorAll('*').forEach(function (el) {
+      attributes.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        var v=el.getAttribute(a), k=key(v);
+        if (Object.prototype.hasOwnProperty.call(ES,k)) attrs.push({el:el,a:a,en:v,es:ES[k]});
+      });
+    });
+  });
+  function current() { return window.__boClosingLang === 'es' ? 'es' : 'en'; }
+  function update(lang) {
+    texts.forEach(function (x) { x.node.nodeValue=x[lang]; });
+    attrs.forEach(function (x) { x.el.setAttribute(x.a,x[lang]); });
+    document.querySelectorAll('.cg-home .ba-slider').forEach(function (el) {
+      sliderValue(el,lang);
+    });
+    document.querySelectorAll('.cg-home .t-read-more').forEach(function (b) {
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.textContent=lang==='es' ? (open?'Leer menos':'Leer más') : (open?'Read less':'Read more');
+    });
+  }
+  function sliderValue(el,lang) {
+    var v=el.getAttribute('aria-valuenow') || '50';
+    var value=v+(lang==='es'?' por ciento antes':' percent before');
+    if(el.getAttribute('aria-valuetext')!==value)el.setAttribute('aria-valuetext',value);
+  }
+  window.addEventListener('bo-closing-lang',function(e){update(e.detail.lang==='es'?'es':'en');});
+  document.addEventListener('DOMContentLoaded',function(){
+    update(current());
+    new MutationObserver(function(){
+      document.querySelectorAll('.cg-home .ba-slider').forEach(function(el){sliderValue(el,current());});
+    }).observe(document.getElementById('recent-work-grid'),{subtree:true,attributes:true,attributeFilter:['aria-valuenow','aria-valuetext']});
+    window.dispatchEvent(new Event('resize'));
+  });
+  update(current());
+})();
+</script>
+<script src="../js/video-tracking.js?v=1812141" defer></script>
 </body>
 </html>
